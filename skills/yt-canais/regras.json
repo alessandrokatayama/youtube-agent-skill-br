@@ -1,0 +1,43 @@
+{
+ "revisado_em": "2026-12-01",
+ "revisar_a_cada_dias": 183,
+ "nota": "Números de plataforma usados pelos scripts. É o único lugar onde eles moram: quando o YouTube mudar um limite, mude aqui e em regras.md, atualize revisado_em nos dois e rode os testes. Os scripts têm o mesmo valor como reserva, só para funcionar se este arquivo sumir.",
+ "titulo": {
+  "corte_computador": 60,
+  "corte_celular": 40,
+  "limite": 100,
+  "palavras_thumbnail": 3,
+  "palavras_caixa_alta": 2
+ },
+ "descricao": {
+  "limite": 5000,
+  "previa_caracteres": 150,
+  "previa_linhas": 2,
+  "hashtags_acima_do_titulo": 3,
+  "hashtags_ignora_acima_de": 60,
+  "tags_limite_caracteres": 500
+ },
+ "capitulos": {
+  "minimo": 3,
+  "segundos_minimos": 10
+ },
+ "shorts": {
+  "duracao_maxima_segundos": 180
+ },
+ "roteiro": {
+  "palavras_por_minuto": 150,
+  "gancho_segundos": 15,
+  "virada_ate_segundos": 45,
+  "publi_identificar_ate_segundos": 30
+ },
+ "gancho": {
+  "forte": 40,
+  "ok": 30,
+  "medido_em": "2026-12-01",
+  "videos": 61,
+  "canais": 5,
+  "auc_real_contra_ruim": 0.92,
+  "auc_dentro_do_canal": 0.6,
+  "nota": "Primeira medição brasileira: canais de tecnologia, ciência e notícias. Recalibre no seu nicho com calibrar.py."
+ }
+}

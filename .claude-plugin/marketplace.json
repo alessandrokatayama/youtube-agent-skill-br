@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "youtube-agent-skill-br",
+  "description": "Pacote de skills de YouTube para Claude, em português do Brasil",
+  "owner": {
+    "name": "Alessandro Katayama",
+    "url": "https://github.com/alessandrokatayama"
+  },
+  "plugins": [
+    {
+      "name": "youtube-agent-br",
+      "description": "Treze skills de Claude para cuidar de um ou vários canais do YouTube em português do Brasil, com nota de gancho, revisão de título e thumbnail, lista de cortes, leitor de retenção, capítulos, descrição com publi do CONAR e um humanizador.",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/alessandrokatayama/youtube-agent-skill-br"
+    }
+  ]
+}

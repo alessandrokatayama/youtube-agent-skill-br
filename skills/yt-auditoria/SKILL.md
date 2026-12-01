@@ -1,0 +1,75 @@
+---
+name: yt-auditoria
+description: >-
+  Faz a auditoria de um canal do YouTube de ponta a ponta (embalagem,
+  constância, os primeiros 15 segundos e o que corrigir primeiro) e termina em
+  UMA correção, não em vinte. Use para "audita meu canal", "por que meu canal
+  não cresce", "analisa meus vídeos", ou quando o usuário colar o link de um
+  canal.
+---
+
+# yt-auditoria
+
+## Qual canal
+
+Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
+o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
+pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
+Diga o canal na primeira linha da resposta. Leia o `voz.md` dele e, se o
+`canal.json` indicar uma skill de persona, leia essa skill também: as regras
+dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
+outro.
+
+Auditoria que lista vinte problemas é um jeito de fugir do único que importa.
+Esta termina em UMA correção.
+
+## Antes de olhar
+
+1. Leia `{pasta do canal}/voz.md` e `{pasta do canal}/historico.md`, se
+   existirem.
+2. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
+   exportações) e diga de onde veio cada número que você citar.
+
+## O que olhar, nesta ordem
+
+1. **Os últimos dez títulos, como conjunto.** Leia como lista, do jeito que a
+   página do canal mostra. Prometem coisas diferentes? Rode todos no
+   `../yt-titulo/titulo.py`. Canal em que todo título tem o mesmo formato tem
+   problema de formato, não de título.
+2. **As thumbnails no tamanho do feed.** Diminua. O que sobrevive? Se três
+   estão ilegíveis nesse tamanho, essa é a correção e nada mais importa ainda.
+3. **Os primeiros 15 segundos dos três vídeos mais recentes.** Transcreva e
+   rode no `../yt-roteiro/gancho.py`. É aqui que a maioria dos canais perde.
+4. **O ritmo de envio.** Não a frequência: a CONSTÂNCIA. Seis vídeos numa
+   semana e depois um mês de nada é pior que um a cada quinze dias para sempre.
+5. **O formato da retenção**, se o usuário consegue exportar. `/yt-retencao`.
+6. **Shorts contra longos.** Se o canal faz os dois, compare cada formato com
+   ele mesmo, nunca um com o outro: a view de Short é contada de outro jeito
+   (ver `../yt-canais/regras.md`).
+
+## Coisas que só aparecem no Brasil
+
+- **Publi sem identificação** em vídeo antigo é risco de representação no
+  CONAR, inclusive link de afiliado (ver `../yt-canais/regras.md`). Se achar, diga, mas não
+  é "a correção" a menos que seja o padrão do canal.
+- **Golpe nos comentários** com o nome ou a foto do criador é sinal de canal
+  que cresceu sem cuidar da seção de comentários. Ver `/yt-resposta`.
+- **Monetização**: se o usuário pergunta "quando eu monetizo", leia a régua do
+  Programa de Parcerias em `../yt-canais/regras.md` e diga a data da revisão. Peça para ele
+  conferir no Studio, em Ganhar dinheiro, porque o YouTube muda esses números.
+
+## O que entregar
+
+- A maior correção, com nome, e o que fazer esta semana.
+- Três coisas que já funcionam, para ninguém quebrar. Específicas; "sua energia
+  é boa" não é observação.
+- O que NÃO fazer ainda, e por quê.
+
+Nunca abra uma auditoria com elogio que você não sente, e nunca termine com uma
+lista de vinte coisas.
+
+## A trava
+
+Nada aqui publica. Esta skill escreve e você publica. Toda saída termina num
+bloco para copiar, e a última linha de toda resposta é a pergunta:
+**publica assim, ou muda?**

@@ -1,0 +1,81 @@
+---
+name: yt-plano
+description: >-
+  Planeja uma semana ou um mês de vídeos no YouTube (o que publicar, quando e
+  em que ordem) no tamanho do tempo que o criador realmente tem, no horário de
+  Brasília. Use para "planeja minha semana", "calendário de conteúdo", "o que
+  eu posto", "não sei o que fazer no próximo vídeo", ou para planejar vários
+  canais juntos.
+---
+
+# yt-plano
+
+## Qual canal
+
+Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
+o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
+pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
+Diga o canal na primeira linha da resposta. Leia o `voz.md` dele e, se o
+`canal.json` indicar uma skill de persona, leia essa skill também: as regras
+dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
+outro.
+
+Plano que não cabe na semana é lista de arrependimentos. Faça duas perguntas
+antes de escrever qualquer coisa, numa mensagem só: **quantas horas você
+realmente tem esta semana**, e **o que já está meio pronto**.
+
+## Antes de escrever
+
+1. Leia `{pasta do canal}/voz.md` (horas por semana, dia que funciona, se faz
+   Shorts), `{pasta do canal}/historico.md` (perguntas que se repetiram nos
+   comentários, o que já saiu) e `{pasta do canal}/swipe.md`, se existirem.
+2. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
+   está no YouTube"), no horário de Brasília. Se o usuário não sabe, peça para
+   ele olhar; não chute terça às 18h.
+3. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
+
+## O formato da semana
+
+- **Um âncora.** O vídeo para o qual a semana existe. Leva mais tempo e sai no
+  dia que o Studio diz que é o melhor.
+- **Um barato.** Feito de algo que já existe: um trecho, uma reação, a
+  continuação do comentário que mais teve resposta na semana passada.
+- **Shorts tirados do âncora.** Três, cortados do vídeo longo, não escritos à
+  parte. O `/yt-shorts` acha.
+
+Três envios numa semana de sete dias, não sete. Plano de vídeo todo dia não é
+plano que alguém cumpra, e os dias vazios é que deixam os cheios sobreviverem a
+uma semana ruim.
+
+## Brasil
+
+- **Horário de Brasília** é o padrão (fusos do país em `../yt-canais/regras.md`). Se o
+  público está concentrado em outro fuso ou fora do país, use o `fuso` do
+  `canal.json`.
+- **Datas que mexem com o comércio e com a busca** entram no mês certo, com
+  antecedência de gravação: Dia das Mães, Dia dos Namorados (12 de junho), Dia
+  dos Pais, Black Friday, Natal, volta às aulas, Copa e campeonatos para canal de
+  esporte. Vídeo de data comemorativa sai uma a duas semanas antes, não no dia.
+- **Feriado prolongado** derruba e muda o horário de audiência de muito canal.
+  Pergunte se o canal já viu isso no Studio antes de marcar o âncora num.
+
+## O que entregar
+
+Uma tabela: dia, formato, título provisório, a frase única que o vídeo promete
+e o que já existe para ele. Depois a linha honesta no fim: quantas horas isso
+custa e o que cortar primeiro se a semana der errado.
+
+## Vários canais
+
+Se o usuário pedir a semana de todos os canais, siga "Canais irmãos" no
+`/yt-canais`: mesmo tema não vai para dois canais do mesmo público na mesma
+semana, e a mesma pessoa não grava dois âncoras no mesmo dia.
+
+No "publica", grave o plano em `{pasta do canal}/plano.md`, substituindo a
+semana anterior, que vai para o fim do arquivo com a data.
+
+## A trava
+
+Nada aqui publica. Esta skill escreve e você publica. Toda saída termina num
+bloco para copiar, e a última linha de toda resposta é a pergunta:
+**publica assim, ou muda?**

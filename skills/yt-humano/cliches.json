@@ -1,0 +1,1357 @@
+{
+  "version": "1.0-br-yt",
+  "note": "Léxico usado por humanizar.py e detectar.py, em português do Brasil. As substituições são palavras simples e mantêm a frase gramatical na maior parte dos casos; quando apagar quebra a frase, o relatório mostra e você reescreve. O bloco 'traducao-literal' pega expressões traduzidas ao pé da letra do inglês, um dos sinais mais fortes de texto gerado em português. O bloco 'redes-sociais' é o vício de legenda e de locução das redes no Brasil, e o bloco 'youtube' é o do canal: pedido de inscrição, sininho, abertura de canal. Edite à vontade: o arquivo é seu. Se você usa uma dessas palavras de verdade, tire da lista.",
+  "invisible": [
+    {
+      "cp": "U+200B",
+      "name": "ZERO WIDTH SPACE",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200C",
+      "name": "ZERO WIDTH NON-JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200D",
+      "name": "ZERO WIDTH JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+2060",
+      "name": "WORD JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+FEFF",
+      "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00AD",
+      "name": "SOFT HYPHEN",
+      "action": "delete"
+    },
+    {
+      "cp": "U+180E",
+      "name": "MONGOLIAN VOWEL SEPARATOR",
+      "action": "delete"
+    },
+    {
+      "cp": "U+061C",
+      "name": "ARABIC LETTER MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200E",
+      "name": "LEFT-TO-RIGHT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200F",
+      "name": "RIGHT-TO-LEFT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+E0000-U+E007F",
+      "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00A0",
+      "name": "NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+202F",
+      "name": "NARROW NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2009",
+      "name": "THIN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2007",
+      "name": "FIGURE SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2003",
+      "name": "EM SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2002",
+      "name": "EN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2063",
+      "name": "INVISIBLE SEPARATOR",
+      "action": "delete"
+    }
+  ],
+  "typographic": [
+    {
+      "from": "—",
+      "name": "TRAVESSÃO",
+      "to": ", "
+    },
+    {
+      "from": "–",
+      "name": "MEIA-RISCA",
+      "to": "-"
+    },
+    {
+      "from": "‘",
+      "name": "ASPA SIMPLES CURVA (ABRE)",
+      "to": "'"
+    },
+    {
+      "from": "’",
+      "name": "ASPA SIMPLES CURVA (FECHA)",
+      "to": "'"
+    },
+    {
+      "from": "“",
+      "name": "ASPA DUPLA CURVA (ABRE)",
+      "to": "\""
+    },
+    {
+      "from": "”",
+      "name": "ASPA DUPLA CURVA (FECHA)",
+      "to": "\""
+    },
+    {
+      "from": "…",
+      "name": "RETICÊNCIAS EM UM CARACTERE",
+      "to": "..."
+    },
+    {
+      "from": "′",
+      "name": "PLICA",
+      "to": "'"
+    },
+    {
+      "from": "·",
+      "name": "PONTO MÉDIO",
+      "to": "-"
+    },
+    {
+      "from": "•",
+      "name": "MARCADOR",
+      "to": "-"
+    },
+    {
+      "from": "→",
+      "name": "SETA",
+      "to": "->"
+    }
+  ],
+  "words": [
+    {
+      "find": "mergulhar fundo em",
+      "replace": "olhar",
+      "family": "verbos"
+    },
+    {
+      "find": "mergulhar de cabeça em",
+      "replace": "entrar em",
+      "family": "verbos"
+    },
+    {
+      "find": "mergulhar em",
+      "replace": "olhar",
+      "family": "verbos"
+    },
+    {
+      "find": "mergulhe em",
+      "replace": "veja",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancar",
+      "replace": "usar",
+      "family": "verbos"
+    },
+    {
+      "find": "alavanque",
+      "replace": "use",
+      "family": "verbos"
+    },
+    {
+      "find": "alavancando",
+      "replace": "usando",
+      "family": "verbos"
+    },
+    {
+      "find": "potencializar",
+      "replace": "aumentar",
+      "family": "verbos"
+    },
+    {
+      "find": "potencialize",
+      "replace": "aumente",
+      "family": "verbos"
+    },
+    {
+      "find": "impulsionar",
+      "replace": "aumentar",
+      "family": "verbos"
+    },
+    {
+      "find": "impulsione",
+      "replace": "aumente",
+      "family": "verbos"
+    },
+    {
+      "find": "maximizar",
+      "replace": "aumentar",
+      "family": "verbos"
+    },
+    {
+      "find": "maximize",
+      "replace": "aumente",
+      "family": "verbos"
+    },
+    {
+      "find": "otimizar",
+      "replace": "melhorar",
+      "family": "verbos"
+    },
+    {
+      "find": "otimize",
+      "replace": "melhore",
+      "family": "verbos"
+    },
+    {
+      "find": "desbloquear",
+      "replace": "conseguir",
+      "family": "verbos"
+    },
+    {
+      "find": "desbloqueie",
+      "replace": "consiga",
+      "family": "verbos"
+    },
+    {
+      "find": "revolucionar",
+      "replace": "mudar",
+      "family": "verbos"
+    },
+    {
+      "find": "revolucione",
+      "replace": "mude",
+      "family": "verbos"
+    },
+    {
+      "find": "transformar sua vida",
+      "replace": "mudar sua rotina",
+      "family": "verbos"
+    },
+    {
+      "find": "fomentar",
+      "replace": "criar",
+      "family": "verbos"
+    },
+    {
+      "find": "fomente",
+      "replace": "crie",
+      "family": "verbos"
+    },
+    {
+      "find": "catalisar",
+      "replace": "acelerar",
+      "family": "verbos"
+    },
+    {
+      "find": "viabilizar",
+      "replace": "permitir",
+      "family": "verbos"
+    },
+    {
+      "find": "evidenciar",
+      "replace": "mostrar",
+      "family": "verbos"
+    },
+    {
+      "find": "evidencia",
+      "replace": "mostra",
+      "family": "verbos"
+    },
+    {
+      "find": "ressignificar",
+      "replace": "rever",
+      "family": "verbos"
+    },
+    {
+      "find": "ressignifique",
+      "replace": "reveja",
+      "family": "verbos"
+    },
+    {
+      "find": "empoderar",
+      "replace": "ajudar",
+      "family": "verbos"
+    },
+    {
+      "find": "explodir suas vendas",
+      "replace": "vender mais",
+      "family": "verbos"
+    },
+    {
+      "find": "robusto",
+      "replace": "sólido",
+      "family": "adjetivos"
+    },
+    {
+      "find": "robusta",
+      "replace": "sólida",
+      "family": "adjetivos"
+    },
+    {
+      "find": "abrangente",
+      "replace": "completo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "crucial",
+      "replace": "importante",
+      "family": "adjetivos"
+    },
+    {
+      "find": "primordial",
+      "replace": "importante",
+      "family": "adjetivos"
+    },
+    {
+      "find": "imprescindível",
+      "replace": "necessário",
+      "family": "adjetivos"
+    },
+    {
+      "find": "inovador",
+      "replace": "novo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "inovadora",
+      "replace": "nova",
+      "family": "adjetivos"
+    },
+    {
+      "find": "revolucionário",
+      "replace": "novo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "revolucionária",
+      "replace": "nova",
+      "family": "adjetivos"
+    },
+    {
+      "find": "disruptivo",
+      "replace": "novo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "disruptiva",
+      "replace": "nova",
+      "family": "adjetivos"
+    },
+    {
+      "find": "valiosíssimo",
+      "replace": "útil",
+      "family": "adjetivos"
+    },
+    {
+      "find": "valiosíssima",
+      "replace": "útil",
+      "family": "adjetivos"
+    },
+    {
+      "find": "surpreendente",
+      "replace": "curioso",
+      "family": "adjetivos"
+    },
+    {
+      "find": "extraordinário",
+      "replace": "raro",
+      "family": "adjetivos"
+    },
+    {
+      "find": "excepcional",
+      "replace": "muito bom",
+      "family": "adjetivos"
+    },
+    {
+      "find": "meticuloso",
+      "replace": "cuidadoso",
+      "family": "adjetivos"
+    },
+    {
+      "find": "minucioso",
+      "replace": "detalhado",
+      "family": "adjetivos"
+    },
+    {
+      "find": "holístico",
+      "replace": "completo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "multifacetado",
+      "replace": "complexo",
+      "family": "adjetivos"
+    },
+    {
+      "find": "eficaz",
+      "replace": "que funciona",
+      "family": "adjetivos"
+    },
+    {
+      "find": "significativamente",
+      "replace": "bastante",
+      "family": "adjetivos"
+    },
+    {
+      "find": "de forma significativa",
+      "replace": "bastante",
+      "family": "adjetivos"
+    },
+    {
+      "find": "de maneira eficaz",
+      "replace": "bem",
+      "family": "adjetivos"
+    },
+    {
+      "find": "de forma eficaz",
+      "replace": "bem",
+      "family": "adjetivos"
+    },
+    {
+      "find": "sem esforço",
+      "replace": "fácil",
+      "family": "adjetivos"
+    },
+    {
+      "find": "imperdível",
+      "replace": "bom",
+      "family": "adjetivos"
+    },
+    {
+      "find": "panorama",
+      "replace": "quadro",
+      "family": "substantivos"
+    },
+    {
+      "find": "nessa jornada",
+      "replace": "nesse caminho",
+      "family": "substantivos"
+    },
+    {
+      "find": "sua jornada",
+      "replace": "seu caminho",
+      "family": "substantivos"
+    },
+    {
+      "find": "ecossistema",
+      "replace": "sistema",
+      "family": "substantivos"
+    },
+    {
+      "find": "paradigma",
+      "replace": "modelo",
+      "family": "substantivos"
+    },
+    {
+      "find": "sinergia",
+      "replace": "parceria",
+      "family": "substantivos"
+    },
+    {
+      "find": "tapeçaria",
+      "replace": "mistura",
+      "family": "substantivos"
+    },
+    {
+      "find": "pilar fundamental",
+      "replace": "base",
+      "family": "substantivos"
+    },
+    {
+      "find": "divisor de águas",
+      "replace": "virada",
+      "family": "substantivos"
+    },
+    {
+      "find": "game changer",
+      "replace": "virada",
+      "family": "substantivos"
+    },
+    {
+      "find": "fórmula mágica",
+      "replace": "método",
+      "family": "substantivos"
+    },
+    {
+      "find": "segredo do sucesso",
+      "replace": "método",
+      "family": "substantivos"
+    },
+    {
+      "find": "dica de ouro",
+      "replace": "dica",
+      "family": "substantivos"
+    },
+    {
+      "find": "guia definitivo",
+      "replace": "guia",
+      "family": "substantivos"
+    },
+    {
+      "find": "hack",
+      "replace": "truque",
+      "family": "substantivos"
+    },
+    {
+      "find": "mindset",
+      "replace": "mentalidade",
+      "family": "substantivos"
+    },
+    {
+      "find": "além disso",
+      "replace": "também",
+      "family": "conectivos"
+    },
+    {
+      "find": "ademais",
+      "replace": "e",
+      "family": "conectivos"
+    },
+    {
+      "find": "outrossim",
+      "replace": "e",
+      "family": "conectivos"
+    },
+    {
+      "find": "dessa forma",
+      "replace": "assim",
+      "family": "conectivos"
+    },
+    {
+      "find": "desta forma",
+      "replace": "assim",
+      "family": "conectivos"
+    },
+    {
+      "find": "nesse sentido",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "neste sentido",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "no entanto",
+      "replace": "mas",
+      "family": "conectivos"
+    },
+    {
+      "find": "todavia",
+      "replace": "mas",
+      "family": "conectivos"
+    },
+    {
+      "find": "contudo",
+      "replace": "mas",
+      "family": "conectivos"
+    },
+    {
+      "find": "portanto",
+      "replace": "então",
+      "family": "conectivos"
+    },
+    {
+      "find": "consequentemente",
+      "replace": "então",
+      "family": "conectivos"
+    },
+    {
+      "find": "em suma",
+      "replace": "resumindo",
+      "family": "conectivos"
+    },
+    {
+      "find": "em síntese",
+      "replace": "resumindo",
+      "family": "conectivos"
+    },
+    {
+      "find": "em última análise",
+      "replace": "no fim",
+      "family": "conectivos"
+    },
+    {
+      "find": "vale ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "vale destacar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante destacar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "é importante lembrar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "cabe ressaltar que",
+      "replace": "",
+      "family": "conectivos"
+    },
+    {
+      "find": "quando se trata de",
+      "replace": "com",
+      "family": "conectivos"
+    },
+    {
+      "find": "a fim de",
+      "replace": "para",
+      "family": "conectivos"
+    },
+    {
+      "find": "uma ampla gama de",
+      "replace": "muitos",
+      "family": "conectivos"
+    },
+    {
+      "find": "uma variedade de",
+      "replace": "vários",
+      "family": "conectivos"
+    },
+    {
+      "find": "de fato",
+      "replace": "",
+      "family": "conectivos"
+    }
+  ],
+  "phrases": [
+    {
+      "find": "no mundo acelerado de hoje",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "no mundo atual",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "nos dias de hoje",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "nos dias atuais",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "na era digital",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "em um mundo cada vez mais",
+      "replace": "num mundo mais",
+      "family": "aberturas"
+    },
+    {
+      "find": "no cenário atual",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "no cenário em constante evolução",
+      "replace": "hoje",
+      "family": "aberturas"
+    },
+    {
+      "find": "vamos combinar",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "a verdade é que",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "imagine um mundo onde",
+      "replace": "imagine se",
+      "family": "aberturas"
+    },
+    {
+      "find": "não é segredo que",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "todo mundo já passou por isso",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "sem mais delongas",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "é com muita alegria que",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "tenho o prazer de anunciar",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "estou muito feliz em compartilhar",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "apertem os cintos",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "alerta de spoiler",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "a dura verdade é",
+      "replace": "",
+      "family": "aberturas"
+    },
+    {
+      "find": "pense nisso",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "fica a reflexão",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "fica a dica",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "a escolha é sua",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "o futuro é agora",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "o futuro chegou",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "no final das contas",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "no fim do dia",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "por último, mas não menos importante",
+      "replace": "por fim",
+      "family": "fechamentos"
+    },
+    {
+      "find": "leia de novo",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "leia novamente",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "quem concorda?",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "o que vocês acham?",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "o que você acha?",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "o resto é história",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "confia em mim",
+      "replace": "",
+      "family": "fechamentos"
+    },
+    {
+      "find": "mover o ponteiro",
+      "replace": "fazer diferença",
+      "family": "fechamentos"
+    },
+    {
+      "find": "virar a chave",
+      "replace": "mudar",
+      "family": "fechamentos"
+    },
+    {
+      "find": "sair da zona de conforto",
+      "replace": "tentar algo novo",
+      "family": "fechamentos"
+    },
+    {
+      "find": "para o próximo nível",
+      "replace": "adiante",
+      "family": "fechamentos"
+    },
+    {
+      "find": "pro próximo nível",
+      "replace": "adiante",
+      "family": "fechamentos"
+    },
+    {
+      "find": "um verdadeiro testemunho de",
+      "replace": "prova de",
+      "family": "substantivos"
+    },
+    {
+      "find": "é um testemunho de",
+      "replace": "prova",
+      "family": "substantivos"
+    },
+    {
+      "find": "não durma nisso",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "corra, não ande",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "deixe isso afundar",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "isso mudou o jogo",
+      "replace": "isso funcionou",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "mudança de jogo",
+      "replace": "virada",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "no final do dia",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "comida para o pensamento",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "toque duas vezes se",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "aqui está a coisa",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "aqui está o porquê",
+      "replace": "",
+      "family": "traducao-literal"
+    },
+    {
+      "find": "para de rolar o feed",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "pare de rolar o feed",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "para de rolar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "pare de rolar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "não passa direto",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "não pula esse vídeo",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "assista até o final",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "fica até o final",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "assiste até o final",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "no vídeo de hoje",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "nesse vídeo eu vou te mostrar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "neste vídeo eu vou te mostrar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "hoje eu vou te mostrar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "você não vai acreditar",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "ninguém está falando sobre isso",
+      "replace": "pouca gente faz isso",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "ninguém tá falando disso",
+      "replace": "pouca gente faz isso",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "isso mudou tudo",
+      "replace": "isso funcionou",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "esse é o seu sinal para",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "este é o seu sinal para",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "mal sabia eu",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "e simples assim",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "segue para mais dicas",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "siga para mais dicas",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "me segue pra mais",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "segue pra mais",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "deixa seu like",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "marca aquele amigo que",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "marque alguém que precisa ver isso",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "marca alguém que precisa ver isso",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "compartilha com quem precisa ver isso",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "manda pra quem precisa ver isso",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "salva pra não esquecer",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "salve para ver depois",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "comenta aqui embaixo",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "deixa nos comentários",
+      "replace": "",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "o algoritmo ama",
+      "replace": "a plataforma entrega mais",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "hackear o algoritmo",
+      "replace": "ter alcance",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "vencer o algoritmo",
+      "replace": "ter alcance",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "viralizar do dia pra noite",
+      "replace": "ter alcance",
+      "family": "redes-sociais"
+    },
+    {
+      "find": "se inscreve no canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "se inscreva no canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "inscreva-se no canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "ativa o sininho",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "ative o sininho",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "ativa as notificações",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "ative as notificações",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "deixa o seu like",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "deixe seu like",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "deixe o seu like",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "deixa aquele like",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "deixe aquele like",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "dá aquele joinha",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "sejam muito bem-vindos",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "sejam bem-vindos ao canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "seja bem-vindo ao canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "bem-vindos de volta ao canal",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "sem mais enrolação",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "vamos direto ao ponto",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "se você chegou até aqui",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "se você ainda não é inscrito",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "se você ainda não se inscreveu",
+      "replace": "",
+      "family": "youtube"
+    },
+    {
+      "find": "clica no link da descrição",
+      "replace": "o link está na descrição",
+      "family": "youtube"
+    },
+    {
+      "find": "o algoritmo do youtube ama",
+      "replace": "o YouTube entrega mais",
+      "family": "youtube"
+    },
+    {
+      "find": "enganar o algoritmo",
+      "replace": "ter alcance",
+      "family": "youtube"
+    },
+    {
+      "find": "vídeo completo no canal",
+      "replace": "",
+      "family": "youtube"
+    }
+  ],
+  "structures": [
+    {
+      "id": "nao-e-so",
+      "regex": "(?i)\\bnão (?:é|se trata de) (?:só|apenas|somente) [^.!?\\n]{2,60}[,.;] (?:é|se trata)\\b",
+      "name": "\"Não é só X, é Y\"",
+      "fix": "Diga a única coisa que você quer dizer. Apague a metade da preparação."
+    },
+    {
+      "id": "nao-so-mas",
+      "regex": "(?i)\\bnão (?:só|somente|apenas)\\b[^.!?\\n]{2,80}\\bmas (?:também|sim)\\b",
+      "name": "\"Não só X, mas também Y\"",
+      "fix": "Quebre em duas frases, ou corte a metade mais fraca."
+    },
+    {
+      "id": "nao-se-trata",
+      "regex": "(?i)\\b(?:isso |não )?(?:não é|não se trata) (?:sobre|de) [^.!?\\n]{2,60}[.!,;]\\s*(?:é|se trata|e sim)\\b",
+      "name": "\"Não se trata de X. Se trata de Y.\"",
+      "fix": "Comece pelo Y. A inversão é o que entrega."
+    },
+    {
+      "id": "pergunta-palco",
+      "regex": "(?im)^\\s*(?:o resultado|a melhor parte|o detalhe|o problema|a pegadinha|o segredo|e o melhor)\\?\\s*$",
+      "name": "Linha de pergunta retórica de uma palavra",
+      "fix": "Responda na mesma frase em vez de montar um suspense."
+    },
+    {
+      "id": "o-que-aprendi",
+      "regex": "(?i)\\b(?:aqui está|eis|olha) o que (?:eu )?aprendi\\b|\\bo que eu aprendi:\\s*$",
+      "name": "\"Aqui está o que eu aprendi\"",
+      "fix": "Diga a lição. Pule o anúncio."
+    },
+    {
+      "id": "trinca",
+      "regex": "(?i)\\b[\\wÀ-ÿ]+, [\\wÀ-ÿ]+ e [\\wÀ-ÿ]+\\.",
+      "name": "Regra de três",
+      "fix": "Dois itens ou quatro. Três é o ritmo padrão de máquina."
+    },
+    {
+      "id": "foguete",
+      "regex": "[🚀🔥💡✨🎯]",
+      "name": "Emoji de foguete, fogo, lâmpada, brilho ou alvo",
+      "fix": "No máximo um emoji, e não um desses cinco."
+    },
+    {
+      "id": "muro-hashtag",
+      "regex": "(?:#\\w+[ \\t]*){6,}",
+      "name": "Muro de hashtags (6 ou mais)",
+      "fix": "Até cinco. O Instagram limita a cinco por post desde dezembro de 2025."
+    },
+    {
+      "id": "como-ia",
+      "regex": "(?i)\\bcomo (?:uma )?(?:ia|inteligência artificial|modelo de linguagem|assistente virtual)\\b",
+      "name": "Autorreferência de modelo",
+      "fix": "Apague a frase."
+    },
+    {
+      "id": "fecho-redacao",
+      "regex": "(?im)^\\s*(?:em resumo|resumindo|em suma|em conclusão|concluindo|por fim)\\b",
+      "name": "Abertura de conclusão de redação",
+      "fix": "Post não precisa de parágrafo de conclusão."
+    },
+    {
+      "id": "isca-engajamento",
+      "regex": "(?im)\\b(?:concorda\\?|concordam\\?|o que (?:vocês )?acham\\?|quem mais\\b|tô errado\\?|estou errad[oa]\\?|faz sentido\\?)\\s*$",
+      "name": "Isca de engajamento automática",
+      "fix": "Faça uma pergunta que só você faria, sobre a coisa específica acima dela."
+    },
+    {
+      "id": "para-de-rolar",
+      "regex": "(?im)^\\s*(?:para|pare|espera,? não) (?:de )?(?:rolar|passar|pula|pular)\\b|^\\s*não (?:passa|pula|role)\\b",
+      "name": "Abertura \"para de rolar\"",
+      "fix": "O que para a rolagem tem que ser a afirmação. Pedir atenção mostra que você ainda não conquistou."
+    },
+    {
+      "id": "preambulo-video",
+      "regex": "(?i)\\b(?:n(?:ess|est)e (?:vídeo|video|reel|post)|no (?:vídeo|video|reel) de hoje|hoje eu vou (?:te |vos )?(?:mostrar|ensinar|falar)|vou (?:te )?(?:mostrar|ensinar) como)\\b",
+      "name": "Preâmbulo de vídeo (\"nesse vídeo eu vou te mostrar\")",
+      "fix": "Apague e comece pelo resultado. Os dois primeiros segundos decidem o reel inteiro."
+    },
+    {
+      "id": "lista-emoji",
+      "regex": "(?m)^\\s*[🌀-🫿✅➡⬅✔✨▶⭐]\\s*\\S",
+      "name": "Lista com emoji como marcador",
+      "fix": "Use hífen ou quebra de linha. Emoji como marcador é a coisa mais 'cara de modelo pronto' numa legenda."
+    },
+    {
+      "id": "caps-grito",
+      "regex": "\\b[A-ZÀ-Ý]{3,}\\b(?:\\s+\\b[A-ZÀ-Ý]{3,}\\b){2,}",
+      "name": "Três ou mais palavras gritadas seguidas",
+      "fix": "Caixa alta é volume, não marca-texto. Uma palavra, no máximo."
+    },
+    {
+      "id": "isca-seguir",
+      "regex": "(?i)\\b(?:segue (?:pra|para) mais|siga para mais|marca (?:aquele|alguém)|marque alguém|toque duas vezes|deixa (?:seu|o) like|compartilha (?:com|se))\\b",
+      "name": "Pedido automático de seguir, marcar ou curtir",
+      "fix": "Peça a única ação que este post realmente merece. O pedido genérico ensina o público a ignorar todos."
+    },
+    {
+      "id": "pedido-inscricao",
+      "regex": "(?i)\\b(?:se inscrev[ea]|inscreva-se|ativ[ae] o sininho|ativ[ae] as notifica[çc][õo]es|deix[ae] (?:o seu |seu |aquele )?like)\\b",
+      "name": "Pedido de inscrição, like ou sininho",
+      "fix": "Um pedido só, no fim, depois de entregar o que o título prometeu. No começo do vídeo ele custa retenção."
+    },
+    {
+      "id": "abertura-canal",
+      "regex": "(?im)^\\s*(?:fala,? (?:galera|pessoal|gente)|e a[ií],? (?:galera|pessoal|gente)|ol[áa],? (?:galera|pessoal|gente)|sejam? (?:muito )?bem[- ]vind[oa]s?|bem[- ]vind[oa]s? de volta)\\b",
+      "name": "Abertura de canal (\"fala galera\", \"sejam bem-vindos\")",
+      "fix": "Corte e comece pela frase que confirma o título. A vinheta e o cumprimento são onde nasce o penhasco dos 30 segundos."
+    }
+  ]
+}

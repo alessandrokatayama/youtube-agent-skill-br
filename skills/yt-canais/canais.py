@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""
+canais.py - gerencia os canais do YouTube do pacote: uma pasta por canal, com
+voz, swipe file, histórico e plano separados, e um canal ativo.
+
+Estrutura (a base pode ser trocada com a variável YT_BR_DIR):
+
+    ~/.claude/youtube-br/
+        ativo                     nome do canal em uso
+        canais/
+            lia/
+                canal.json        @, tipo, skill de persona, fuso, ppm
+                voz.md            como este canal fala na câmera
+                swipe.md          escrito pelo /yt-viral
+                historico.md      escrito pelo /yt-roteiro, /yt-titulo, /yt-resposta...
+                plano.md          escrito pelo /yt-plano
+            cozinha-da-bia/
+                ...
+
+Nenhum arquivo é apagado por este script. "remover" não existe de propósito:
+para tirar um canal, apague a pasta você mesmo.
+
+Uso
+  python3 canais.py listar
+  python3 canais.py criar lia --arroba @liaexplica --tipo persona --persona lia-persona
+  python3 canais.py usar lia
+  python3 canais.py ativo                  # nome e pasta do canal em uso
+  python3 canais.py pasta cozinha-da-bia   # só a pasta, para usar em outro comando
+  python3 canais.py importar lia           # copia o voice.md do pacote original em inglês
+  python3 canais.py listar --json
+"""
+
+import argparse
+import json
+import os
+import re
+import shutil
+import sys
+import unicodedata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEMPLATE = os.path.join(HERE, "voz.md")
+FILES = ("voz.md", "swipe.md", "historico.md", "plano.md")
+TIPOS = ("pessoal", "marca", "nicho", "persona")
+ORIGINAL_VOICE = os.path.join("~", ".claude", "youtube", "voice.md")
+
+
+def base_dir():
+    return os.path.expanduser(os.environ.get("YT_BR_DIR", "~/.claude/youtube-br"))
+
+
+def canais_dir():
+    return os.path.join(base_dir(), "canais")
+
+
+def slug(name):
+    """'Cozinha da Bia' -> 'cozinha-da-bia'. '@liaexplica' -> 'liaexplica'."""
+    s = unicodedata.normalize("NFD", (name or "").strip().lstrip("@"))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def pasta(nome):
+    return os.path.join(canais_dir(), slug(nome))
+
+
+def ler_meta(nome):
+    try:
+        with open(os.path.join(pasta(nome), "canal.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {"nome": slug(nome)}
+
+
+def todos():
+    d = canais_dir()
+    if not os.path.isdir(d):
+        return []
+    return sorted(n for n in os.listdir(d) if os.path.isdir(os.path.join(d, n)))
+
+
+def _arquivo_ativo():
+    try:
+        with open(os.path.join(base_dir(), "ativo"), encoding="utf-8") as fh:
+            nome = fh.read().strip()
+        return nome if nome in todos() else None
+    except OSError:
+        return None
+
+
+def ativo():
+    """O canal ativo, se ele existe. Com um canal só, ele é o ativo."""
+    nome = _arquivo_ativo()
+    if nome:
+        return nome
+    lista = todos()
+    return lista[0] if len(lista) == 1 else None
+
+
+def resolver(nome):
+    """Aceita o nome, o slug ou o @ de um canal já criado."""
+    if not nome:
+        return None
+    alvo = slug(nome)
+    if alvo in todos():
+        return alvo
+    for n in todos():
+        if slug(ler_meta(n).get("arroba", "")) == alvo:
+            return n
+    return None
+
+
+def _gravar_ativo(nome):
+    os.makedirs(base_dir(), exist_ok=True)
+    with open(os.path.join(base_dir(), "ativo"), "w", encoding="utf-8") as fh:
+        fh.write(nome + "\n")
+
+
+def cmd_listar(args):
+    lista, atual = todos(), ativo()
+    if args.json:
+        print(json.dumps([dict(ler_meta(n), nome=n, pasta=pasta(n), ativo=(n == atual),
+                               arquivos=[f for f in FILES if os.path.exists(os.path.join(pasta(n), f))])
+                          for n in lista], indent=2, ensure_ascii=False))
+        return 0
+    if not lista:
+        print("Nenhum canal criado. Use: canais.py criar <nome> --arroba @canal")
+        return 1
+    print("CANAIS")
+    for n in lista:
+        m = ler_meta(n)
+        tem = [f.replace(".md", "") for f in FILES if os.path.exists(os.path.join(pasta(n), f))]
+        mark = "*" if n == atual else " "
+        extra = f"  persona: {m['persona']}" if m.get("persona") else ""
+        print(f" {mark} {n:<18} {m.get('arroba', ''):<20} {m.get('tipo', ''):<9} [{', '.join(tem)}]{extra}")
+    print(f"\nCanal ativo: {atual}" if atual else "\nNenhum canal ativo. Use: canais.py usar <nome>")
+    return 0
+
+
+def cmd_criar(args):
+    nome = slug(args.nome)
+    if not nome:
+        print("nome inválido", file=sys.stderr)
+        return 2
+    p = pasta(nome)
+    anterior = ativo()
+    if os.path.exists(os.path.join(p, "canal.json")):
+        print(f"O canal {nome} já existe em {p}. Nada foi alterado.", file=sys.stderr)
+        return 1
+    os.makedirs(p, exist_ok=True)
+    arroba = args.arroba or ""
+    if arroba and not arroba.startswith("@"):
+        arroba = "@" + arroba
+    meta = {"nome": nome, "arroba": arroba, "tipo": args.tipo, "persona": args.persona or "",
+            "fuso": args.fuso, "ppm": args.ppm}
+    with open(os.path.join(p, "canal.json"), "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=2, ensure_ascii=False)
+    voz = os.path.join(p, "voz.md")
+    if not os.path.exists(voz) and os.path.exists(TEMPLATE):
+        shutil.copyfile(TEMPLATE, voz)
+    if args.usar:
+        _gravar_ativo(nome)
+    elif not _arquivo_ativo():
+        _gravar_ativo(anterior or nome)        # o canal em uso continua em uso
+    print(f"Canal {nome} criado em {p}")
+    print("Próximo passo: preencher o voz.md dessa pasta, ou mandar três vídeos do canal e pedir para escrever.")
+    return 0
+
+
+def cmd_usar(args):
+    nome = resolver(args.nome)
+    if not nome:
+        print(f"Canal \"{args.nome}\" não encontrado. Existentes: {', '.join(todos()) or 'nenhum'}",
+              file=sys.stderr)
+        return 1
+    _gravar_ativo(nome)
+    print(f"Canal ativo: {nome}  ({pasta(nome)})")
+    return 0
+
+
+def cmd_ativo(args):
+    nome = ativo()
+    if not nome:
+        lista = todos()
+        msg = ("nenhum canal criado" if not lista else
+               f"vários canais e nenhum ativo: {', '.join(lista)}. Pergunte ao usuário qual usar.")
+        print(json.dumps({"ativo": None, "canais": lista, "mensagem": msg}, ensure_ascii=False)
+              if args.json else msg)
+        return 1
+    m = ler_meta(nome)
+    if args.json:
+        print(json.dumps(dict(m, nome=nome, pasta=pasta(nome)), ensure_ascii=False))
+    else:
+        print(f"{nome}\t{pasta(nome)}")
+    return 0
+
+
+def cmd_pasta(args):
+    nome = resolver(args.nome) if args.nome else ativo()
+    if not nome:
+        print("canal não encontrado ou nenhum ativo", file=sys.stderr)
+        return 1
+    print(pasta(nome))
+    return 0
+
+
+def cmd_importar(args):
+    """Copia (não move) o voice.md do pacote original em inglês para um canal, sem sobrescrever."""
+    origem = os.path.expanduser(args.de or ORIGINAL_VOICE)
+    if not os.path.isfile(origem):
+        print(f"Não achei {origem}. Nada para importar.")
+        return 1
+    nome = resolver(args.nome) or slug(args.nome)
+    p = pasta(nome)
+    if not os.path.exists(os.path.join(p, "canal.json")):
+        print(f"O canal {nome} não existe. Crie antes com: canais.py criar {nome}", file=sys.stderr)
+        return 1
+    destino = os.path.join(p, "voz-original-en.md")
+    if os.path.exists(destino):
+        print(f"{destino} já existe. Nada foi alterado.", file=sys.stderr)
+        return 1
+    shutil.copyfile(origem, destino)
+    print(f"Copiado para {destino}. O original continua onde estava.")
+    print("Peça ao Claude para passar o que serve para o voz.md do canal, em português.")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Gerencia os canais do YouTube do pacote.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    s = sub.add_parser("listar", help="mostra os canais")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_listar)
+
+    s = sub.add_parser("criar", help="cria a pasta de um canal")
+    s.add_argument("nome")
+    s.add_argument("--arroba", help="o @ do canal")
+    s.add_argument("--tipo", choices=TIPOS, default="pessoal",
+                   help="pessoal, marca, nicho (canal temático ou de fã) ou persona (personagem feito com IA)")
+    s.add_argument("--persona", help="nome da skill de persona que deve ser lida junto")
+    s.add_argument("--fuso", default="America/Sao_Paulo", help="fuso do público (padrão America/Sao_Paulo)")
+    s.add_argument("--ppm", type=int, default=150, help="palavras por minuto de quem fala (padrão 150)")
+    s.add_argument("--usar", action="store_true", help="já deixa este canal ativo")
+    s.set_defaults(fn=cmd_criar)
+
+    s = sub.add_parser("usar", help="troca o canal ativo")
+    s.add_argument("nome")
+    s.set_defaults(fn=cmd_usar)
+
+    s = sub.add_parser("ativo", help="mostra o canal ativo")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_ativo)
+
+    s = sub.add_parser("pasta", help="imprime a pasta de um canal (ou do ativo)")
+    s.add_argument("nome", nargs="?")
+    s.set_defaults(fn=cmd_pasta)
+
+    s = sub.add_parser("importar", help="copia o voice.md do pacote original para um canal")
+    s.add_argument("nome")
+    s.add_argument("--de", help="caminho do voice.md (padrão ~/.claude/youtube/voice.md)")
+    s.set_defaults(fn=cmd_importar)
+
+    args = ap.parse_args()
+    sys.exit(args.fn(args))
+
+
+if __name__ == "__main__":
+    main()
