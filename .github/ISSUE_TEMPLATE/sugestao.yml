@@ -1,0 +1,24 @@
+name: Sugestão
+description: Uma fórmula de gancho, um vício de texto, uma regra que mudou ou uma ideia nova
+title: "[sugestão] "
+labels: [sugestão]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Do que se trata?
+      options:
+        - Fórmula de gancho nova
+        - Vício de texto para o humanizador
+        - Regra do YouTube ou do CONAR que mudou
+        - Skill ou ferramenta nova
+        - Outra coisa
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: A ideia
+      description: Se for uma fórmula de gancho, mande um exemplo real em português. Se for uma regra que mudou, mande a fonte e a data.
+    validations:
+      required: true

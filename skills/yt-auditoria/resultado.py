@@ -1,0 +1,378 @@
+#!/usr/bin/env python3
+"""
+resultado.py - descobre o que funciona no PRÓPRIO canal: lê a exportação de
+conteúdo do YouTube Studio, cruza com o historico.md do canal e ranqueia as
+fórmulas de título e de gancho pelo desempenho real.
+
+O /yt-viral responde "o que funciona no meu nicho". Este responde "o que
+funciona comigo", que é a pergunta que decide o próximo vídeo.
+
+Como exportar do Studio
+  Studio -> Análises -> Modo avançado (canto superior direito) -> Conteúdo,
+  período "Todo o período" ou "Último ano" -> ícone de download -> "Valores
+  separados por vírgula (.csv)". Vem um .zip: use o arquivo "Dados da tabela.csv"
+  ("Table data.csv" com o Studio em inglês). O script também aceita o .zip inteiro.
+
+O que ele mede, por vídeo
+  MÚLTIPLO   views divididas pela mediana do canal, com Shorts e longos separados
+  CTR        taxa de cliques das impressões (se a coluna existir na exportação)
+  RETENÇÃO   porcentagem média assistida (se a coluna existir)
+
+E por fórmula
+  A fórmula de TÍTULO vem das 21 fórmulas do yt-roteiro/ganchos.json, aplicadas ao
+  título. A fórmula de GANCHO vem do historico.md (o /yt-roteiro anota ao publicar).
+  Uma fórmula só ganha veredito com 3 vídeos ou mais; abaixo disso, é anedota.
+
+Uso
+  python3 resultado.py "Dados da tabela.csv"
+  python3 resultado.py exportacao.zip --canal lia          # usa e grava na pasta do canal
+  python3 resultado.py "Dados da tabela.csv" --historico historico.md --json
+"""
+
+import argparse
+import csv
+import io
+import json
+import os
+import re
+import statistics
+import sys
+import unicodedata
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "yt-roteiro"))
+from gancho import classify  # noqa: E402
+
+FORMULAS = {}
+try:
+    with open(os.path.join(HERE, "..", "yt-roteiro", "ganchos.json"), encoding="utf-8") as _fh:
+        FORMULAS = {h["id"]: h["name"] for h in json.load(_fh)["hooks"]}
+except (OSError, ValueError, KeyError):
+    pass
+
+
+def _regras(secao):
+    try:
+        with open(os.path.join(HERE, "..", "yt-canais", "regras.json"), encoding="utf-8") as fh:
+            return json.load(fh).get(secao, {})
+    except (OSError, ValueError):
+        return {}
+
+
+SHORT_MAX = _regras("shorts").get("duracao_maxima_segundos", 180)
+MIN_GRUPO = 3
+MIN_FORMATO = 6
+
+
+def fold(s):
+    s = unicodedata.normalize("NFD", (s or "").lower())
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").strip()
+
+
+# ---------- leitura da exportação do Studio ----------
+
+def coluna(nome):
+    """Nome de coluna do Studio (português ou inglês) -> chave interna."""
+    n = fold(nome)
+    if n in ("conteudo", "content", "id do video", "video id"):
+        return "id"
+    if "titulo" in n or n == "video title" or n == "title":
+        return "titulo"
+    if "publicacao" in n or "publish" in n:
+        return "publicado"
+    if "taxa de cliques" in n or "click-through" in n or n.startswith("ctr"):
+        return "ctr"
+    if n in ("impressoes", "impressions"):
+        return "impressoes"
+    if "porcentagem media" in n or "average percentage" in n or "percentual medio" in n:
+        return "pct"
+    if "duracao media" in n or "average view duration" in n:
+        return "duracao_media"
+    if n in ("duracao", "duration", "duracao (s)"):
+        return "duracao"
+    if n in ("visualizacoes", "views"):
+        return "views"
+    if "tempo de exibicao" in n or "watch time" in n:
+        return "horas"
+    if n in ("inscritos", "subscribers", "inscricoes"):
+        return "inscritos"
+    return None
+
+
+def numero(v):
+    """'1.234' / '1,234' / '4,5' / '4.5' / '0:03:45' / '12%' -> float."""
+    s = str(v or "").strip().replace("%", "").replace(" ", "").replace(" ", "")
+    if not s or s in ("-", "—"):
+        return None
+    if ":" in s:
+        try:
+            p = [float(x) for x in s.split(":")]
+        except ValueError:
+            return None
+        return p[0] * 3600 + p[1] * 60 + p[2] if len(p) == 3 else p[0] * 60 + p[1]
+    if "," in s and "." in s:
+        s = s.replace(".", "").replace(",", ".") if s.rfind(",") > s.rfind(".") else s.replace(",", "")
+    elif "," in s:
+        a, b = s.split(",", 1)
+        s = a + b if (len(b) == 3 and a.isdigit() and len(a) <= 3 and "," not in b) else a + "." + b
+    elif re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s):
+        s = s.replace(".", "")                                # 12.345 = doze mil
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def ler_texto(caminho):
+    if caminho.lower().endswith(".zip"):
+        with zipfile.ZipFile(caminho) as z:
+            nomes = [n for n in z.namelist() if n.lower().endswith(".csv")]
+            preferidos = [n for n in nomes if re.search(r"(?i)tabela|table", n)] or nomes
+            if not preferidos:
+                raise ValueError("o .zip não tem nenhum .csv")
+            dados = z.read(preferidos[0])
+    else:
+        with open(caminho, "rb") as fh:
+            dados = fh.read()
+    if dados[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return dados.decode("utf-16")
+    return dados.decode("utf-8-sig", errors="replace")
+
+
+def ler_exportacao(caminho):
+    texto = ler_texto(caminho)
+    primeira = texto.splitlines()[0] if texto else ""
+    delim = "\t" if primeira.count("\t") > primeira.count(",") else (";" if primeira.count(";") > primeira.count(",") else ",")
+    leitor = csv.reader(io.StringIO(texto), delimiter=delim)
+    cab = next(leitor, [])
+    mapa = {i: coluna(c) for i, c in enumerate(cab)}
+    if "views" not in mapa.values() or "titulo" not in mapa.values():
+        raise ValueError("não achei as colunas de título e visualizações - é o 'Dados da tabela.csv' do modo avançado?")
+    videos = []
+    for linha in leitor:
+        r = {}
+        for i, cel in enumerate(linha):
+            k = mapa.get(i)
+            if k:
+                r[k] = cel.strip()
+        if not r.get("titulo") or fold(r.get("id", "")) == "total" or fold(r.get("titulo", "")) == "total":
+            continue
+        v = {"id": r.get("id", ""), "titulo": r["titulo"], "publicado": r.get("publicado", ""),
+             "views": numero(r.get("views")) or 0}
+        for k in ("duracao", "ctr", "pct", "impressoes", "duracao_media", "horas", "inscritos"):
+            v[k] = numero(r.get(k))
+        videos.append(v)
+    return videos
+
+
+# ---------- historico.md ----------
+
+LINHA = re.compile(r"^\s*-\s*(\d{4}-\d{2}-\d{2})\s*\|(.*)$")
+
+
+def ler_historico(caminho):
+    """Linhas no formato:  - 2026-12-01 | gancho: o-erro | título: ... | thumb: ... | id: abc123
+    Devolve {título dobrado: {...}} e {id: {...}}."""
+    por_titulo, por_id = {}, {}
+    if not caminho or not os.path.exists(caminho):
+        return por_titulo, por_id
+    with open(caminho, encoding="utf-8", errors="replace") as fh:
+        for linha in fh:
+            m = LINHA.match(linha)
+            if not m:
+                continue
+            reg = {"data": m.group(1)}
+            for parte in m.group(2).split("|"):
+                if ":" in parte:
+                    k, v = parte.split(":", 1)
+                    reg[fold(k)] = v.strip().strip('"')
+            g = reg.get("gancho", "")
+            if g and g not in FORMULAS:                       # aceita o nome ("O Erro") além do id
+                for fid, nome in FORMULAS.items():
+                    if fold(nome) == fold(g):
+                        reg["gancho"] = fid
+            if reg.get("titulo"):
+                por_titulo[fold(reg["titulo"])] = {**por_titulo.get(fold(reg["titulo"]), {}), **reg}
+            if reg.get("id"):
+                por_id[reg["id"]] = {**por_id.get(reg["id"], {}), **reg}
+    return por_titulo, por_id
+
+
+# ---------- análise ----------
+
+def mediana(xs):
+    xs = [x for x in xs if x is not None]
+    return statistics.median(xs) if xs else None
+
+
+def analisar(videos, historico=({}, {})):
+    por_titulo, por_id = historico
+    for v in videos:
+        d = v.get("duracao")
+        v["formato"] = "short" if d is not None and d <= SHORT_MAX else "longo"
+        fid, nome, hits = classify(v["titulo"])
+        v["formula_titulo"] = fid
+        reg = por_id.get(v["id"]) or por_titulo.get(fold(v["titulo"])) or {}
+        v["formula_gancho"] = reg.get("gancho") or None
+        v["no_historico"] = bool(reg)
+    formatos, avisos = {}, []
+    for fmt in ("longo", "short"):
+        vs = [v for v in videos if v["formato"] == fmt]
+        if not vs:
+            continue
+        if len(vs) < MIN_FORMATO:
+            avisos.append(f"só {len(vs)} vídeo(s) {fmt}(s): pouco para tirar mediana, ficaram de fora")
+            for v in vs:
+                v["multiplo"] = None
+            continue
+        med = statistics.median(v["views"] for v in vs) or 1
+        for v in vs:
+            v["multiplo"] = round(v["views"] / med, 2)
+        formatos[fmt] = {"videos": len(vs), "mediana_views": med,
+                         "ctr_mediano": mediana(v["ctr"] for v in vs),
+                         "pct_mediano": mediana(v["pct"] for v in vs)}
+
+    def grupos(chave, sem_formula=True):
+        out = []
+        for fmt in formatos:
+            base = [v for v in videos if v["formato"] == fmt and v.get("multiplo") is not None]
+            ids = sorted({v[chave] for v in base if v[chave]})
+            for fid in ids + ([None] if sem_formula else []):
+                vs = [v for v in base if v[chave] == fid]
+                if not vs:
+                    continue
+                out.append({"formato": fmt, "formula_id": fid,
+                            "formula": FORMULAS.get(fid, "sem fórmula reconhecida") if fid else "sem fórmula reconhecida",
+                            "videos": len(vs), "multiplo_mediano": round(statistics.median(v["multiplo"] for v in vs), 2),
+                            "ctr_mediano": mediana(v["ctr"] for v in vs), "pct_mediano": mediana(v["pct"] for v in vs),
+                            "sinal": len(vs) >= MIN_GRUPO})
+        out.sort(key=lambda g: (g["formato"], not g["sinal"], -g["multiplo_mediano"]))
+        return out
+
+    com_gancho = [v for v in videos if v["formula_gancho"]]
+    return {"videos": len(videos), "formatos": formatos, "avisos": avisos,
+            "titulos": grupos("formula_titulo"),
+            "ganchos": grupos("formula_gancho", sem_formula=False) if com_gancho else [],
+            "fora_do_historico": sum(1 for v in videos if not v["formula_gancho"]),
+            "no_historico": sum(1 for v in videos if v["no_historico"]),
+            "ranking": sorted((v for v in videos if v.get("multiplo") is not None), key=lambda v: -v["multiplo"])}
+
+
+# ---------- saída ----------
+
+def br(x, casas=1):
+    return "-" if x is None else f"{x:.{casas}f}".replace(".", ",")
+
+
+def mil(n):
+    return f"{int(n):,}".replace(",", ".")
+
+
+def veredito(g):
+    if not g["sinal"]:
+        return "pouco dado"
+    if g["multiplo_mediano"] >= 1.3:
+        return "FUNCIONA AQUI"
+    if g["multiplo_mediano"] <= 0.75:
+        return "não funciona aqui"
+    return "na média"
+
+
+def render(a, out=sys.stdout):
+    print(f"\n  RESULTADO DO CANAL  ·  {a['videos']} vídeos", file=out)
+    for fmt, f in a["formatos"].items():
+        print(f"    {fmt:<6} {f['videos']:>3} vídeos   mediana {mil(f['mediana_views'])} views   "
+              f"CTR {br(f['ctr_mediano'])}%   assistido {br(f['pct_mediano'])}%", file=out)
+    for av in a["avisos"]:
+        print(f"    {av}", file=out)
+
+    def tabela(titulo, grupos):
+        print(f"\n  {titulo}", file=out)
+        for fmt in a["formatos"]:
+            gs = [g for g in grupos if g["formato"] == fmt]
+            if not gs:
+                continue
+            print(f"    [{fmt}]", file=out)
+            for g in gs:
+                print(f"    {br(g['multiplo_mediano'], 2):>6}x  {g['videos']:>2} vídeo(s)  CTR {br(g['ctr_mediano']):>4}%  "
+                      f"assistido {br(g['pct_mediano']):>4}%   {g['formula'][:30]:<30} {veredito(g)}", file=out)
+
+    tabela("FÓRMULAS DE TÍTULO  (múltiplo mediano sobre o próprio canal)", a["titulos"])
+    if a["ganchos"]:
+        tabela("FÓRMULAS DE GANCHO  (do historico.md)", a["ganchos"])
+        print(f"    {a['fora_do_historico']} vídeo(s) sem a fórmula do gancho no historico.md ficaram fora desta tabela",
+              file=out)
+    else:
+        print("\n  FÓRMULAS DE GANCHO  nenhum vídeo da exportação está no historico.md com a fórmula do gancho.\n"
+              "                      O /yt-roteiro anota ao publicar; com o tempo esta tabela aparece.", file=out)
+    print("\n  MELHORES", file=out)
+    for v in a["ranking"][:5]:
+        print(f"    {br(v['multiplo'], 2):>6}x  {mil(v['views']):>9} views  {v['formato']:<5}  {v['titulo'][:60]}", file=out)
+    print("  PIORES", file=out)
+    for v in a["ranking"][-5:][::-1]:
+        print(f"    {br(v['multiplo'], 2):>6}x  {mil(v['views']):>9} views  {v['formato']:<5}  {v['titulo'][:60]}", file=out)
+    print("\n  O múltiplo mede o vídeo contra o próprio canal, não o título sozinho: assunto, thumbnail e\n"
+          "  época também entram. Uma fórmula só ganha veredito com 3 vídeos ou mais.\n", file=out)
+
+
+def para_markdown(a):
+    lin = ["# Resultado do canal", "", f"{a['videos']} vídeos. Múltiplo sobre a mediana do próprio canal, Shorts e longos separados.", ""]
+    for nome, grupos in (("Fórmulas de título", a["titulos"]), ("Fórmulas de gancho", a["ganchos"])):
+        if not grupos:
+            continue
+        lin += [f"## {nome}", "", "| formato | fórmula | vídeos | múltiplo | CTR | assistido | veredito |", "| --- | --- | --- | --- | --- | --- | --- |"]
+        for g in grupos:
+            lin.append(f"| {g['formato']} | {g['formula']} | {g['videos']} | {br(g['multiplo_mediano'], 2)}x | "
+                       f"{br(g['ctr_mediano'])}% | {br(g['pct_mediano'])}% | {veredito(g)} |")
+        lin.append("")
+    return "\n".join(lin) + "\n"
+
+
+def main():
+    for fluxo in (sys.stdout, sys.stderr):
+        try:
+            fluxo.reconfigure(encoding="utf-8")
+        except (AttributeError, ValueError):
+            pass
+    ap = argparse.ArgumentParser(description="O que funciona no próprio canal, a partir da exportação do Studio.")
+    ap.add_argument("exportacao", help='"Dados da tabela.csv" do modo avançado do Studio, ou o .zip inteiro')
+    ap.add_argument("--canal", help="lê o historico.md deste canal e grava resultados.md na pasta dele")
+    ap.add_argument("--historico", help="caminho de um historico.md (se não usar --canal)")
+    ap.add_argument("--json", action="store_true")
+    a = ap.parse_args()
+    if not os.path.exists(a.exportacao):
+        print(f"arquivo não encontrado: {a.exportacao}", file=sys.stderr)
+        sys.exit(2)
+    pasta = None
+    if a.canal:
+        sys.path.insert(0, os.path.join(HERE, "..", "yt-canais"))
+        import canais                                                     # noqa: E402
+        nome = canais.resolver(a.canal)
+        if not nome:
+            print(f'canal "{a.canal}" não existe. Crie com: canais.py criar {canais.slug(a.canal)}', file=sys.stderr)
+            sys.exit(2)
+        pasta = canais.pasta(nome)
+    hist = a.historico or (os.path.join(pasta, "historico.md") if pasta else None)
+    try:
+        videos = ler_exportacao(a.exportacao)
+    except (ValueError, zipfile.BadZipFile) as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(2)
+    if not videos:
+        print("nenhum vídeo nessa exportação", file=sys.stderr)
+        sys.exit(2)
+    res = analisar(videos, ler_historico(hist))
+    if a.json:
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+    else:
+        render(res)
+    if pasta:
+        destino = os.path.join(pasta, "resultados.md")
+        with open(destino, "w", encoding="utf-8") as fh:
+            fh.write(para_markdown(res))
+        print(f"gravado em {destino}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

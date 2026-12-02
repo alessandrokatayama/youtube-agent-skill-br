@@ -23,11 +23,25 @@ outro.
 Auditoria que lista vinte problemas é um jeito de fugir do único que importa.
 Esta termina em UMA correção.
 
+Uma ferramenta fica nesta pasta e ela roda:
+
+```bash
+python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro da exportação
+```
+
 ## Antes de olhar
 
 1. Leia `{pasta do canal}/voz.md` e `{pasta do canal}/historico.md`, se
    existirem.
-2. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
+2. **Peça a exportação de conteúdo do Studio**: Análises, Modo avançado,
+   Conteúdo, período de "Todo o período" ou "Último ano", ícone de download,
+   "Valores separados por vírgula (.csv)". Rode o `resultado.py` com ela e o
+   `--canal`. Ele mostra, com Shorts e longos separados, quais fórmulas de título
+   (e de gancho, se o histórico tiver) ficam acima e abaixo da mediana do próprio
+   canal, com CTR e porcentagem assistida, e grava `resultados.md` na pasta do
+   canal, que o `/yt-titulo` passa a ler. Uma fórmula com menos de 3 vídeos não
+   tem veredito: não tire conclusão dela.
+3. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
    exportações) e diga de onde veio cada número que você citar.
 
 ## O que olhar, nesta ordem

@@ -1,0 +1,42 @@
+name: Um script não funcionou
+description: Um comando deu erro ou não leu o seu arquivo
+title: "[erro] "
+labels: [erro]
+body:
+  - type: input
+    id: comando
+    attributes:
+      label: Qual comando você rodou?
+      placeholder: python skills\yt-retencao\retencao.py retencao.csv --duracao 10:35
+    validations:
+      required: true
+  - type: textarea
+    id: saida
+    attributes:
+      label: O que apareceu?
+      description: Cole a mensagem de erro inteira.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Windows, macOS, Linux]
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Versão do Python
+      description: A saída de `python --version`.
+  - type: textarea
+    id: arquivo
+    attributes:
+      label: Um pedaço do arquivo (opcional)
+      description: As primeiras linhas do arquivo que não foi lido. Troque títulos e números se não quiser que fiquem públicos; o formato é o que importa.
+      render: text

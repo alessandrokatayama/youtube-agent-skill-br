@@ -43,6 +43,8 @@ TURN = re.compile(r"(?i)\b(?:mas|só que|porém|porem|o problema|na verdade|acon
 SHIFT = re.compile(r"(?i)^\s*(?:agora (?:vamos|a gente)|como eu (?:falei|disse|mostrei)|e aí a gente vai|"
                    r"vamos (?:pro|para o|para a|pra|falar)|pr[óo]ximo ponto|segundo ponto|terceiro ponto|"
                    r"outra coisa|mudando de assunto|antes de (?:continuar|seguir))")
+PUBLI = re.compile(r"(?i)\b(?:patroc[íi]n\w*|oferecimento|cupom|c[óo]digo de desconto|link (?:de|com) (?:desconto|afiliad)|"
+                   r"parceria paga|publi(?:cidade)?)\b")
 TRAILING = re.compile(r"(?i)\b(?:e|mas|então|aí|que|de|do|da|pra|com|porque)\s*[,]?\s*$")
 
 
@@ -102,12 +104,16 @@ def evaluate(sents, i, j):
 def find(sents, lo=20, hi=55, top=5):
     cands = []
     for i, s in enumerate(sents):
-        if DEPENDENT.match(s["texto"]) or is_filler(s["texto"]) or len(s["texto"].split()) < 4:
+        if DEPENDENT.match(s["texto"]) or is_filler(s["texto"]) or len(s["texto"].split()) < 4 \
+                or PUBLI.search(s["texto"]) or SHIFT.match(s["texto"]):
             continue
         best = None
         for j in range(i, len(sents)):
             dur = sents[j]["fim"] - s["inicio"]
             if dur > hi:
+                break
+            # Leitura de patrocínio não vira Short: fora do vídeo ela perde o contexto e a identificação.
+            if PUBLI.search(sents[j]["texto"]):
                 break
             # O trecho não atravessa troca de assunto nem pausa longa de fim de seção.
             if j > i and (SHIFT.match(sents[j]["texto"]) or sents[j]["inicio"] - sents[j - 1]["fim"] > 2.5):

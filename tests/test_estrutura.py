@@ -101,3 +101,19 @@ def test_readme_lista_todas_as_skills():
     readme = (RAIZ / "README.md").read_text(encoding="utf-8")
     for nome in NOMES:
         assert f"`/{nome}`" in readme, nome
+
+
+def test_versao_do_plugin_e_a_do_changelog():
+    versao = json.loads((RAIZ / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))["version"]
+    primeira = re.search(r"^## (\d+\.\d+\.\d+)", (RAIZ / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
+    assert primeira and primeira.group(1) == versao
+
+
+def test_modelos_de_issue_em_portugues():
+    modelos = list((RAIZ / ".github" / "ISSUE_TEMPLATE").glob("*.yml"))
+    assert len(modelos) >= 3
+    for m in modelos:
+        if m.name != "config.yml":
+            texto = m.read_text(encoding="utf-8")
+            assert re.search(r"(?i)\b(?:você|não|seu|sua|qual|que)\b", texto), m.name
+            assert not re.search(r"(?i)\b(?:what|describe|expected|steps to reproduce)\b", texto), m.name

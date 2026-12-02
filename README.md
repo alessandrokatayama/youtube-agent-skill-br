@@ -18,6 +18,27 @@ nada é publicado sem você.
 **Para quem é:** criador de conteúdo, editor, agência, empresa com canal,
 canal temático ou de fã, e quem cria personagem ou apresentador virtual com IA.
 
+## Comece aqui em 5 minutos
+
+Não precisa de canal, de arquivo nem de cadastro. A pasta [`exemplos/`](exemplos/)
+tem um canal fictício completo: o roteiro, a gravação, a retenção, a descrição e
+a exportação do Studio. Baixe o repositório e rode, da pasta dele:
+
+```bash
+python3 skills/yt-roteiro/gancho.py exemplos/ganchos.txt
+python3 skills/yt-roteiro/batidas.py exemplos/roteiro.txt --alvo 2:30
+python3 skills/yt-retencao/retencao.py exemplos/retencao.csv --transcricao exemplos/video.srt
+python3 skills/yt-auditoria/resultado.py exemplos/studio-conteudo.csv --historico exemplos/historico.md
+```
+
+Em um minuto você vê o gancho vencedor de cinco opções, os erros de um roteiro
+antes de gravar, o segundo exato em que o público saiu do vídeo e quais fórmulas
+de título funcionam no canal. Os outros exemplos e o que cada um deve mostrar
+estão em [`exemplos/README.md`](exemplos/README.md). No Windows, use `python` no
+lugar de `python3`.
+
+Gostou? Instale (abaixo) e troque os exemplos pelos seus arquivos.
+
 ## O que ele faz
 
 Uma das skills escreve o roteiro a partir de 21 fórmulas de gancho e dá nota ao
@@ -93,7 +114,7 @@ falar as palavras em voz alta.
 | `/yt-shorts` | Os Shorts que já estão dentro do vídeo longo, achados por script na transcrição, com uma primeira frase nova para cada um. |
 | `/yt-seo` | A descrição, as tags que valem a pena, as três buscas que o vídeo deveria ganhar e a identificação de publi antes do "...mais". |
 | `/yt-capitulos` | Capítulos a partir da transcrição, conferidos pelas regras do YouTube para aparecerem. Também confere um bloco já escrito. |
-| `/yt-auditoria` | O canal inteiro, terminando em UMA correção em vez de vinte. |
+| `/yt-auditoria` | O canal inteiro, terminando em UMA correção em vez de vinte. Lê a exportação do Studio e mostra quais fórmulas de título e de gancho funcionam no seu próprio canal. |
 | `/yt-humano` | O humanizador. Tira travessão, clichê de IA, tradução literal e "se inscreve e ativa o sininho", e dá nota. |
 
 ## Vários canais
@@ -139,6 +160,7 @@ python3 skills/yt-roteiro/gancho.py ganchos.txt                     # painel de 
 python3 skills/yt-roteiro/batidas.py roteiro.txt --alvo 10:00       # cronometra o roteiro antes de gravar
 python3 skills/yt-roteiro/calibrar.py medir --pasta acervo          # mede a nota do gancho no seu nicho
 python3 skills/yt-shorts/trechos.py video.srt                       # os trechos que funcionam como Short
+python3 skills/yt-auditoria/resultado.py "Dados da tabela.csv"      # o que funciona no seu próprio canal
 python3 skills/yt-titulo/titulo.py --titulo "..." --thumb "..."     # título e thumbnail como um par
 python3 skills/yt-edicao/cortes.py transcricao.srt                  # lista de cortes
 python3 skills/yt-capitulos/capitulos.py transcricao.srt            # capítulos que valem
@@ -225,11 +247,33 @@ O `descricao.py` reconhece link de afiliado da Amazon, Shopee, Mercado Livre,
 Hotmart, Kiwify, Eduzz, Monetizze e Magalu, e dá erro quando a identificação
 falta ou está escondida depois do "...mais".
 
+## O que funciona no seu próprio canal
+
+O `/yt-viral` responde "o que funciona no meu nicho". O `resultado.py` responde
+"o que funciona comigo". Ele lê a exportação de conteúdo do Studio (Análises,
+Modo avançado, Conteúdo, ícone de download, .csv), cruza com o `historico.md`
+que as skills gravam ao publicar e mostra, com Shorts e longos separados, o
+múltiplo de cada fórmula de título e de gancho sobre a mediana do canal, com CTR
+e porcentagem assistida:
+
+```
+  FÓRMULAS DE TÍTULO  (múltiplo mediano sobre o próprio canal)
+    [longo]
+      2,87x   5 vídeo(s)  CTR  7,4%  assistido 44,5%   Eu Testei                      FUNCIONA AQUI
+      1,61x   3 vídeo(s)  CTR  6,0%  assistido 47,1%   A Pergunta                     FUNCIONA AQUI
+      0,64x   4 vídeo(s)  CTR  4,0%  assistido 32,4%   A Lista                        não funciona aqui
+      0,96x   2 vídeo(s)  CTR  5,4%  assistido 39,5%   O Erro                         pouco dado
+```
+
+(Saída do canal fictício de `exemplos/`.) Com `--canal`, o resultado vai para o
+`resultados.md` do canal, e o `/yt-titulo` passa a priorizar o que funciona ali.
+Uma fórmula só ganha veredito com 3 vídeos ou mais.
+
 ## Calibrar a nota do gancho no seu nicho
 
-A nota do gancho ainda não foi medida num acervo brasileiro. O `calibrar.py`
-faz essa medição na sua máquina, do mesmo jeito que o autor original fez em
-inglês: os primeiros 15 segundos da legenda automática dos vídeos mais vistos e
+A primeira medição brasileira usou canais de tecnologia, ciência e notícias. O
+`calibrar.py` mede de novo no seu nicho, na sua máquina, do mesmo jeito que o
+autor original fez em inglês: os primeiros 15 segundos da legenda automática dos vídeos mais vistos e
 dos menos vistos de cada canal.
 
 ```bash
@@ -355,8 +399,9 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São quase 300 testes automáticos, que rodam no GitHub a cada envio, em Linux,
-Windows e macOS e em várias versões do Python. Eles conferem os treze scripts,
+São mais de 350 testes automáticos, que rodam no GitHub a cada envio, em Linux,
+Windows e macOS e em várias versões do Python. Eles rodam cada exemplo da pasta
+`exemplos/` de ponta a ponta e conferem os catorze scripts,
 os dados (as 21 fórmulas e o léxico) e a coerência do pacote: toda skill segue
 a regra de canais e termina na trava, todo script ou comando que uma skill cita
 existe, nenhum nome do pacote original ficou para trás e nenhum canal real
@@ -403,6 +448,7 @@ skills/yt-capitulos/capitulos.py     capítulos a partir da transcrição, e o -
 skills/yt-retencao/retencao.py       leitura da retenção exportada do Studio
 skills/yt-viral/swipe.py             ranking por múltiplo, Shorts e longos separados
 skills/yt-seo/descricao.py           prévia do "...mais", busca, publi, hashtags e limites
+skills/yt-auditoria/resultado.py     o que funciona no próprio canal, pela exportação do Studio
 skills/yt-humano/cliches.json        o léxico, com o bloco de vícios de canal
 skills/yt-humano/humanizar.py        as três passadas de limpeza
 skills/yt-humano/detectar.py         o painel de cinco critérios do texto
@@ -410,7 +456,10 @@ skills/yt-canais/canais.py           cria, lista, troca e importa os canais
 skills/yt-canais/voz.md              modelo do perfil de voz, copiado para cada canal
 skills/yt-canais/regras.md           as regras de plataforma e de publicidade, com data de revisão
 skills/yt-canais/regras.json         os números que os scripts usam
+exemplos/                            um canal fictício completo para testar tudo sem arquivo seu
 tests/                               os testes automáticos
+CHANGELOG.md                         o que mudou em cada versão
+CONTRIBUTING.md                      como sugerir, reportar e contribuir
 .github/workflows/testes.yml         roda os testes no GitHub a cada envio
 ```
 

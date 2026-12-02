@@ -76,8 +76,22 @@ pelo clique. Quem pode usar e o que fica de fora estão em `../yt-canais/regras.
 - Acento importa para quem busca: confira com `/yt-seo` se o termo que o
   público digita tem acento ou não.
 
-No "publica", acrescente em `{pasta do canal}/historico.md` o título e o texto
-da thumbnail escolhidos, com a data.
+Antes de escrever, se existir `{pasta do canal}/resultados.md` (gravado pelo
+`/yt-auditoria`), leia: ele diz quais fórmulas de título funcionam **neste
+canal**. Uma fórmula marcada "FUNCIONA AQUI" vale mais que qualquer padrão do
+nicho; uma marcada "não funciona aqui" só entra se o usuário pedir.
+
+No "publica", grave o título e a thumbnail em `{pasta do canal}/historico.md`.
+Se a linha mais recente veio do `/yt-roteiro` e ainda não tem título, complete
+essa mesma linha; senão, crie uma nova:
+
+```
+- 2026-12-01 | gancho: o-erro | primeira: "..." | título: Deixei uma IA cuidar do meu canal | thumb: NÃO ENCOSTEI
+```
+
+Depois que o vídeo for publicado, peça o id do vídeo (as 11 letras e números
+depois de `watch?v=`) e acrescente `| id: abc123XYZ_0` na linha. Com o id, o
+cruzamento com o Studio não depende do título ficar igual.
 
 ## A trava
 

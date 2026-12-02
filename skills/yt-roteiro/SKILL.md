@@ -165,8 +165,15 @@ nota, só para não tratá-la como previsão.
 - **Persona feita com IA** não testou, não comprou e não viveu nada. Ver
   `/yt-canais`.
 
-No "publica", acrescente em `{pasta do canal}/historico.md` a data, a fórmula
-do gancho e a primeira frase, para o `/yt-auditoria` ter histórico depois.
+No "publica", acrescente uma linha em `{pasta do canal}/historico.md`, neste
+formato exato, porque o `resultado.py` do `/yt-auditoria` lê essa linha:
+
+```
+- 2026-12-01 | gancho: o-erro | primeira: "Seus primeiros 30 segundos são o motivo..."
+```
+
+`gancho` é o `id` da fórmula vencedora no `ganchos.json`. Quando o título for
+escolhido no `/yt-titulo`, ele completa esta mesma linha.
 
 ## A trava
 

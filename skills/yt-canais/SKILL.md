@@ -38,6 +38,7 @@ python3 canais.py importar lia        # traz o voice.md do pacote original em in
             voz.md        como este canal fala na câmera
             swipe.md      o que funciona no nicho deste canal (/yt-viral)
             historico.md  o que foi publicado e respondido (/yt-roteiro, /yt-titulo, /yt-resposta...)
+            resultados.md o que funciona neste canal, lido da exportação do Studio (/yt-auditoria)
             plano.md      a semana deste canal (/yt-plano)
 ```
 

@@ -111,11 +111,30 @@ def analyse(rows, duration=None, axis=None):
         d = ys[i - 1] - ys[i]
         span = (xs[i] - xs[i - 1]) or 1
         drops.append((d / span, xs[i - 1], xs[i], d))
-    steep = sorted(drops, reverse=True)
+    # Um penhasco é um MOMENTO: amostras seguidas com queda íngreme viram um só, com a perda somada.
+    taxas = sorted(r for r, _, _, _ in drops)
+    base = taxas[len(taxas) // 2] if taxas else 0
+    limite = max(base * 3, 1e-9)
+    eventos, atual = [], None
+    for rate, x0, x1, d in drops:
+        if rate > limite and d > 0:
+            if atual and abs(x0 - atual[1]) < 1e-9:
+                atual = [atual[0], x1, atual[2] + d]
+            else:
+                if atual:
+                    eventos.append(atual)
+                atual = [x0, x1, d]
+        elif atual:
+            eventos.append(atual)
+            atual = None
+    if atual:
+        eventos.append(atual)
+    eventos = [e for e in eventos if e[2] > 0.8 and e[0] >= cutoff]       # a abertura já é o VAZAMENTO
+    eventos.sort(key=lambda e: -e[2])
     cliffs = [{"de": round(a1, 2), "ate": round(b1, 2), "perdeu": round(d, 2),
                "segundo": (round(at(a1), 1) if at(a1) is not None else None),
                "ate_segundo": (round(at(b1), 1) if at(b1) is not None else None)}
-              for _, a1, b1, d in steep[:5] if d > 0.8]
+              for a1, b1, d in eventos[:5]]
     middle = [rate for rate, x0, _, _ in drops if x0 > cutoff]
     slide = sum(middle) / len(middle) if middle else 0.0
     return {"pontos": len(rows), "eixo": axis,
