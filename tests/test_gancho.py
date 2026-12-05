@@ -15,8 +15,8 @@ FORMULAS = ler_json("yt-roteiro/ganchos.json")["hooks"]
 # ---------- ganchos.json ----------
 
 def test_sao_21_formulas_com_id_unico():
-    assert len(FORMULAS) == 21
-    assert len({f["id"] for f in FORMULAS}) == 21
+    assert len(FORMULAS) == 22
+    assert len({f["id"] for f in FORMULAS}) == 22
 
 
 @pytest.mark.parametrize("f", FORMULAS, ids=[f["id"] for f in FORMULAS])

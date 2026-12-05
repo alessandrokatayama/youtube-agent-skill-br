@@ -29,6 +29,7 @@ Uma ferramenta fica nesta pasta e ela roda:
 
 ```bash
 python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro da exportação
+python3 resultado.py --coletar @canal                       # canal público, sem acesso ao Studio
 ```
 
 ## Antes de olhar
@@ -43,7 +44,26 @@ python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro 
    canal, com CTR e porcentagem assistida, e grava `resultados.md` na pasta do
    canal, que o `/yt-titulo` passa a ler. Uma fórmula com menos de 3 vídeos não
    tem veredito: não tire conclusão dela.
-3. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
+3. **Canal que não é do usuário, ou sem acesso ao Studio**: rode
+   `resultado.py --coletar @canal` na máquina dele (usa o `yt-dlp`, o mesmo do
+   `calibrar.py`; instale com `python3 -m pip install yt-dlp`). Ele baixa a lista
+   pública de vídeos e Shorts, com data, curtidas e comentários, grava
+   tudo num JSON (para analisar de novo sem baixar) e analisa. Sem Studio não há CTR nem retenção: diga isso
+   na auditoria e não tire conclusão que dependa deles. Para os ganchos, o
+   `../yt-roteiro/calibrar.py coletar` baixa as legendas automáticas dos vídeos
+   mais e menos vistos; rode o `gancho.py` nos primeiros 15 segundos.
+4. **Leia as três leituras do canal** que o `resultado.py` imprime antes de
+   escolher a correção:
+   - **ALCANCE OU CONTEÚDO**: se os vídeos fracos têm MAIS curtidas por mil
+     views que os fortes, quem chega gosta e faltou gente chegar. A correção
+     está na embalagem (título, thumbnail, assunto), não no vídeo. Se têm MENOS,
+     o vídeo não segura: a correção está no gancho, no ritmo ou na entrega.
+   - **TENDÊNCIA**: os primeiros vídeos contra os mais recentes (os de menos de
+     14 dias ficam fora). Canal que começou forte e caiu pede uma pergunta: o
+     que mudou no meio?
+   - **CONSTÂNCIA**: o intervalo típico, os buracos e se o canal está atrasado.
+   Diga sempre que são leituras de dados públicos, não medição do Studio.
+5. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
    exportações) e diga de onde veio cada número que você citar.
 
 ## O que olhar, nesta ordem
@@ -57,6 +77,9 @@ python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro 
    `../yt-canais/regras.md`). Se for o caso, essa é a correção.
 2. **As thumbnails no tamanho do feed.** Diminua. O que sobrevive? Se três
    estão ilegíveis nesse tamanho, essa é a correção e nada mais importa ainda.
+   Olhe também como conjunto: se várias repetem a mesma imagem (a mesma onda, o
+   mesmo rosto assustado, o mesmo vulcão), no feed parecem o mesmo vídeo, e quem
+   já viu um acha que já viu o outro.
 3. **Os primeiros 15 segundos dos três vídeos mais recentes.** Transcreva e
    rode no `../yt-roteiro/gancho.py`. É aqui que a maioria dos canais perde.
 4. **O ritmo de envio.** Não a frequência: a CONSTÂNCIA. Seis vídeos numa

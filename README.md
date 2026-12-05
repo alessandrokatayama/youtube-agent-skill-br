@@ -37,7 +37,7 @@ python3 canais.py nicho
   Anvisa, react e o conteúdo reutilizado. São 19 nichos em
   [`nichos.json`](skills/yt-canais/nichos.json); assunto que não está lá fica
   como `outro`, com as regras gerais, e funciona do mesmo jeito.
-- **As 21 fórmulas de gancho trazem exemplos em nichos diferentes** (um bolo,
+- **As 22 fórmulas de gancho trazem exemplos em nichos diferentes** (um bolo,
   um extrato do banco, uma fase de jogo, um cachorro que late para a visita).
   Eles mostram a estrutura; o assunto é sempre o do seu canal.
 - **A nota do gancho pode ser calibrada no seu nicho**, e a calibragem fica
@@ -69,7 +69,7 @@ Gostou? Instale (abaixo) e troque os exemplos pelos seus arquivos.
 
 ## O que ele faz
 
-Uma das skills escreve o roteiro a partir de 21 fórmulas de gancho e dá nota ao
+Uma das skills escreve o roteiro a partir de 22 fórmulas de gancho e dá nota ao
 gancho antes de você gastar um take. Uma revisa o título e o texto da thumbnail
 como uma unidade, porque escrever os dois separados é o motivo de metade da
 superfície de clique dizer a mesma coisa duas vezes. Uma lê a exportação de
@@ -132,7 +132,7 @@ falar as palavras em voz alta.
 | comando | o que faz |
 | --- | --- |
 | `/yt-canais` | Vários canais no mesmo pacote: uma pasta por canal com voz, swipe file, histórico e plano separados, o canal em uso e a skill de persona de cada um. |
-| `/yt-roteiro` | Uma ideia vira roteiro. Cinco ganchos a partir de [21 fórmulas](skills/yt-roteiro/ganchos.json), com nota, o roteiro falado com o que está na tela em cada batida, e o mapa de batidas cronometrado antes de gravar. |
+| `/yt-roteiro` | Uma ideia vira roteiro. Cinco ganchos a partir de [22 fórmulas](skills/yt-roteiro/ganchos.json), com nota, o roteiro falado com o que está na tela em cada batida, e o mapa de batidas cronometrado antes de gravar. |
 | `/yt-titulo` | Título e thumbnail como um par, revisados para corte, repetição, palavra vaga e isca. |
 | `/yt-edicao` | A transcrição vira lista de cortes: silêncio, enchimento ("é...", "tipo", "né"), frase recomeçada, com minutagem. |
 | `/yt-resposta` | Os comentários separados em cinco pilhas (inclusive golpe), as respostas na sua voz e qual fixar. |
@@ -301,6 +301,29 @@ e porcentagem assistida:
 `resultados.md` do canal, e o `/yt-titulo` passa a priorizar o que funciona ali.
 Uma fórmula só ganha veredito com 3 vídeos ou mais.
 
+O mesmo script lê também os dados públicos de qualquer canal, pelo yt-dlp, para
+auditar um canal que não é seu ou quando não há acesso ao Studio:
+
+```bash
+python3 -m pip install yt-dlp
+python3 skills/yt-auditoria/resultado.py --coletar @canal
+```
+
+Sem Studio não há CTR nem retenção, então ele soma três leituras do canal:
+
+```
+  ALCANCE OU CONTEÚDO  (curtidas por mil visualizações)
+    [longo] fortes 20,8  ·  fracos 35,6  ->  ALCANCE
+            os vídeos fracos têm MAIS curtidas por visualização: quem chega gosta. Faltou gente chegar -
+            olhe título, thumbnail e assunto antes de mexer no vídeo.
+
+  TENDÊNCIA  (múltiplo mediano, por ordem de publicação)
+    [longo] primeiros 5: 13,10x  ·  últimos 5: 0,07x  ->  CAINDO
+
+  CONSTÂNCIA
+    um vídeo a cada 7 dia(s), em geral; último há 21 dia(s)  ->  ATRASADO
+```
+
 ## Calibrar a nota do gancho no seu nicho
 
 A primeira medição brasileira usou canais de tecnologia, ciência e notícias, e
@@ -352,10 +375,11 @@ propósito: confira as fontes, corrija os dois arquivos e atualize o
   dados. Os comandos foram renomeados (`/yt-roteiro`, `/yt-titulo`,
   `/yt-edicao`, `/yt-resposta`, `/yt-retencao`, `/yt-capitulos`,
   `/yt-auditoria`) para conviver com o original instalado.
-- **As 21 fórmulas de gancho foram reescritas**, não traduzidas. Cada uma tem
+- **As 21 fórmulas de gancho foram reescritas**, não traduzidas, e ganharam
+  uma 22ª, A Cena, para canais de narrativa. Cada uma tem
   três exemplos em português, cada um de um nicho, e regex que reconhecem o
   jeito brasileiro de falar ("todo mundo diz", "se você tem", "testei",
-  "por que o seu"). Os 63 exemplos são classificados na própria fórmula, e isso
+  "por que o seu"). Os 66 exemplos são classificados na própria fórmula, e isso
   é testado.
 - **Os scripts entendem português**: acentos, `R$ 18.000`, "412 mil", "1,2 mi",
   números por extenso, enchimento brasileiro ("é...", "tipo", "né", "tá",
@@ -416,7 +440,7 @@ tecnologia, ciência e notícias: AUC 0,92 entre gancho real e gancho ruim de
 propósito, e 0,60 entre os mais vistos e os menos vistos de um mesmo canal. O
 mesmo desenho do original: bom para matar gancho fraco, fraco para prever qual
 de dois ganchos bons vai melhor. O painel também é duro:
-as próprias frases de exemplo das 21 fórmulas tiram, na mediana, 38 (no
+as próprias frases de exemplo das 22 fórmulas tiram, na mediana, 42 (no
 original, 40). Use para comparar opções e para matar gancho ruim. Nota baixa é
 motivo para olhar de novo; nota alta não é promessa. Se você medir num acervo
 brasileiro, eu quero saber o resultado.
@@ -441,19 +465,19 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 440 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São mais de 480 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
 `exemplos/` de ponta a ponta e conferem os catorze scripts,
-os dados (as 21 fórmulas e o léxico) e a coerência do pacote: toda skill segue
+os dados (as 22 fórmulas e o léxico) e a coerência do pacote: toda skill segue
 a regra de canais e termina na trava, todo script ou comando que uma skill cita
 existe, nenhum nome do pacote original ficou para trás e nenhum canal real
 aparece nos exemplos.
 
 Alguns exemplos do que é verificado:
 
-- cada um dos 63 exemplos de gancho, de nichos diferentes, é reconhecido pela
+- cada um dos 66 exemplos de gancho, de nichos diferentes, é reconhecido pela
   própria fórmula, e nenhum exemplo principal fala de crescer no YouTube;
 - "receitas de bolo" vira o nicho culinária, "educação financeira" vira
   finanças, e um assunto desconhecido vira `outro` sem quebrar nada;
@@ -485,7 +509,7 @@ Os testes de canais usam uma pasta temporária e nunca mexem no seu `~/.claude`.
 ## Arquivos
 
 ```
-skills/yt-roteiro/ganchos.json       21 fórmulas: formato, exemplos em nichos diferentes, como estraga e as regex
+skills/yt-roteiro/ganchos.json       22 fórmulas: formato, exemplos em nichos diferentes, como estraga e as regex
 skills/yt-roteiro/gancho.py          o painel de cinco critérios do gancho
 skills/yt-roteiro/batidas.py         roteiro para mapa de batidas cronometrado
 skills/yt-roteiro/calibrar.py        coleta (yt-dlp) e medição da nota do gancho num acervo

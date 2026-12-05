@@ -61,6 +61,12 @@ python3 titulo.py titulos.txt --thumb "..."    # todos contra a mesma thumbnail
   `../yt-canais/regras.md`). Antes de entregar, confira que o vídeo entrega
   exatamente o que o par título e thumbnail promete.
 - **< e >** não são aceitos pelo YouTube no título.
+- **Série com prefixo** ("A TRAGÉDIA DE POMPEIA: a cidade que..."): as
+  maiúsculas antes dos dois-pontos contam como marca, não como grito. O aviso do
+  celular olha se a promessa, depois dos dois-pontos, aparece no corte. Quando o
+  nome no prefixo é desconhecido do público (um lugar, um caso), o prefixo
+  sozinho não vende o clique: traga a promessa para a frente e deixe a série no
+  fim ou na thumbnail.
 
 ## Escreva dez, fique com dois
 

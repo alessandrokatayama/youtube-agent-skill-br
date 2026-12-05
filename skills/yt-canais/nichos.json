@@ -5,19 +5,56 @@
  "nichos": {
   "culinaria": {
    "nome": "Culinária e receitas",
-   "sinonimos": ["receita", "receitas", "cozinha", "gastronomia", "confeitaria", "doces", "comida", "churrasco", "padaria", "vegano", "low carb"],
+   "sinonimos": [
+    "receita",
+    "receitas",
+    "cozinha",
+    "gastronomia",
+    "confeitaria",
+    "doces",
+    "comida",
+    "churrasco",
+    "padaria",
+    "vegano",
+    "low carb"
+   ],
    "cuidados": [
     "Receita que promete emagrecer, curar ou tratar doença entra na política de desinformação médica do YouTube e, se for de produto, nas regras da Anvisa. Fale de sabor, preço e tempo, não de efeito no corpo.",
     "Alergênico e segurança alimentar (ponto da carne, ovo cru, conserva caseira) merecem um aviso na fala quando aparecem.",
     "Utensílio, ingrediente ou mercado que mandou produto ou pagou é publi: identifique no começo e marque \"Contém promoção paga\"."
    ],
    "provas": "o prato pronto na tela, o corte do meio, a medida escrita, o preço da feira com data",
-   "formatos": ["receita do começo ao fim", "mesmo prato de três jeitos", "erro comum e como corrigir", "cardápio da semana", "versão barata da receita famosa"],
-   "ganchos": ["o-erro", "a-comparacao", "antes-e-depois", "o-relogio", "a-lista", "o-impossivel"]
+   "formatos": [
+    "receita do começo ao fim",
+    "mesmo prato de três jeitos",
+    "erro comum e como corrigir",
+    "cardápio da semana",
+    "versão barata da receita famosa"
+   ],
+   "ganchos": [
+    "o-erro",
+    "a-comparacao",
+    "antes-e-depois",
+    "o-relogio",
+    "a-lista",
+    "o-impossivel"
+   ]
   },
   "financas": {
    "nome": "Finanças pessoais e investimentos",
-   "sinonimos": ["finanças", "dinheiro", "investimento", "investimentos", "bolsa", "renda fixa", "economia", "cripto", "criptomoeda", "educação financeira", "dívidas"],
+   "sinonimos": [
+    "finanças",
+    "dinheiro",
+    "investimento",
+    "investimentos",
+    "bolsa",
+    "renda fixa",
+    "economia",
+    "cripto",
+    "criptomoeda",
+    "educação financeira",
+    "dívidas"
+   ],
    "cuidados": [
     "Recomendar compra ou venda de um ativo específico, de forma personalizada, é atividade regulada pela CVM (analista ou consultor). Fale como educação financeira: explique como funciona, mostre o risco, nunca prometa rendimento.",
     "Persona de IA não pode se apresentar como consultor financeiro e dar conselho: o canal perde a monetização (ver regras.md).",
@@ -25,12 +62,39 @@
     "Esquema de \"renda garantida\", pirâmide e promessa de enriquecimento rápido entram na política de golpes do YouTube."
    ],
    "provas": "o extrato ou a planilha com dados sensíveis cobertos, a conta feita na tela, a fonte oficial da taxa com data",
-   "formatos": ["conta feita na tela", "mito contra realidade", "quanto rende de verdade", "erro que custa caro", "orçamento real do mês"],
-   "ganchos": ["a-estatistica", "o-erro", "contra-a-corrente", "o-recibo", "o-bastidor", "o-prazo"]
+   "formatos": [
+    "conta feita na tela",
+    "mito contra realidade",
+    "quanto rende de verdade",
+    "erro que custa caro",
+    "orçamento real do mês"
+   ],
+   "ganchos": [
+    "a-estatistica",
+    "o-erro",
+    "contra-a-corrente",
+    "o-recibo",
+    "o-bastidor",
+    "o-prazo"
+   ]
   },
   "saude-fitness": {
    "nome": "Saúde, treino e nutrição",
-   "sinonimos": ["saúde", "fitness", "treino", "academia", "musculação", "nutrição", "dieta", "emagrecimento", "corrida", "yoga", "bem-estar", "medicina", "psicologia"],
+   "sinonimos": [
+    "saúde",
+    "fitness",
+    "treino",
+    "academia",
+    "musculação",
+    "nutrição",
+    "dieta",
+    "emagrecimento",
+    "corrida",
+    "yoga",
+    "bem-estar",
+    "medicina",
+    "psicologia"
+   ],
    "cuidados": [
     "A política de desinformação médica do YouTube remove vídeo que contradiz a orientação das autoridades de saúde sobre tratamento, prevenção ou diagnóstico. Não prometa cura nem resultado no corpo.",
     "Profissional de saúde que aparece no canal segue as regras do próprio conselho (medicina, nutrição, educação física, psicologia) para publicidade, inclusive sobre antes e depois.",
@@ -39,12 +103,35 @@
     "Conteúdo que incentiva distúrbio alimentar ou automutilação é removido; corpo e peso pedem cuidado redobrado na fala e na thumbnail."
    ],
    "provas": "o treino gravado de verdade, a ficha com data, o estudo citado com a fonte na descrição",
-   "formatos": ["treino para acompanhar", "erro de execução", "mito contra estudo", "rotina real de uma semana", "o mesmo exercício de três jeitos"],
-   "ganchos": ["o-erro", "contra-a-corrente", "eu-testei", "falando-com-voce", "a-pergunta"]
+   "formatos": [
+    "treino para acompanhar",
+    "erro de execução",
+    "mito contra estudo",
+    "rotina real de uma semana",
+    "o mesmo exercício de três jeitos"
+   ],
+   "ganchos": [
+    "o-erro",
+    "contra-a-corrente",
+    "eu-testei",
+    "falando-com-voce",
+    "a-pergunta"
+   ]
   },
   "beleza-moda": {
    "nome": "Beleza, cabelo e moda",
-   "sinonimos": ["beleza", "maquiagem", "make", "skincare", "cabelo", "moda", "estilo", "unhas", "perfume", "look"],
+   "sinonimos": [
+    "beleza",
+    "maquiagem",
+    "make",
+    "skincare",
+    "cabelo",
+    "moda",
+    "estilo",
+    "unhas",
+    "perfume",
+    "look"
+   ],
    "cuidados": [
     "Cosmético não pode prometer efeito de remédio (curar acne, eliminar celulite) pela regra da Anvisa; o texto da publi também não.",
     "Antes e depois com filtro, luz diferente ou edição engana o consumidor: diga quando há filtro e mostre nas mesmas condições.",
@@ -52,12 +139,37 @@
     "Procedimento estético feito por profissional tem regra do conselho de quem faz; não apresente como receita caseira."
    ],
    "provas": "o rosto ou o cabelo sem filtro, na mesma luz, com data; o rótulo do produto na tela",
-   "formatos": ["o mesmo produto em três tipos de pele", "barato contra caro", "erro na aplicação", "rotina real", "look com o que já está no armário"],
-   "ganchos": ["antes-e-depois", "a-comparacao", "o-erro", "a-revelacao", "o-superlativo"]
+   "formatos": [
+    "o mesmo produto em três tipos de pele",
+    "barato contra caro",
+    "erro na aplicação",
+    "rotina real",
+    "look com o que já está no armário"
+   ],
+   "ganchos": [
+    "antes-e-depois",
+    "a-comparacao",
+    "o-erro",
+    "a-revelacao",
+    "o-superlativo"
+   ]
   },
   "games": {
    "nome": "Games",
-   "sinonimos": ["game", "games", "jogo", "jogos", "gameplay", "videogame", "e-sports", "esports", "minecraft", "free fire", "fortnite", "roblox"],
+   "sinonimos": [
+    "game",
+    "games",
+    "jogo",
+    "jogos",
+    "gameplay",
+    "videogame",
+    "e-sports",
+    "esports",
+    "minecraft",
+    "free fire",
+    "fortnite",
+    "roblox"
+   ],
    "cuidados": [
     "Trilha sonora do jogo e música de fundo geram reivindicação de Content ID; confira a política de cada desenvolvedora para gameplay monetizado.",
     "Público de games costuma ter criança: se o vídeo é feito para crianças, marque no Studio. Isso desliga comentários e anúncios personalizados.",
@@ -65,36 +177,112 @@
     "Tutorial de trapaça, hack ou acesso a conta alheia pode ser removido."
    ],
    "provas": "o gameplay gravado, o placar ou o ranking na tela, o tempo cronometrado",
-   "formatos": ["desafio com regra", "a mesma fase de três jeitos", "ranking", "guia para subir de nível", "o que mudou na atualização"],
-   "ganchos": ["a-comparacao", "eu-testei", "falando-com-voce", "o-prazo", "a-lista", "o-impossivel"]
+   "formatos": [
+    "desafio com regra",
+    "a mesma fase de três jeitos",
+    "ranking",
+    "guia para subir de nível",
+    "o que mudou na atualização"
+   ],
+   "ganchos": [
+    "a-comparacao",
+    "eu-testei",
+    "falando-com-voce",
+    "o-prazo",
+    "a-lista",
+    "o-impossivel"
+   ]
   },
   "educacao": {
    "nome": "Educação, concursos e vestibular",
-   "sinonimos": ["educação", "aula", "aulas", "enem", "vestibular", "concurso", "concursos", "estudos", "matemática", "português", "redação", "idiomas", "inglês", "escola"],
+   "sinonimos": [
+    "educação",
+    "aula",
+    "aulas",
+    "enem",
+    "vestibular",
+    "concurso",
+    "concursos",
+    "estudos",
+    "matemática",
+    "português",
+    "redação",
+    "idiomas",
+    "inglês",
+    "escola"
+   ],
    "cuidados": [
     "Fato, data e regra de prova com fonte, dita no vídeo ou na descrição. Edital e calendário mudam: diga a data.",
     "Prometer aprovação ou nota é publicidade enganosa pelo Código de Defesa do Consumidor.",
     "Material de cursinho, apostila e livro têm dono: explicar é diferente de reproduzir a página."
    ],
    "provas": "a questão resolvida na tela, a fonte do edital, a nota real com nome coberto e permissão",
-   "formatos": ["questão resolvida", "o erro que derruba a nota", "resumo em dez minutos", "cronograma de estudo", "o que muda na prova"],
-   "ganchos": ["o-relogio", "o-erro", "o-prazo", "a-pergunta", "falando-com-voce", "a-lista"]
+   "formatos": [
+    "questão resolvida",
+    "o erro que derruba a nota",
+    "resumo em dez minutos",
+    "cronograma de estudo",
+    "o que muda na prova"
+   ],
+   "ganchos": [
+    "o-relogio",
+    "o-erro",
+    "o-prazo",
+    "a-pergunta",
+    "falando-com-voce",
+    "a-lista"
+   ]
   },
   "tecnologia": {
    "nome": "Tecnologia, IA e apps",
-   "sinonimos": ["tecnologia", "tech", "ia", "inteligência artificial", "celular", "smartphone", "computador", "apps", "software", "programação", "gadgets"],
+   "sinonimos": [
+    "tecnologia",
+    "tech",
+    "ia",
+    "inteligência artificial",
+    "celular",
+    "smartphone",
+    "computador",
+    "apps",
+    "software",
+    "programação",
+    "gadgets"
+   ],
    "cuidados": [
     "Produto recebido para review é publi no guia do CONAR, mesmo devolvido. Diga no começo.",
     "Ensinar a burlar proteção, piratear ou acessar conta alheia pode ser removido.",
     "Preço e versão mudam rápido: date tudo na fala ou na tela."
    ],
    "provas": "a tela gravada, o teste com número medido, o print com data",
-   "formatos": ["teste de uso real", "comparação lado a lado", "tutorial passo a passo", "vale a pena em", "o recurso que ninguém usa"],
-   "ganchos": ["eu-testei", "a-comparacao", "a-revelacao", "o-bastidor", "a-combinacao", "o-prazo"]
+   "formatos": [
+    "teste de uso real",
+    "comparação lado a lado",
+    "tutorial passo a passo",
+    "vale a pena em",
+    "o recurso que ninguém usa"
+   ],
+   "ganchos": [
+    "eu-testei",
+    "a-comparacao",
+    "a-revelacao",
+    "o-bastidor",
+    "a-combinacao",
+    "o-prazo"
+   ]
   },
   "viagem": {
    "nome": "Viagem e turismo",
-   "sinonimos": ["viagem", "viagens", "turismo", "mochilão", "intercâmbio", "hotel", "roteiro de viagem", "praia", "milhas"],
+   "sinonimos": [
+    "viagem",
+    "viagens",
+    "turismo",
+    "mochilão",
+    "intercâmbio",
+    "hotel",
+    "roteiro de viagem",
+    "praia",
+    "milhas"
+   ],
    "cuidados": [
     "Hospedagem, passeio ou passagem de permuta é publi: identifique.",
     "Drone tem regra da Anac e do Decea no Brasil e lei própria em cada país.",
@@ -102,12 +290,38 @@
     "Pessoa desconhecida, principalmente criança, filmada de perto pede cuidado; desfoque se for o centro da cena."
    ],
    "provas": "o recibo ou a reserva com dados cobertos, o lugar filmado, o gasto somado na tela",
-   "formatos": ["quanto custou de verdade", "roteiro de três dias", "o que eu faria diferente", "barato contra caro", "erros de quem vai pela primeira vez"],
-   "ganchos": ["o-recibo", "a-lista", "o-superlativo", "o-impossivel", "antes-e-depois"]
+   "formatos": [
+    "quanto custou de verdade",
+    "roteiro de três dias",
+    "o que eu faria diferente",
+    "barato contra caro",
+    "erros de quem vai pela primeira vez"
+   ],
+   "ganchos": [
+    "a-cena",
+    "o-recibo",
+    "a-lista",
+    "o-superlativo",
+    "o-impossivel",
+    "antes-e-depois"
+   ]
   },
   "esporte": {
    "nome": "Esporte e futebol",
-   "sinonimos": ["esporte", "esportes", "futebol", "time", "torcida", "campeonato", "brasileirão", "nba", "vôlei", "ufc", "f1", "fórmula 1"],
+   "sinonimos": [
+    "esporte",
+    "esportes",
+    "futebol",
+    "time",
+    "torcida",
+    "campeonato",
+    "brasileirão",
+    "nba",
+    "vôlei",
+    "ufc",
+    "f1",
+    "fórmula 1"
+   ],
    "cuidados": [
     "Transmissão e lance de jogo têm dono: reproduzir rende Content ID ou aviso de direitos autorais. Comentar com imagem própria, gráfico e foto licenciada é diferente.",
     "Escudo, mascote e marca são do clube: canal de torcedor deixa claro que não é o oficial.",
@@ -115,12 +329,38 @@
     "Placar, data e número com fonte."
    ],
    "provas": "a estatística com fonte, o lance desenhado por você, a tabela com data",
-   "formatos": ["análise tática", "ranking", "o que ninguém viu no jogo", "previsão contra resultado", "história de um jogador"],
-   "ganchos": ["o-raio-x", "o-bastidor", "a-estatistica", "contra-a-corrente", "a-comparacao"]
+   "formatos": [
+    "análise tática",
+    "ranking",
+    "o que ninguém viu no jogo",
+    "previsão contra resultado",
+    "história de um jogador"
+   ],
+   "ganchos": [
+    "a-cena",
+    "o-raio-x",
+    "o-bastidor",
+    "a-estatistica",
+    "contra-a-corrente",
+    "a-comparacao"
+   ]
   },
   "entretenimento": {
    "nome": "Entretenimento, humor, react e cultura pop",
-   "sinonimos": ["entretenimento", "humor", "comédia", "react", "reação", "cultura pop", "filmes", "séries", "anime", "fofoca", "celebridades", "vlog"],
+   "sinonimos": [
+    "entretenimento",
+    "humor",
+    "comédia",
+    "react",
+    "reação",
+    "cultura pop",
+    "filmes",
+    "séries",
+    "anime",
+    "fofoca",
+    "celebridades",
+    "vlog"
+   ],
    "cuidados": [
     "React sem transformação (só assistir junto) é conteúdo reutilizado e não monetiza. Comentário, análise e contexto são a transformação.",
     "Trecho de filme, série, novela e música tem dono: use pouco, comente muito.",
@@ -128,12 +368,35 @@
     "Fofoca sobre pessoa real: o que não tem fonte não vira afirmação. Thumbnail que insinua o que o vídeo não mostra é clickbait enganoso."
    ],
    "provas": "o trecho citado com a fonte, a cena original indicada na descrição",
-   "formatos": ["análise de um episódio", "ranking", "teoria", "o que mudou do livro para a tela", "esquete"],
-   "ganchos": ["a-pergunta", "o-raio-x", "contra-a-corrente", "a-revelacao", "a-lista"]
+   "formatos": [
+    "análise de um episódio",
+    "ranking",
+    "teoria",
+    "o que mudou do livro para a tela",
+    "esquete"
+   ],
+   "ganchos": [
+    "a-cena",
+    "a-pergunta",
+    "o-raio-x",
+    "contra-a-corrente",
+    "a-revelacao",
+    "a-lista"
+   ]
   },
   "noticias-politica": {
    "nome": "Notícias, política e atualidades",
-   "sinonimos": ["notícias", "jornalismo", "política", "atualidades", "eleição", "eleições", "governo", "economia política", "geopolítica"],
+   "sinonimos": [
+    "notícias",
+    "jornalismo",
+    "política",
+    "atualidades",
+    "eleição",
+    "eleições",
+    "governo",
+    "economia política",
+    "geopolítica"
+   ],
    "cuidados": [
     "Toda afirmação com fonte, dita no vídeo ou na descrição. A política de desinformação do YouTube cobre eleição e processo eleitoral.",
     "Em período de campanha valem as regras do TSE, inclusive a proibição de deepfake em propaganda eleitoral.",
@@ -141,12 +404,38 @@
     "Imagem de violência real pede aviso, contexto e às vezes restrição de idade."
    ],
    "provas": "o documento oficial na tela, a citação com link, a data da informação",
-   "formatos": ["o que aconteceu em cinco minutos", "linha do tempo", "o que muda para você", "checagem", "os dois lados"],
-   "ganchos": ["o-prazo", "a-pergunta", "o-bastidor", "a-estatistica", "o-recibo"]
+   "formatos": [
+    "o que aconteceu em cinco minutos",
+    "linha do tempo",
+    "o que muda para você",
+    "checagem",
+    "os dois lados"
+   ],
+   "ganchos": [
+    "a-cena",
+    "o-prazo",
+    "a-pergunta",
+    "o-bastidor",
+    "a-estatistica",
+    "o-recibo"
+   ]
   },
   "infantil-familia": {
    "nome": "Infantil, maternidade e família",
-   "sinonimos": ["infantil", "criança", "crianças", "kids", "desenho", "maternidade", "paternidade", "família", "bebê", "mãe", "pai", "educação infantil"],
+   "sinonimos": [
+    "infantil",
+    "criança",
+    "crianças",
+    "kids",
+    "desenho",
+    "maternidade",
+    "paternidade",
+    "família",
+    "bebê",
+    "mãe",
+    "pai",
+    "educação infantil"
+   ],
    "cuidados": [
     "Vídeo feito para crianças precisa ser marcado assim no Studio. Isso desliga comentários, anúncios personalizados e alguns recursos; marcar errado tem multa nos Estados Unidos e punição no YouTube.",
     "No Brasil, publicidade dirigida à criança é considerada abusiva (Código de Defesa do Consumidor e resolução do Conanda). Publi em canal infantil fala com o adulto, nunca pede que a criança compre.",
@@ -154,90 +443,265 @@
     "Saúde do bebê e da gestante: indique o pediatra ou o obstetra; não substitua."
    ],
    "provas": "a rotina real filmada, o produto usado de verdade, a orientação médica citada com fonte",
-   "formatos": ["rotina real", "o que eu queria saber antes", "brincadeira para fazer em casa", "erro de primeira viagem", "testamos juntos"],
-   "ganchos": ["falando-com-voce", "o-erro", "a-lista", "eu-testei", "a-pergunta"]
+   "formatos": [
+    "rotina real",
+    "o que eu queria saber antes",
+    "brincadeira para fazer em casa",
+    "erro de primeira viagem",
+    "testamos juntos"
+   ],
+   "ganchos": [
+    "falando-com-voce",
+    "o-erro",
+    "a-lista",
+    "eu-testei",
+    "a-pergunta"
+   ]
   },
   "negocios-marketing": {
    "nome": "Negócios, empreendedorismo, carreira e marketing",
-   "sinonimos": ["negócios", "empreendedorismo", "marketing", "vendas", "carreira", "empresa", "loja", "produtividade", "liderança", "redes sociais", "criadores", "youtube"],
+   "sinonimos": [
+    "negócios",
+    "empreendedorismo",
+    "marketing",
+    "vendas",
+    "carreira",
+    "empresa",
+    "loja",
+    "produtividade",
+    "liderança",
+    "redes sociais",
+    "criadores",
+    "youtube"
+   ],
    "cuidados": [
     "Promessa de renda, faturamento ou \"vida livre\" é publicidade enganosa pelo Código de Defesa do Consumidor e pode entrar na política de golpes do YouTube.",
     "Depoimento de aluno ou cliente precisa ser real e autorizado; resultado atípico diz que é atípico.",
     "Curso próprio, mentoria e link de afiliado contam como publicidade: identifique."
    ],
    "provas": "o painel de vendas com dados cobertos, o antes e depois do negócio com data, o caso com nome autorizado",
-   "formatos": ["estudo de caso", "o erro que quebra pequeno negócio", "bastidor real", "conta do mês", "o que eu faria do zero"],
-   "ganchos": ["o-resultado-dos-outros", "o-recibo", "o-raio-x", "o-bastidor", "o-erro"]
+   "formatos": [
+    "estudo de caso",
+    "o erro que quebra pequeno negócio",
+    "bastidor real",
+    "conta do mês",
+    "o que eu faria do zero"
+   ],
+   "ganchos": [
+    "o-resultado-dos-outros",
+    "o-recibo",
+    "o-raio-x",
+    "o-bastidor",
+    "o-erro"
+   ]
   },
   "religiao": {
    "nome": "Religião e espiritualidade",
-   "sinonimos": ["religião", "fé", "bíblia", "igreja", "evangélico", "católico", "espiritualidade", "oração", "devocional", "espiritismo", "umbanda", "candomblé"],
+   "sinonimos": [
+    "religião",
+    "fé",
+    "bíblia",
+    "igreja",
+    "evangélico",
+    "católico",
+    "espiritualidade",
+    "oração",
+    "devocional",
+    "espiritismo",
+    "umbanda",
+    "candomblé"
+   ],
    "cuidados": [
     "Atacar outra religião ou grupo pode entrar na política de discurso de ódio. Fale da sua fé, não contra a do outro.",
     "Cura milagrosa e recusa de tratamento médico entram na política de desinformação médica.",
     "Pedido de oferta ou doação: diga para onde vai o dinheiro. Produto religioso vendido no canal é publicidade."
    ],
    "provas": "o versículo ou o texto com a referência e a tradução, o testemunho de quem autorizou",
-   "formatos": ["reflexão curta", "história contada", "estudo de um texto", "oração para acompanhar", "pergunta respondida"],
-   "ganchos": ["a-pergunta", "a-origem", "falando-com-voce", "a-revelacao"]
+   "formatos": [
+    "reflexão curta",
+    "história contada",
+    "estudo de um texto",
+    "oração para acompanhar",
+    "pergunta respondida"
+   ],
+   "ganchos": [
+    "a-pergunta",
+    "a-origem",
+    "falando-com-voce",
+    "a-revelacao"
+   ]
   },
   "pets": {
    "nome": "Pets e animais",
-   "sinonimos": ["pet", "pets", "cachorro", "cachorros", "gato", "gatos", "animais", "veterinária", "adestramento", "aquário"],
+   "sinonimos": [
+    "pet",
+    "pets",
+    "cachorro",
+    "cachorros",
+    "gato",
+    "gatos",
+    "animais",
+    "veterinária",
+    "adestramento",
+    "aquário"
+   ],
    "cuidados": [
     "O YouTube remove resgate de animal encenado e conteúdo que mostra sofrimento animal como entretenimento.",
     "Doença, remédio e dieta do animal: indique o veterinário; não prescreva.",
     "Ração, petisco e brinquedo recebidos são publi."
    ],
    "provas": "o animal filmado de verdade, a orientação do veterinário citada, o antes e depois do adestramento com data",
-   "formatos": ["comportamento explicado", "adestramento passo a passo", "testei com o meu", "erro de tutor", "rotina real"],
-   "ganchos": ["a-pergunta", "o-erro", "eu-testei", "antes-e-depois"]
+   "formatos": [
+    "comportamento explicado",
+    "adestramento passo a passo",
+    "testei com o meu",
+    "erro de tutor",
+    "rotina real"
+   ],
+   "ganchos": [
+    "a-pergunta",
+    "o-erro",
+    "eu-testei",
+    "antes-e-depois"
+   ]
   },
   "casa-diy": {
    "nome": "Casa, decoração, reforma e faça você mesmo",
-   "sinonimos": ["casa", "decoração", "reforma", "diy", "faça você mesmo", "artesanato", "organização", "limpeza", "jardinagem", "marcenaria"],
+   "sinonimos": [
+    "casa",
+    "decoração",
+    "reforma",
+    "diy",
+    "faça você mesmo",
+    "artesanato",
+    "organização",
+    "limpeza",
+    "jardinagem",
+    "marcenaria"
+   ],
    "cuidados": [
     "Eletricidade, gás, altura e produto químico: mostre o equipamento de proteção e diga quando é serviço de profissional. Mistura perigosa ensinada como dica entra na política de atos perigosos.",
     "Loja de material ou marca de tinta que mandou produto é publi."
    ],
    "provas": "o antes e depois no mesmo ângulo, a nota da compra com o total, o tempo real do serviço",
-   "formatos": ["antes e depois", "quanto custou", "erro que estraga a parede", "versão barata do que é caro", "passo a passo"],
-   "ganchos": ["antes-e-depois", "o-superlativo", "o-aviso", "o-recibo", "o-impossivel"]
+   "formatos": [
+    "antes e depois",
+    "quanto custou",
+    "erro que estraga a parede",
+    "versão barata do que é caro",
+    "passo a passo"
+   ],
+   "ganchos": [
+    "antes-e-depois",
+    "o-superlativo",
+    "o-aviso",
+    "o-recibo",
+    "o-impossivel"
+   ]
   },
   "carros": {
    "nome": "Carros, motos e mecânica",
-   "sinonimos": ["carro", "carros", "moto", "motos", "mecânica", "automóvel", "automotivo", "veículos", "caminhão"],
+   "sinonimos": [
+    "carro",
+    "carros",
+    "moto",
+    "motos",
+    "mecânica",
+    "automóvel",
+    "automotivo",
+    "veículos",
+    "caminhão"
+   ],
    "cuidados": [
     "Direção perigosa, racha e manobra em via pública: política de atos perigosos do YouTube e Código de Trânsito.",
     "Mecânica de freio, airbag e parte elétrica: diga quando é serviço de oficina.",
     "Carro emprestado por montadora ou concessionária para avaliação é publi."
    ],
    "provas": "o consumo medido, o orçamento da oficina com data, o teste filmado",
-   "formatos": ["avaliação de uso real", "quanto custa manter", "comparação lado a lado", "defeito comum", "vale a pena usado"],
-   "ganchos": ["a-comparacao", "o-bastidor", "o-aviso", "eu-testei", "o-recibo"]
+   "formatos": [
+    "avaliação de uso real",
+    "quanto custa manter",
+    "comparação lado a lado",
+    "defeito comum",
+    "vale a pena usado"
+   ],
+   "ganchos": [
+    "a-comparacao",
+    "o-bastidor",
+    "o-aviso",
+    "eu-testei",
+    "o-recibo"
+   ]
   },
   "musica": {
    "nome": "Música, instrumentos e covers",
-   "sinonimos": ["música", "musica", "cover", "covers", "violão", "guitarra", "piano", "canto", "bateria", "produção musical", "beat"],
+   "sinonimos": [
+    "música",
+    "musica",
+    "cover",
+    "covers",
+    "violão",
+    "guitarra",
+    "piano",
+    "canto",
+    "bateria",
+    "produção musical",
+    "beat"
+   ],
    "cuidados": [
     "Cover usa composição que tem dono: costuma receber reivindicação de Content ID, e a receita pode ir para o autor. Letra na tela também é da obra.",
     "Trecho de gravação original para análise: curto, comentado, nunca a faixa inteira."
    ],
    "provas": "a execução gravada sem corte, a partitura ou a cifra com a fonte",
-   "formatos": ["aula de uma música", "o mesmo trecho de três jeitos", "erro de iniciante", "como foi feita", "desafio"],
-   "ganchos": ["a-comparacao", "o-erro", "a-revelacao", "o-raio-x", "o-relogio"]
+   "formatos": [
+    "aula de uma música",
+    "o mesmo trecho de três jeitos",
+    "erro de iniciante",
+    "como foi feita",
+    "desafio"
+   ],
+   "ganchos": [
+    "a-comparacao",
+    "o-erro",
+    "a-revelacao",
+    "o-raio-x",
+    "o-relogio"
+   ]
   },
   "ciencia": {
    "nome": "Ciência, história e curiosidades",
-   "sinonimos": ["ciência", "história", "curiosidades", "astronomia", "física", "química", "biologia", "documentário", "mistérios"],
+   "sinonimos": [
+    "ciência",
+    "história",
+    "curiosidades",
+    "astronomia",
+    "física",
+    "química",
+    "biologia",
+    "documentário",
+    "mistérios"
+   ],
    "cuidados": [
     "Fato, data e número com fonte; nunca complete a história com detalhe que não está na fonte.",
     "Experimento perigoso ensinado para repetir em casa entra na política de atos perigosos.",
     "Canal de curiosidades feito em série com IA é o alvo da regra de conteúdo inautêntico: cada vídeo precisa de pesquisa e transformação reais."
    ],
    "provas": "o artigo ou o documento citado com link, o experimento filmado",
-   "formatos": ["a pergunta e a resposta", "linha do tempo", "mito contra evidência", "o que ninguém conta", "explicado em dez minutos"],
-   "ganchos": ["a-pergunta", "a-estatistica", "o-bastidor", "a-origem", "contra-a-corrente"]
+   "formatos": [
+    "a pergunta e a resposta",
+    "linha do tempo",
+    "mito contra evidência",
+    "o que ninguém conta",
+    "explicado em dez minutos"
+   ],
+   "ganchos": [
+    "a-cena",
+    "a-pergunta",
+    "a-estatistica",
+    "o-bastidor",
+    "a-origem",
+    "contra-a-corrente"
+   ]
   },
   "outro": {
    "nome": "Outro assunto",

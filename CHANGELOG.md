@@ -3,6 +3,38 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.3.0 · 5 de dezembro de 2026
+
+Correções do primeiro teste real: a auditoria de um canal público de
+narrativas históricas.
+
+### Novo
+
+- **Auditoria de canal público** (`resultado.py --coletar @canal`): baixa pelo
+  yt-dlp a lista pública de vídeos e Shorts, com data, curtidas e comentários,
+  grava `canal-publico.json` e analisa. O `resultado.py` também lê o JSON do
+  yt-dlp direto.
+- **Três leituras do canal** no `resultado.py`, com dados públicos ou do Studio:
+  ALCANCE OU CONTEÚDO (curtidas por mil visualizações nos vídeos fortes contra
+  os fracos), TENDÊNCIA (os primeiros vídeos contra os mais recentes, sem os de
+  menos de 14 dias) e CONSTÂNCIA (intervalo típico, buracos e atraso).
+- **Fórmula 22, A Cena**: o espectador dentro do momento, em segunda pessoa, e o
+  que ele ainda não sabe. 11 de 15 aberturas do canal testado ficavam "sem
+  fórmula". Entrou nas sugestões dos nichos de ciência e história, notícias,
+  entretenimento, esporte e viagem.
+
+### Corrigido
+
+- `titulo.py`: o prefixo de série em maiúsculas ("A TRAGÉDIA DE POMPEIA: ...")
+  conta como marca, não como grito. O aviso do celular deixou de aparecer em
+  todo título longo: agora só avisa quando o assunto (ou, num título de série, a
+  promessa depois dos dois-pontos) fica cortado.
+- `resultado.py`: "sem fórmula reconhecida" não ganha mais veredito, e uma
+  fórmula que cobre quase o canal inteiro aparece como "é quase o canal
+  inteiro", em vez de "FUNCIONA AQUI".
+- `/yt-auditoria` olha as thumbnails também como conjunto (imagens repetidas
+  parecem o mesmo vídeo no feed).
+
 ## 1.2.0 · 5 de dezembro de 2026
 
 ### Novo: funciona em qualquer nicho

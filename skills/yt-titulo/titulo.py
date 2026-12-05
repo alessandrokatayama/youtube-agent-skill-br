@@ -12,8 +12,13 @@ computador e por volta de 40 na página inicial do celular. Os dois limites
 aparecem porque são falhas diferentes: o corte do computador perde o fim, o do
 celular pode perder o assunto. O limite duro do campo é 100 caracteres.
 
+Série: um título no formato "A TRAGÉDIA DE POMPEIA: a cidade que..." tem um
+prefixo de série antes dos dois-pontos. As maiúsculas do prefixo são marca, não
+grito, e o aviso do celular olha se a promessa (o que vem depois dos
+dois-pontos) sobrevive ao corte.
+
 Uso
-  python3 titulo.py --titulo "..." --thumb "IA FEZ TUDO"
+  python3 titulo.py --titulo "..." --thumb "SEM ACADEMIA"
   python3 titulo.py titulos.txt                 # um por linha, ranqueados
   python3 titulo.py titulos.txt --thumb "..."   # todos contra a mesma thumbnail
   python3 titulo.py --titulo "..." --json
@@ -106,10 +111,39 @@ def names(t):
     return out
 
 
+SERIE = re.compile(r"^([^:]{3,45}):\s+(\S.*)$")
+
+
+def serie(t):
+    """'A TRAGÉDIA DE POMPEIA: A cidade...' -> ('A TRAGÉDIA DE POMPEIA', 'A cidade...').
+
+    Só vale como prefixo de série quando o trecho antes dos dois-pontos tem até 7 palavras e
+    pelo menos uma em maiúsculas ou com inicial maiúscula (nome do lugar, da série, do caso)."""
+    m = SERIE.match(t)
+    if not m:
+        return None, t
+    pre = m.group(1)
+    toks = pre.split()
+    if len(toks) > 7 or not any(w[:1].isupper() for w in toks):
+        return None, t
+    return pre, m.group(2)
+
+
+ENCHIMENTO = {"ai", "hoje", "vou", "vai", "vamos", "falar", "aqui", "entao", "gente", "galera", "pessoal",
+              "sobre", "video", "neste", "nesse", "assunto", "coisa", "coisas", "voces", "ver", "mostrar",
+              "bem", "olha", "tipo", "fala"}
+
+
+def conteudo(trecho):
+    """Palavras que carregam assunto: não são enchimento, ou são número."""
+    return [w for w in words(trecho) if (w not in STOP and w not in ENCHIMENTO) or w.isdigit()]
+
+
 def check(title, thumb=None):
     t = " ".join(title.split())
     n = len(t)
     issues, good = [], []
+    prefixo, promessa = serie(t)
     if n > HARD:
         issues.append(("tamanho", f"{n} caracteres - o limite do YouTube é {HARD}, não vai salvar"))
     elif n > DESKTOP:
@@ -118,10 +152,25 @@ def check(title, thumb=None):
         good.append(f"{n} caracteres, dentro do corte de {DESKTOP} do computador")
     if n > MOBILE:
         head = t[:MOBILE].rsplit(" ", 1)[0]
-        issues.append(("celular", f'no celular aparece mais ou menos "{head}..." - confira se o assunto sobrevive'))
+        if prefixo and len(head) > len(prefixo):
+            visivel = head[len(prefixo) + 1:]
+            if len(conteudo(visivel)) < 2:
+                issues.append(("celular", f'no celular aparece mais ou menos "{head}..." - sobra só o nome da série; '
+                                          "a promessa depois dos dois-pontos fica cortada"))
+            else:
+                good.append(f'no celular aparece "{head}...", com a série e o começo da promessa')
+        elif prefixo:
+            issues.append(("celular", f'no celular aparece mais ou menos "{head}..." - nem o prefixo da série cabe; '
+                                      "encurte o prefixo"))
+        elif len(conteudo(head)) < 3:
+            issues.append(("celular", f'no celular aparece mais ou menos "{head}..." - o assunto não sobrevive ao corte'))
+        else:
+            good.append(f'no celular aparece "{head}...", com o assunto')
     if re.search(r"[<>]", t):
         issues.append(("caractere", "o YouTube não aceita < nem > no título"))
-    caps = [w for w in t.split() if len(re.sub(r"\W", "", w)) > 2 and w.isupper()]
+    caps = [w for w in (promessa if prefixo else t).split() if len(re.sub(r"\W", "", w)) > 2 and w.isupper()]
+    if prefixo and any(w.isupper() and len(re.sub(r"\W", "", w)) > 2 for w in prefixo.split()):
+        good.append(f'prefixo de série em maiúsculas ("{prefixo}") conta como marca, não como grito')
     if len(caps) > CAPS_MAX:
         issues.append(("grito", f"{len(caps)} palavras em maiúsculas - {CAPS_MAX} é o teto antes de parecer spam"))
     elif caps:

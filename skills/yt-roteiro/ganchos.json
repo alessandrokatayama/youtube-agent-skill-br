@@ -1,6 +1,6 @@
 {
  "version": "1.2-br",
- "note": "21 fórmulas de gancho para vídeo longo do YouTube, reescritas em português do Brasil. No YouTube o gancho são os primeiros 15 segundos, e eles fazem três trabalhos: confirmar o clique que o título prometeu, abrir uma pergunta que o espectador não consegue fechar sozinho e provar que a resposta existe. Gancho que só faz o terceiro é resumo, e resumo vaza. Cada fórmula tem o formato, um exemplo principal e três exemplos em nichos diferentes (`exemplos`), como costuma ser estragada e uma lista de regex `match`, que o gancho.py e o swipe.py usam para dar nome a um gancho transcrito ou a um título. Ganha a fórmula com mais padrões encontrados; no empate, a que vem primeiro na lista. Os números dos exemplos mostram formato, não são dados: nunca use um número que o usuário não deu.",
+ "note": "22 fórmulas de gancho para vídeo longo do YouTube, reescritas em português do Brasil. No YouTube o gancho são os primeiros 15 segundos, e eles fazem três trabalhos: confirmar o clique que o título prometeu, abrir uma pergunta que o espectador não consegue fechar sozinho e provar que a resposta existe. Gancho que só faz o terceiro é resumo, e resumo vaza. Cada fórmula tem o formato, um exemplo principal e três exemplos em nichos diferentes (`exemplos`), como costuma ser estragada e uma lista de regex `match`, que o gancho.py e o swipe.py usam para dar nome a um gancho transcrito ou a um título. Ganha a fórmula com mais padrões encontrados; no empate, a que vem primeiro na lista. Os números dos exemplos mostram formato, não são dados: nunca use um número que o usuário não deu.",
  "rules": [
   "Confirme o título na primeira frase. Gancho que ignora o próprio título é o motivo de a pessoa sair no segundo 8.",
   "Uma ideia só. Gancho com duas promessas não cumpre nenhuma.",
@@ -571,6 +571,37 @@
     {
      "nicho": "criadores",
      "texto": "Se você tem menos de mil inscritos, este é o único vídeo que você precisa ver esta semana."
+    }
+   ]
+  },
+  {
+   "id": "a-cena",
+   "name": "A Cena",
+   "shape": "Põe o espectador dentro da cena, em segunda pessoa, num momento comum, e conta o que ele ainda não sabe.",
+   "example": "Abril de 1912. Você está no convés de um navio e ainda não imagina que vai passar a noite agarrado a um bote virado.",
+   "fails_when": "A cena é genérica (\"imagine um dia comum\") ou o que vem depois não é revelado logo. Fato real precisa ser dito como real, e cena imaginada, como imaginada.",
+   "match": [
+    "^\\s*(?:[^.!?]{0,60}[.!?]\\s+)?(?:você|vc) (?:está|tá|esta|acorda|acordou|abre|entra|chega|olha)\\b",
+    "\\b(?:você )?(?:ainda )?não (?:sabe|imagina|percebe|faz ideia)\\b|\\bo que você não (?:pode saber|sabe)\\b",
+    "\\bvocê tem (?:menos de|apenas|só|cerca de|exatamente) [\\w\\s]{0,20}(?:segundos|minutos|horas|dias|palavras)\\b|\\bvocê tem,?[^.!?]{0,40}\\b(?:segundos?|minutos?|horas?|dias?) de vida\\b",
+    "^\\s*(?:(?:em )?\\d{1,2}(?:º|o)? de [a-zç]+(?: de \\d{2,4})?|[a-zç]+ de \\d{3,4}|(?:domingo|segunda|terça|quarta|quinta|sexta|sábado)[^.!?]{0,30})[.,]",
+    "\\b(?:isso|tudo isso) aconteceu de verdade\\b|\\bisso não é ficção\\b",
+    "\\b(?:ninguém|ela|ele|eles|elas)(?: ali)? (?:ainda )?(?:não )?(?:sabe|sabem|imagina|imaginam|percebe|percebem|desconfia|desconfiam)\\b",
+    "\\b(?:o barco|o socorro|a ajuda|o resgate|o amanhã|o dia seguinte) (?:não|nunca) (?:vai|ia|iria) (?:chegar|vir)\\b|\\b(?:morreria|morreriam|deixaria de existir|nunca mais)\\b",
+    "^\\s*(?:[^.!?]{0,60}[.!?]\\s+)?(?:um|uma) (?:homem|mulher|menino|menina|criança|pai|mãe|família|pescador|soldado|médico|médica|enfermeira|funcionário|funcionária|jovem|senhor|senhora|garoto|garota)\\b|\\bchamad[oa] [\\wÀ-ÿ]+"
+   ],
+   "exemplos": [
+    {
+     "nicho": "historia",
+     "texto": "Abril de 1912. Você está no convés de um navio e ainda não imagina que vai passar a noite agarrado a um bote virado."
+    },
+    {
+     "nicho": "esporte",
+     "texto": "16 de julho de 1950. Você está na arquibancada do Maracanã e ainda não sabe que vai sair dali em silêncio."
+    },
+    {
+     "nicho": "viagem",
+     "texto": "Você está na fila do embarque com a mala despachada e ainda não sabe que ela vai parar em outro país."
     }
    ]
   }

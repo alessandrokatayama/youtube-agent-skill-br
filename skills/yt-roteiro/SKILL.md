@@ -2,7 +2,7 @@
 name: yt-roteiro
 description: >-
   Escreve o roteiro de um vídeo longo do YouTube em português do Brasil a
-  partir de uma ideia crua: opções de gancho a partir de 21 fórmulas, com nota,
+  partir de uma ideia crua: opções de gancho a partir de 22 fórmulas, com nota,
   e depois o roteiro falado com as batidas de retenção e o que aparece na tela
   em cada uma. Use sempre que o usuário pedir roteiro, gancho, abertura, "o que
   eu falo nesse vídeo", "escreve meu próximo vídeo", ou estiver prestes a gravar
@@ -40,11 +40,14 @@ python3 calibrar.py medir --pasta acervo      # mede a nota num acervo do nicho 
 1. Leia `{pasta do canal}/voz.md`. Se não existir, peça **três vídeos do
    canal**, leia ou transcreva, deduza a voz e escreva o arquivo. Roteiro na
    voz errada é pior que nenhum, porque alguém precisa falar em voz alta.
-2. Leia `ganchos.json` nesta pasta: 21 fórmulas, cada uma com formato, três
+2. Leia `ganchos.json` nesta pasta: 22 fórmulas, cada uma com formato, três
    exemplos em nichos diferentes e o jeito mais comum de estragar. Os exemplos
    mostram a estrutura; o assunto vem do canal. Comece pelas fórmulas que o
    nicho sugere (`canais.py nicho`) e pelas que o `resultados.md` do canal
-   marca como "FUNCIONA AQUI", que mandam mais.
+   marca como "FUNCIONA AQUI", que mandam mais. Canal de narrativa (história,
+   crime real, esporte, viagem) costuma abrir com **A Cena**: o espectador dentro
+   do momento, em segunda pessoa, e o que ele ainda não sabe. Fato real se diz
+   real; cena imaginada se diz imaginada.
 3. Se `{pasta do canal}/swipe.md` existir, leia. É a evidência do próprio
    canal sobre o que está funcionando no nicho agora, e vale mais que os
    padrões deste arquivo.
@@ -78,8 +81,8 @@ Cinco critérios de 0 a 100 (CONCRETO, DIREÇÃO, EM JOGO, CURIOSIDADE, TAMANHO)
 e a nota pesa 60% a média e 40% o mais fraco. Saudação, pedido de inscrição,
 preâmbulo ("neste vídeo") e abrir dizendo o próprio nome tiram 12 pontos cada.
 
-O painel é duro de propósito: as próprias frases de exemplo das 21 fórmulas
-tiram, na mediana, por volta de 38 (no original em inglês, 40). Use para
+O painel é duro de propósito: as próprias frases de exemplo das 22 fórmulas
+tiram, na mediana, por volta de 42 (no original em inglês, 40). Use para
 **comparar opções entre si** e para matar gancho ruim, não como selo. Se a
 melhor opção ficou abaixo da faixa OK, mostre o critério mais fraco e reescreva
 antes de sugerir gravar.

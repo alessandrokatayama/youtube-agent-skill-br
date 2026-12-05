@@ -60,7 +60,7 @@ de Short no `regras.json`.
 ## Lendo a saída
 
 O múltiplo é o sinal. A linha da fórmula é uma leitura do TÍTULO comparado com
-[as 21 fórmulas](../yt-roteiro/ganchos.json): não é uma explicação de por que o
+[as 22 fórmulas](../yt-roteiro/ganchos.json): não é uma explicação de por que o
 vídeo foi bem, e diga isso quando apresentar.
 
 O que entregar: os cinco maiores com o múltiplo, a fórmula de cada um e a UMA
