@@ -543,6 +543,17 @@ def url_do_canal(canal):
     return "https://www.youtube.com/" + (c if c.startswith("@") else "@" + c)
 
 
+CAMPOS = ("id", "title", "view_count", "duration", "upload_date", "timestamp", "like_count", "comment_count")
+
+
+def enxugar(no):
+    """Guarda só o que a análise usa. O -J do yt-dlp traz formatos, legendas e miniaturas de cada
+    vídeo, e o arquivo de um canal pequeno passava de 20 MB."""
+    if isinstance(no, dict) and no.get("entries") is not None:
+        return {"title": no.get("title"), "entries": [enxugar(e) for e in no["entries"] or []]}
+    return {k: no.get(k) for k in CAMPOS if isinstance(no, dict) and no.get(k) is not None}
+
+
 def coletar(canal, maximo, saida):
     """Lista pública do canal pelo yt-dlp: abas de vídeos e de Shorts, com data, curtidas e comentários.
     Só leitura de páginas públicas; nada de login."""
@@ -561,7 +572,7 @@ def coletar(canal, maximo, saida):
             print(f"o yt-dlp não conseguiu ler {base}/videos:\n{r.stderr[-600:]}", file=sys.stderr)
             sys.exit(2)
     with open(saida, "w", encoding="utf-8") as fh:
-        json.dump({"_type": "playlist", "entries": abas}, fh, ensure_ascii=False)
+        json.dump({"_type": "playlist", "entries": [enxugar(x) for x in abas]}, fh, ensure_ascii=False, indent=1)
     print(f"gravado em {saida} (dá para analisar de novo sem baixar: resultado.py {saida})", file=sys.stderr)
     return saida
 

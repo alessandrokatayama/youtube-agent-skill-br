@@ -190,10 +190,12 @@ def test_coletar_chama_o_ytdlp_nas_duas_abas_e_grava(tmp_path, monkeypatch):
     falso = tmp_path / "ytdlp_falso.py"
     falso.write_text("import json, sys\n"
                      "aba = sys.argv[-1].rsplit('/', 1)[-1]\n"
-                     "print(json.dumps({'entries': [{'id': aba, 'title': aba, 'view_count': 10, 'duration': 600}]}))\n",
+                     "print(json.dumps({'entries': [{'id': aba, 'title': aba, 'view_count': 10, 'duration': 600,\n"
+                     "                                  'formats': ['x'] * 500, 'thumbnails': ['y'] * 50}]}))\n",
                      encoding="utf-8")
     monkeypatch.setitem(sys.modules, "calibrar", types.SimpleNamespace(ytdlp=lambda: [sys.executable, str(falso)]))
     saida = tmp_path / "c.json"
     assert resultado.coletar("@meucanal", 5, str(saida)) == str(saida)
     vids = resultado.ler_exportacao(str(saida))
     assert {v["id"] for v in vids} == {"videos", "shorts"}
+    assert "formats" not in saida.read_text(encoding="utf-8")          # só o que a análise usa
