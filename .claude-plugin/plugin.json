@@ -1,7 +1,7 @@
 {
   "name": "youtube-agent-br",
-  "description": "Treze skills de Claude para YouTube em português do Brasil, para canais de qualquer nicho, um ou vários: roteiro a partir de 22 fórmulas de gancho com nota, título e thumbnail revisados como um par, lista de cortes a partir da transcrição, leitura da retenção exportada do Studio, Shorts tirados do vídeo longo, capítulos que realmente aparecem, descrição com identificação de publi pelo guia do CONAR, respostas aos comentários, plano semanal no horário de Brasília, auditoria de canal próprio ou público, pesquisa do que funciona no nicho com Shorts e longos separados, um humanizador e os cuidados de plataforma e de lei de cada nicho. Nada é publicado sem você.",
-  "version": "1.3.0",
+  "description": "Treze skills de Claude para YouTube em português do Brasil, para canais de qualquer nicho, um ou vários: roteiro a partir de 22 fórmulas de gancho com nota, título e thumbnail revisados como um par, thumbnails no tamanho do feed, lista de cortes a partir da transcrição, leitura da retenção exportada do Studio, Shorts tirados do vídeo longo, capítulos que realmente aparecem, descrição com identificação de publi pelo guia do CONAR, respostas aos comentários, plano semanal no horário de Brasília, auditoria de canal próprio ou público, pesquisa do que funciona no nicho com Shorts e longos separados, um humanizador e os cuidados de plataforma e de lei de cada nicho. Nada é publicado sem você.",
+  "version": "1.4.0",
   "author": {
     "name": "Alessandro Katayama",
     "url": "https://github.com/alessandrokatayama"

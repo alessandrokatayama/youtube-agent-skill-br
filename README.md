@@ -65,7 +65,10 @@ de título funcionam no canal. Os outros exemplos e o que cada um deve mostrar
 estão em [`exemplos/README.md`](exemplos/README.md). No Windows, use `python` no
 lugar de `python3`.
 
-Gostou? Instale (abaixo) e troque os exemplos pelos seus arquivos.
+Gostou? Instale (abaixo) e troque os exemplos pelos seus arquivos. Para saber
+se falta alguma coisa no seu computador, rode `python3 verificar.py` na pasta do
+pacote: ele confere o Python, o yt-dlp, o Pillow, o seu canal e o nicho dele, e
+diz o que fazer.
 
 ## O que ele faz
 
@@ -181,8 +184,11 @@ Quem já usava o pacote original roda `canais.py importar <canal>`, que copia o
 
 ## As ferramentas que rodam de verdade
 
-Python 3 sem dependências, sem internet (só o `calibrar.py coletar` usa a
-internet, pelo yt-dlp), nada enviado. Rodam na sua máquina, no seu texto.
+Python 3 sem dependências, sem internet, nada enviado. Rodam na sua máquina, no
+seu texto. As exceções: o `calibrar.py coletar` e o `resultado.py --coletar` leem
+páginas públicas do YouTube pelo yt-dlp, o `thumb.py --baixar` baixa as
+thumbnails públicas, e o `thumb.py` precisa do Pillow. O `verificar.py` diz o
+que está instalado.
 
 ```bash
 python3 skills/yt-roteiro/gancho.py ganchos.txt                     # painel de cinco critérios do gancho
@@ -191,6 +197,8 @@ python3 skills/yt-roteiro/calibrar.py medir --pasta acervo          # mede a not
 python3 skills/yt-shorts/trechos.py video.srt                       # os trechos que funcionam como Short
 python3 skills/yt-auditoria/resultado.py "Dados da tabela.csv"      # o que funciona no seu próprio canal
 python3 skills/yt-titulo/titulo.py --titulo "..." --thumb "..."     # título e thumbnail como um par
+python3 skills/yt-titulo/thumb.py pasta-de-thumbnails/              # no tamanho do feed, e as repetidas
+python3 verificar.py                                                # o que falta instalar ou configurar
 python3 skills/yt-edicao/cortes.py transcricao.srt                  # lista de cortes
 python3 skills/yt-capitulos/capitulos.py transcricao.srt            # capítulos que valem
 python3 skills/yt-retencao/retencao.py retencao.csv --duracao 10:35 # onde saíram, e por quê
@@ -323,6 +331,23 @@ Sem Studio não há CTR nem retenção, então ele soma três leituras do canal:
   CONSTÂNCIA
     um vídeo a cada 7 dia(s), em geral; último há 21 dia(s)  ->  ATRASADO
 ```
+
+E as thumbnails, no tamanho do feed (precisa do Pillow:
+`python3 -m pip install pillow`):
+
+```bash
+python3 skills/yt-titulo/thumb.py --json canal-publico.json --baixar
+```
+
+```
+  OS PARES MAIS PARECIDOS  (mesma composição e mesmas cores: no feed parecem o mesmo vídeo)
+     81  1 Tragédia no rio                     ~  12 O navio que afundou
+     72  4 A cidade vizinha                    ~  10 A cidade engolida pelo vulcão
+```
+
+Ele grava `folha-thumbs.png` com todas lado a lado, do tamanho que o espectador
+vê. Abra a folha antes de concluir: a ferramenta compara composição e cor, não
+entende o assunto.
 
 ## Calibrar a nota do gancho no seu nicho
 
@@ -465,7 +490,7 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 480 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São 500 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
@@ -515,12 +540,14 @@ skills/yt-roteiro/batidas.py         roteiro para mapa de batidas cronometrado
 skills/yt-roteiro/calibrar.py        coleta (yt-dlp) e medição da nota do gancho num acervo
 skills/yt-shorts/trechos.py          os trechos do vídeo longo que funcionam como Short
 skills/yt-titulo/titulo.py           revisão de título e thumbnail como um par
+skills/yt-titulo/thumb.py            as thumbnails no tamanho do feed, e os pares repetidos (Pillow)
+verificar.py                         confere a instalação e diz o que falta
 skills/yt-edicao/cortes.py           transcrição para lista de cortes
 skills/yt-capitulos/capitulos.py     capítulos a partir da transcrição, e o --validar
 skills/yt-retencao/retencao.py       leitura da retenção exportada do Studio
 skills/yt-viral/swipe.py             ranking por múltiplo, Shorts e longos separados
 skills/yt-seo/descricao.py           prévia do "...mais", busca, publi, hashtags e limites
-skills/yt-auditoria/resultado.py     o que funciona no próprio canal, pela exportação do Studio
+skills/yt-auditoria/resultado.py     o que funciona no canal, pela exportação do Studio ou pelos dados públicos
 skills/yt-humano/cliches.json        o léxico, com o bloco de vícios de canal
 skills/yt-humano/humanizar.py        as três passadas de limpeza
 skills/yt-humano/detectar.py         o painel de cinco critérios do texto

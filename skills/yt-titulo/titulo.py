@@ -222,7 +222,19 @@ def show(r, out=sys.stdout):
         print(f"    ok               {m}", file=out)
 
 
+
+def _avisar_revisao():
+    """Avisa (no stderr) se as regras do pacote passaram da data de revisão."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-canais"))
+        import canais                                                    # noqa: E402
+        canais.avisar_revisao()
+    except Exception:                                                    # o aviso nunca derruba a ferramenta
+        pass
+
+
 def main():
+    _avisar_revisao()
     ap = argparse.ArgumentParser(description="Revisa título e thumbnail do YouTube como um par.")
     ap.add_argument("arquivo", nargs="?", help="arquivo com um título por linha")
     ap.add_argument("--titulo", help="um título só")

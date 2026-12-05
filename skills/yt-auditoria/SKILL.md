@@ -63,6 +63,9 @@ python3 resultado.py --coletar "@canal"                       # canal público, 
      14 dias ficam fora). Canal que começou forte e caiu pede uma pergunta: o
      que mudou no meio?
    - **CONSTÂNCIA**: o intervalo típico, os buracos e se o canal está atrasado.
+   - **TRAÇOS DO TÍTULO**: número, tempo curto, superlativo, revelação,
+     pergunta e "você", com contra sem. Em canal de série ("NOME: promessa"),
+     a fórmula é lida na promessa.
    Diga sempre que são leituras de dados públicos, não medição do Studio.
 5. **Nunca invente número.** Use o que o usuário mostrou (Studio, prints,
    exportações) e diga de onde veio cada número que você citar.
@@ -80,7 +83,10 @@ python3 resultado.py --coletar "@canal"                       # canal público, 
    estão ilegíveis nesse tamanho, essa é a correção e nada mais importa ainda.
    Olhe também como conjunto: se várias repetem a mesma imagem (a mesma onda, o
    mesmo rosto assustado, o mesmo vulcão), no feed parecem o mesmo vídeo, e quem
-   já viu um acha que já viu o outro.
+   já viu um acha que já viu o outro. O `../yt-titulo/thumb.py --json
+   canal-publico.json --baixar` baixa todas, grava a folha no tamanho do feed e
+   lista os pares mais parecidos com as views de cada um. Leia a folha antes de
+   concluir.
 3. **Os primeiros 15 segundos dos três vídeos mais recentes.** Transcreva e
    rode no `../yt-roteiro/gancho.py`. É aqui que a maioria dos canais perde.
 4. **O ritmo de envio.** Não a frequência: a CONSTÂNCIA. Seis vídeos numa

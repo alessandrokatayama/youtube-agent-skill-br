@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""verificar.py - confere se o computador está pronto para usar o pacote, e diz o que falta.
+
+Uso (na pasta do pacote)
+  python3 verificar.py          (no Windows: python verificar.py)
+
+Confere o Python, o yt-dlp (coleta de canais e calibragem), o Pillow (thumbnails), a
+pasta dos canais, o canal ativo e o nicho dele, se as regras estão dentro da data de
+revisão e se a pasta está ligada ao GitHub (para atualizar com git pull). No Windows,
+lembra da armadilha do @ no PowerShell.
+
+Nada aqui instala ou muda coisa alguma: só lê e avisa.
+"""
+
+import os
+import platform
+import shutil
+import subprocess
+import sys
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SKILLS = os.path.join(AQUI, "skills")
+PY = "python" if os.name == "nt" else "python3"
+VERSAO_MIN = (3, 8)
+
+
+def linha(estado, o_que, detalhe=""):
+    print(f"  {estado:<8} {o_que}" + (f"\n           {detalhe}" if detalhe else ""))
+    return estado
+
+
+def importar(pasta, modulo):
+    sys.path.insert(0, os.path.join(SKILLS, pasta))
+    try:
+        return __import__(modulo)
+    finally:
+        sys.path.pop(0)
+
+
+def checar_python():
+    v = sys.version_info
+    if v[:2] < VERSAO_MIN:
+        return linha("ERRO", f"Python {v.major}.{v.minor}", f"o pacote precisa do {VERSAO_MIN[0]}.{VERSAO_MIN[1]} ou mais novo: "
+                     "baixe em python.org")
+    return linha("OK", f"Python {v.major}.{v.minor}.{v.micro}")
+
+
+def checar_ytdlp():
+    try:
+        cmd = importar("yt-roteiro", "calibrar").ytdlp()
+    except Exception:
+        cmd = ["yt-dlp"] if shutil.which("yt-dlp") else [sys.executable, "-m", "yt_dlp"]
+    try:
+        r = subprocess.run(cmd + ["--version"], capture_output=True, text=True, timeout=60)
+        if r.returncode == 0 and r.stdout.strip():
+            return linha("OK", f"yt-dlp {r.stdout.strip()}",
+                         f"se a coleta falhar, atualize: {PY} -m pip install -U yt-dlp")
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return linha("FALTA", "yt-dlp (para auditar canal público e calibrar a nota do gancho)",
+                 f"instale com: {PY} -m pip install yt-dlp")
+
+
+def checar_pillow():
+    try:
+        import PIL
+        return linha("OK", f"Pillow {PIL.__version__} (thumbnails)")
+    except ImportError:
+        return linha("FALTA", "Pillow (só para o thumb.py, a análise de thumbnail)",
+                     f"instale com: {PY} -m pip install pillow")
+
+
+def checar_canais():
+    try:
+        canais = importar("yt-canais", "canais")
+    except Exception as e:                                               # pragma: no cover
+        return [linha("ERRO", "não abriu o canais.py", str(e))]
+    estados = []
+    base = canais.base_dir()
+    if not os.path.isdir(base):
+        estados.append(linha("AVISO", f"pasta dos canais ainda não existe ({base})",
+                             f"crie o primeiro canal: {PY} skills/yt-canais/canais.py criar meu-canal --nicho \"assunto\""))
+        return estados
+    try:
+        teste = os.path.join(base, ".verificar")
+        with open(teste, "w", encoding="utf-8") as fh:
+            fh.write("ok")
+        os.remove(teste)
+        estados.append(linha("OK", f"pasta dos canais: {base}"))
+    except OSError as e:
+        estados.append(linha("ERRO", f"não consigo gravar em {base}", str(e)))
+    todos = canais.todos()
+    ativo = canais.ativo()
+    if not todos:
+        estados.append(linha("AVISO", "nenhum canal criado",
+                             f"{PY} skills/yt-canais/canais.py criar meu-canal --nicho \"assunto do canal\""))
+    elif not ativo:
+        estados.append(linha("AVISO", f"{len(todos)} canal(is), nenhum ativo",
+                             f"{PY} skills/yt-canais/canais.py usar {todos[0]}"))
+    else:
+        m = canais.ler_meta(ativo)
+        if m.get("nicho"):
+            estados.append(linha("OK", f"canal ativo: {ativo}, nicho {m['nicho']}"))
+        else:
+            estados.append(linha("AVISO", f"canal ativo: {ativo}, sem nicho",
+                                 f"{PY} skills/yt-canais/canais.py definir {ativo} --nicho \"assunto do canal\""))
+        f = canais.faixas_gancho(canal=ativo)
+        estados.append(linha("OK", f"faixas do gancho: OK {f['ok']}, FORTE {f['forte']}", f["origem"]))
+    return estados
+
+
+def checar_regras():
+    try:
+        canais = importar("yt-canais", "canais")
+        av = canais.revisao()
+    except Exception:
+        return linha("AVISO", "não consegui ler a data de revisão das regras")
+    if av:
+        for a in av:
+            linha("AVISO", a.replace("ATENÇÃO  ", ""))
+        return "AVISO"
+    return linha("OK", "regras e nichos dentro da data de revisão")
+
+
+def checar_git():
+    if os.path.isdir(os.path.join(AQUI, ".git")):
+        return linha("OK", "pasta ligada ao GitHub: atualize com git pull")
+    return linha("AVISO", "a pasta não está ligada ao GitHub (veio de um .zip)",
+                 "para atualizar com git pull, rode nesta pasta: git init; git remote add origin "
+                 "https://github.com/alessandrokatayama/youtube-agent-skill-br.git; git fetch origin; "
+                 "git reset --hard origin/main; git branch --set-upstream-to=origin/main")
+
+
+def checar_terminal():
+    if os.name != "nt":
+        return None
+    if os.environ.get("PSModulePath"):
+        linha("DICA", "PowerShell: escreva o @ do canal entre aspas",
+              'python skills\\yt-auditoria\\resultado.py --coletar "@canal"   (sem aspas, o PowerShell apaga o nome)')
+    linha("DICA", "Windows: para gravar a saída num arquivo, use a opção --saida das ferramentas",
+          "o > do PowerShell grava em UTF-16; as ferramentas leem, mas outros programas podem não ler")
+    return "DICA"
+
+
+def main():
+    print(f"\n  VERIFICAÇÃO  ·  {platform.system()} {platform.release()}  ·  {AQUI}\n")
+    estados = [checar_python(), checar_ytdlp(), checar_pillow()]
+    estados += checar_canais()
+    estados += [checar_regras(), checar_git()]
+    checar_terminal()
+    erros = estados.count("ERRO")
+    faltas = estados.count("FALTA")
+    print()
+    if erros:
+        print(f"  {erros} erro(s): resolva antes de usar o pacote.")
+    elif faltas:
+        print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).")
+    else:
+        print("  Tudo pronto.")
+    sys.exit(1 if erros else 0)
+
+
+if __name__ == "__main__":
+    main()

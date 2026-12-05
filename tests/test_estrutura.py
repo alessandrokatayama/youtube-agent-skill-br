@@ -43,7 +43,7 @@ def test_toda_skill_segue_a_regra_de_canais(pasta):
 def test_scripts_e_dados_citados_existem(pasta):
     _, corpo = frontmatter(pasta)
     for arq in set(re.findall(r"\b([a-z_]+\.(?:py|json))\b", corpo)):
-        if arq in ("canal.json", "coletados.json", "calibragem.json"):  # arquivo que a skill manda criar ou exemplo de entrada
+        if arq in ("canal.json", "coletados.json", "calibragem.json", "publico.json"):  # arquivo que a skill manda criar ou exemplo de entrada
             continue
         assert list(SKILLS.glob(f"*/{arq}")), f"{pasta.name} cita {arq}, que não existe"
 

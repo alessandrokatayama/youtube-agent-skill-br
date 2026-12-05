@@ -3,6 +3,32 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.4.0 · 5 de dezembro de 2026
+
+### Novo
+
+- **`thumb.py` (`/yt-titulo`)**: reduz as thumbnails ao tamanho do feed, grava
+  uma folha com todas lado a lado, aponta as escuras, as sem contraste e as mais
+  carregadas que o resto do canal, e lista os pares mais parecidos (composição,
+  estrutura e cor, com corte relativo ao próprio canal). Com `--json
+  canal-publico.json --baixar`, baixa as thumbnails do canal e mostra as views
+  de cada uma. Precisa do Pillow; é a única ferramenta com dependência.
+- **`verificar.py`**, na raiz: confere o Python, o yt-dlp, o Pillow, a pasta dos
+  canais, o canal ativo e o nicho, a data de revisão das regras e se a pasta está
+  ligada ao GitHub. No Windows, lembra das aspas no @ do PowerShell.
+- **Traços do título** no `resultado.py`: número, tempo curto, superlativo,
+  revelação, pergunta, "você" e prefixo de série, com contra sem, quando há 3
+  vídeos ou mais de cada lado.
+- **Aviso de regras vencidas**: quando `regras.json` ou `nichos.json` passam da
+  data de revisão, o `gancho.py`, o `titulo.py`, o `descricao.py`, o
+  `resultado.py` e o `canais.py nicho` avisam (no stderr, sem sujar a saída em
+  JSON).
+
+### Mudou
+
+- Títulos de série ("A TRAGÉDIA DE POMPEIA: a cidade que...") são classificados
+  pela promessa, depois dos dois-pontos.
+
 ## 1.3.0 · 5 de dezembro de 2026
 
 Correções do primeiro teste real: a auditoria de um canal público de

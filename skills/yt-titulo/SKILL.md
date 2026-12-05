@@ -30,6 +30,8 @@ superfície de clique diz a mesma coisa duas vezes.
 python3 titulo.py --titulo "..." --thumb "SEM ACADEMIA"
 python3 titulo.py titulos.txt                  # um por linha, ranqueados
 python3 titulo.py titulos.txt --thumb "..."    # todos contra a mesma thumbnail
+python3 thumb.py pasta-de-thumbnails/          # as imagens no tamanho do feed, e as repetidas
+python3 thumb.py --json canal-publico.json --baixar   # as do canal (do resultado.py --coletar)
 ```
 
 ## Antes de escrever
@@ -67,6 +69,22 @@ python3 titulo.py titulos.txt --thumb "..."    # todos contra a mesma thumbnail
   nome no prefixo é desconhecido do público (um lugar, um caso), o prefixo
   sozinho não vende o clique: traga a promessa para a frente e deixe a série no
   fim ou na thumbnail.
+
+## A imagem da thumbnail
+
+O `thumb.py` (precisa do Pillow: `python3 -m pip install pillow`) reduz cada
+thumbnail ao tamanho do feed e grava uma folha com todas lado a lado
+(`folha-thumbs.png`). **Abra a folha e olhe** (se você é o Claude, leia a
+imagem): é assim que o espectador vê. Ele aponta:
+
+- **escura** ou **clara demais**, e **pouco contraste**: some no feed;
+- **cena mais carregada que o resto do canal**: pequena vira ruído;
+- **os pares mais parecidos**: mesma composição e mesmas cores. No feed, quem
+  já viu uma acha que já viu a outra. O corte é relativo ao próprio canal, e a
+  ferramenta não entende o assunto: confirme olhando a folha.
+
+Texto na imagem, rosto e expressão quem julga é você. Para a thumbnail nova,
+rode junto com as do canal e veja se ela forma par com alguma antiga.
 
 ## Escreva dez, fique com dois
 

@@ -52,6 +52,7 @@ import csv
 import datetime
 import io
 import json
+import math
 import os
 import re
 import statistics
@@ -62,6 +63,8 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "yt-roteiro"))
 from gancho import classify  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, "..", "yt-titulo"))
+from titulo import serie  # noqa: E402
 
 FORMULAS = {}
 try:
@@ -291,6 +294,41 @@ def mediana(xs):
     return statistics.median(xs) if xs else None
 
 
+TRACOS = {
+    "número": r"\d",
+    "tempo curto": r"\b(?:em|numa|nas?|nos?)\s+(?:uma\s+|um\s+|poucas?\s+|poucos\s+|\d+\s+)?(?:única\s+|só\s+)?"
+                   r"(?:manhã|noite|tarde|madrugada|horas?|minutos?|segundos?)\b|\b\d+\s+(?:segundos|minutos|horas)\b",
+    "superlativo": r"\bmais \w+(?: \w+)? que\b|\b(?:o|a|os|as) mais\b|\bmaior(?:es)?\b|\bpior(?:es)?\b|\bjá (?:registr|vist|feit)",
+    "revelação": r"\b(?:a verdade|o segredo|ninguém|o que não|escondid[oa]s?|nunca (?:contad|revelad|mostrad))",
+    "pergunta": r"\?",
+    "você": r"\b(?:você|vocês|seu|sua|seus|suas|vc)\b",
+}
+
+
+def tracos(videos, formatos):
+    """Mediana do múltiplo com e sem cada traço do título. Só compara com 3 vídeos ou mais de cada lado.
+
+    É correlação dentro do canal, não causa: assunto e época pesam junto."""
+    out = []
+    for fmt in formatos:
+        base = [v for v in videos if v["formato"] == fmt and v.get("multiplo") is not None]
+        marcas = dict(TRACOS, **{"prefixo de série": None})
+        for nome, rx in marcas.items():
+            tem = (lambda v: bool(v.get("serie"))) if rx is None else (lambda v, rx=rx: bool(re.search(rx, v["titulo"], re.I)))
+            com = [v for v in base if tem(v)]
+            sem = [v for v in base if not tem(v)]
+            if len(com) < MIN_GRUPO or len(sem) < MIN_GRUPO:
+                continue
+            mc, ms = statistics.median(v["multiplo"] for v in com), statistics.median(v["multiplo"] for v in sem)
+            razao = round(mc / ms, 2) if ms else None
+            leitura = ("COM é melhor" if razao and razao >= 1.5 else "SEM é melhor" if razao and razao <= 0.67
+                       else "sem diferença clara")
+            out.append({"formato": fmt, "traco": nome, "com": len(com), "sem": len(sem), "mult_com": round(mc, 2),
+                        "mult_sem": round(ms, 2), "razao": razao, "leitura": leitura})
+    out.sort(key=lambda t: (t["formato"], -(abs(math.log(t["razao"])) if t["razao"] else 0)))
+    return out
+
+
 def alcance(videos, formatos):
     """Curtidas por mil views nos vídeos fortes (metade de cima do múltiplo) contra os fracos.
 
@@ -354,7 +392,11 @@ def analisar(videos, historico=({}, {}), hoje=None):
     for v in videos:
         d = v.get("duracao")
         v["formato"] = "short" if d is not None and d <= SHORT_MAX else "longo"
-        fid, nome, hits = classify(v["titulo"])
+        prefixo, promessa = serie(" ".join(v["titulo"].split()))
+        v["serie"] = prefixo
+        fid, nome, hits = classify(promessa)                # título de série: a fórmula está na promessa
+        if not fid and prefixo:
+            fid, nome, hits = classify(v["titulo"])
         v["formula_titulo"] = fid
         reg = por_id.get(v["id"]) or por_titulo.get(fold(v["titulo"])) or {}
         v["formula_gancho"] = reg.get("gancho") or None
@@ -394,11 +436,15 @@ def analisar(videos, historico=({}, {}), hoje=None):
         return out
 
     com_gancho = [v for v in videos if v["formula_gancho"]]
+    em_serie = sum(1 for v in videos if v.get("serie"))
+    if videos and em_serie >= 0.5 * len(videos):
+        avisos.append(f"{em_serie} de {len(videos)} títulos têm prefixo de série (\"NOME: promessa\"): a fórmula "
+                      "foi lida na promessa, depois dos dois-pontos.")
     for v in videos:
         v["data"] = data(v.get("publicado"))
         c = v.get("curtidas")
         v["curtidas_mil"] = round(c / v["views"] * 1000, 1) if c is not None and v["views"] else None
-    return {"alcance": alcance(videos, formatos), "tendencia": tendencia(videos, formatos, hoje),
+    return {"tracos": tracos(videos, formatos), "alcance": alcance(videos, formatos), "tendencia": tendencia(videos, formatos, hoje),
             "constancia": constancia(videos, hoje),"videos": len(videos), "formatos": formatos, "avisos": avisos,
             "titulos": grupos("formula_titulo"),
             "ganchos": grupos("formula_gancho", sem_formula=False) if com_gancho else [],
@@ -457,6 +503,15 @@ def render(a, out=sys.stdout):
                       f"assistido {pct(g['pct_mediano']):>5}   {g['formula'][:30]:<30} {veredito(g)}", file=out)
 
     tabela("FÓRMULAS DE TÍTULO  (múltiplo mediano sobre o próprio canal)", a["titulos"])
+    if a.get("tracos"):
+        print("\n  TRAÇOS DO TÍTULO  (múltiplo mediano com o traço contra sem; correlação, não causa)", file=out)
+        fmt = None
+        for t in a["tracos"]:
+            if t["formato"] != fmt:
+                fmt = t["formato"]
+                print(f"    [{fmt}]", file=out)
+            print(f"      {t['traco']:<17} com {br(t['mult_com'], 2):>6}x ({t['com']:>2})  ·  sem {br(t['mult_sem'], 2):>6}x "
+                  f"({t['sem']:>2})   {t['leitura']}", file=out)
     if a["ganchos"]:
         tabela("FÓRMULAS DE GANCHO  (do historico.md)", a["ganchos"])
         print(f"    {a['fora_do_historico']} vídeo(s) sem a fórmula do gancho no historico.md ficaram fora desta tabela",
@@ -516,6 +571,12 @@ def para_markdown(a):
         for g in grupos:
             lin.append(f"| {g['formato']} | {g['formula']} | {g['videos']} | {br(g['multiplo_mediano'], 2)}x | "
                        f"{br(g['ctr_mediano'])}% | {br(g['pct_mediano'])}% | {veredito(g)} |")
+        lin.append("")
+    if a.get("tracos"):
+        lin += ["## Traços do título", ""]
+        for t in a["tracos"]:
+            lin.append(f"- {t['formato']}, {t['traco']}: com {br(t['mult_com'], 2)}x ({t['com']}), "
+                       f"sem {br(t['mult_sem'], 2)}x ({t['sem']}): **{t['leitura']}**")
         lin.append("")
     if a.get("alcance"):
         lin += ["## Alcance ou conteúdo", ""]
@@ -577,7 +638,19 @@ def coletar(canal, maximo, saida):
     return saida
 
 
+
+def _avisar_revisao():
+    """Avisa (no stderr) se as regras do pacote passaram da data de revisão."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-canais"))
+        import canais                                                    # noqa: E402
+        canais.avisar_revisao()
+    except Exception:                                                    # o aviso nunca derruba a ferramenta
+        pass
+
+
 def main():
+    _avisar_revisao()
     for fluxo in (sys.stdout, sys.stderr):
         try:
             fluxo.reconfigure(encoding="utf-8")

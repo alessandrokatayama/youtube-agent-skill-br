@@ -287,7 +287,19 @@ def report(r, out=sys.stdout):
         print(f"    alerta       {a}", file=out)
 
 
+
+def _avisar_revisao():
+    """Avisa (no stderr) se as regras do pacote passaram da data de revisão."""
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-canais"))
+        import canais                                                    # noqa: E402
+        canais.avisar_revisao()
+    except Exception:                                                    # o aviso nunca derruba a ferramenta
+        pass
+
+
 def main():
+    _avisar_revisao()
     ap = argparse.ArgumentParser(description="Dá nota para o gancho de um vídeo do YouTube em cinco critérios.")
     ap.add_argument("entrada", nargs="?", default="-", help="arquivo com um gancho por linha, ou - para stdin")
     ap.add_argument("--gancho", help="avalia um único gancho passado na linha de comando")

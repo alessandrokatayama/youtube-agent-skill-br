@@ -85,6 +85,49 @@ def _gravar_meta(nome, meta):
         json.dump(meta, fh, indent=2, ensure_ascii=False)
 
 
+# ---------------------------------------------------------------- revisão das regras
+
+def hoje():
+    """A data de hoje; YT_BR_HOJE=AAAA-MM-DD simula outra (para testar o aviso)."""
+    import datetime
+    v = os.environ.get("YT_BR_HOJE", "")
+    try:
+        return datetime.date.fromisoformat(v) if v else datetime.date.today()
+    except ValueError:
+        return datetime.date.today()
+
+
+def revisao(dia=None):
+    """Avisos de regras vencidas: regras.json e nichos.json têm revisado_em e revisar_a_cada_dias.
+
+    Política do YouTube e régua de monetização mudam; depois do prazo, os números podem estar velhos."""
+    import datetime
+    dia = dia or hoje()
+    avisos = []
+    for nome in ("regras.json", "nichos.json"):
+        try:
+            with open(os.path.join(HERE, nome), encoding="utf-8") as fh:
+                d = json.load(fh)
+            feito = datetime.date.fromisoformat(d["revisado_em"])
+            prazo = int(d.get("revisar_a_cada_dias", 183))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        atraso = (dia - feito).days - prazo
+        if atraso > 0:
+            avisos.append(f"ATENÇÃO  {nome} foi revisado em {feito.strftime('%d/%m/%Y')} e devia ser revisto a cada "
+                          f"{prazo} dias (está {atraso} dia(s) atrasado). Regras e números do YouTube podem ter "
+                          "mudado: confira no Studio e na Central de Ajuda antes de confiar neles, ou atualize o pacote.")
+    return avisos
+
+
+def avisar_revisao(saida=None):
+    """Imprime os avisos de revisão (no stderr, para não sujar saída em JSON). Devolve quantos."""
+    av = revisao()
+    for a in av:
+        print(a, file=saida or sys.stderr)
+    return len(av)
+
+
 # ---------------------------------------------------------------- nichos
 
 def nichos():
@@ -320,6 +363,7 @@ def cmd_nichos(args):
 
 def cmd_nicho(args):
     """O que um canal precisa saber do próprio nicho: cuidados, provas, formatos, ganchos e faixas."""
+    avisar_revisao()
     nome = resolver(args.nome) if args.nome else ativo()
     if not nome:
         print("canal não encontrado ou nenhum ativo", file=sys.stderr)

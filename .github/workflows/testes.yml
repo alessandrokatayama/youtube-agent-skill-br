@@ -32,8 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Instalar o pytest
-        run: python -m pip install --upgrade pip pytest
+      - name: Instalar o pytest e o Pillow (só o thumb.py usa)
+        run: python -m pip install --upgrade pip pytest pillow
       - name: Rodar os testes
         env:
           PYTHONIOENCODING: utf-8
