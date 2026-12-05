@@ -14,7 +14,10 @@ Funciona melhor do que chutar as respostas.
 
 ## O canal
 
-- **Tipo:** (pessoal / marca / nicho, como canal temático ou de fã / persona feita com IA)
+- **Tipo:** (pessoal / marca / temático, como canal de fã / persona feita com IA)
+- **Assunto (nicho):** (com as suas palavras: "receitas de bolo", "finanças para
+  quem está endividado", "Minecraft". O `/yt-canais` grava no `canal.json` e
+  mostra os cuidados desse assunto com `canais.py nicho`.)
 - **Quem fala:** (eu mesmo / a marca, em nome de uma equipe / um personagem)
 - **Skill de persona que manda mais que este arquivo:** (se existir, as regras
   dela valem por cima de tudo aqui)
@@ -22,8 +25,9 @@ Funciona melhor do que chutar as respostas.
 
 ## Com quem eu falo
 
-Uma pessoa. Descreva direito: não "criadores", mas "quem tem menos de mil
-inscritos, já fez nove vídeos e não entende por que nenhum passa de 400 views".
+Uma pessoa. Descreva direito: não "quem gosta de cozinhar", mas "quem cozinha
+para a família no fim de semana, já perdeu dois bolos este mês e não sabe se o
+problema é o forno ou a receita".
 
 -
 

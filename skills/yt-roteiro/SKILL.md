@@ -16,7 +16,9 @@ description: >-
 Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
 o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
 pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
-Diga o canal na primeira linha da resposta. Leia o `voz.md` dele e, se o
+Diga o canal na primeira linha da resposta. Rode `python3 canais.py nicho` (na pasta `yt-canais`) para ver o nicho do
+canal e os cuidados dele, que valem junto com as regras gerais; os exemplos
+deste pacote vêm de nichos variados e nunca decidem o assunto. Leia o `voz.md` dele e, se o
 `canal.json` indicar uma skill de persona, leia essa skill também: as regras
 dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
 outro.
@@ -38,8 +40,11 @@ python3 calibrar.py medir --pasta acervo      # mede a nota num acervo do nicho 
 1. Leia `{pasta do canal}/voz.md`. Se não existir, peça **três vídeos do
    canal**, leia ou transcreva, deduza a voz e escreva o arquivo. Roteiro na
    voz errada é pior que nenhum, porque alguém precisa falar em voz alta.
-2. Leia `ganchos.json` nesta pasta: 21 fórmulas, cada uma com formato, exemplo
-   e o jeito mais comum de estragar.
+2. Leia `ganchos.json` nesta pasta: 21 fórmulas, cada uma com formato, três
+   exemplos em nichos diferentes e o jeito mais comum de estragar. Os exemplos
+   mostram a estrutura; o assunto vem do canal. Comece pelas fórmulas que o
+   nicho sugere (`canais.py nicho`) e pelas que o `resultados.md` do canal
+   marca como "FUNCIONA AQUI", que mandam mais.
 3. Se `{pasta do canal}/swipe.md` existir, leia. É a evidência do próprio
    canal sobre o que está funcionando no nicho agora, e vale mais que os
    padrões deste arquivo.
@@ -53,7 +58,7 @@ o vídeo vaza: confirmam o clique que o título prometeu, abrem uma pergunta que
 o espectador não consegue fechar sozinho e provam que a resposta existe.
 
 1. **Gancho.** Escreva CINCO, em fórmulas diferentes de `ganchos.json`, rode
-   todos no `gancho.py`, fique com os dois melhores e mostre os dois com a nota.
+   todos no `gancho.py --canal <canal>` (assim valem as faixas do nicho dele), fique com os dois melhores e mostre os dois com a nota.
    Nunca entregue um gancho só.
 2. **A virada (0:15 a 0:45).** Diga numa frase o que o vídeo vai fazer e comece
    a fazer. Sem vinheta, sem "antes de começar", sem pedido de inscrição: são a
@@ -81,8 +86,11 @@ antes de sugerir gravar.
 
 As faixas FORTE e OK vêm da seção `gancho` do `regras.json`: a primeira medição
 brasileira (dezembro de 2026, 61 vídeos) deu OK a partir de 30 e FORTE a partir
-de 40. Se o usuário recalibrar no nicho dele, valem as faixas dele; diga sempre
-quando foram medidas e em quantos vídeos.
+de 40, em canais de tecnologia, ciência e notícias. Com `--canal`, o
+`gancho.py` usa a calibragem do nicho do canal se o usuário já mediu (ver
+"Calibrar no nicho do usuário"); senão, as do pacote. A primeira linha da saída
+diz quais faixas valeram: repita para o usuário, com a data e o número de
+vídeos.
 
 ## Cronometre antes de entregar
 
@@ -133,8 +141,13 @@ máquina dele, porque precisa do `yt-dlp` e de internet:
 python3 calibrar.py coletar "https://www.youtube.com/@canal1" "https://www.youtube.com/@canal2" \
     "https://www.youtube.com/@canal3" "https://www.youtube.com/@canal4" "https://www.youtube.com/@canal5" --pasta acervo
 python3 calibrar.py medir --pasta acervo --saida calibragem.json
-python3 calibrar.py medir --pasta acervo --gravar
+python3 calibrar.py medir --pasta acervo --gravar --nicho culinaria   # o nicho do canal
 ```
+
+O `--gravar` guarda as faixas em `~/.claude/youtube-br/calibragem/<nicho>.json`,
+fora do pacote, para sobreviver às atualizações. Todo canal daquele nicho passa
+a usar essas faixas no `gancho.py --canal` e no `batidas.py --canal`. Escolha
+os cinco canais do mesmo nicho do usuário, brasileiros, de tamanhos parecidos.
 
 No Windows, peça `--saida` e nunca `> arquivo`: o PowerShell estraga os acentos.
 Um arquivo de medição anterior pode ser medido de novo com `--de-json`.
@@ -148,7 +161,7 @@ números (AUC, onde 0,50 é cara ou coroa):
 - **vídeo bom x vídeo ruim**: misturando os canais;
 - **dentro do mesmo canal**: o mais difícil e o mais honesto.
 
-O `--gravar` só grava com 60 vídeos ou mais. Diga o resultado como ele veio:
+O `--gravar` só grava com 60 vídeos ou mais, e pede o `--nicho`. Diga o resultado como ele veio:
 uma AUC perto de 0,5 dentro do canal é normal (views dependem de título,
 thumbnail e assunto, não só da primeira frase), e não é motivo para esconder a
 nota, só para não tratá-la como previsão.
@@ -178,7 +191,7 @@ No "publica", acrescente uma linha em `{pasta do canal}/historico.md`, neste
 formato exato, porque o `resultado.py` do `/yt-auditoria` lê essa linha:
 
 ```
-- 2026-12-01 | gancho: o-erro | primeira: "Seus primeiros 30 segundos são o motivo..."
+- 2026-12-01 | gancho: o-erro | primeira: "Você está salgando a carne na hora errada..."
 ```
 
 `gancho` é o `id` da fórmula vencedora no `ganchos.json`. Quando o título for

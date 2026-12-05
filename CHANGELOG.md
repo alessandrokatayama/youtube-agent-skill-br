@@ -3,6 +3,36 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.2.0 · 5 de dezembro de 2026
+
+### Novo: funciona em qualquer nicho
+
+- **O nicho virou configuração do canal.** `canais.py criar --nicho "receitas
+  de bolo"` acha o nicho pelas palavras do usuário e guarda o assunto;
+  `canais.py definir` muda depois, `canais.py nichos` lista os conhecidos e
+  `canais.py nicho` mostra o que vale para o canal.
+- **`nichos.json`**: 19 nichos (culinária, finanças, saúde e fitness, beleza,
+  games, educação, tecnologia, viagem, esporte, entretenimento, notícias,
+  infantil, negócios, religião, pets, casa, carros, música e ciência), cada um
+  com os cuidados de plataforma e de lei daquele assunto, o que conta como
+  prova, formatos e fórmulas de gancho que costumam combinar. Assunto fora da
+  lista vira `outro`, com as regras gerais. Toda skill lê o nicho do canal.
+- **Faixas do gancho por nicho.** `calibrar.py medir --gravar --nicho X` guarda
+  as faixas em `~/.claude/youtube-br/calibragem/X.json`, fora do pacote, e o
+  `gancho.py --canal` e o `batidas.py --canal` passam a usar as do nicho do
+  canal. Sem calibragem, valem as do pacote, e a saída diz qual valeu.
+- **63 exemplos de gancho em nichos variados**, três por fórmula, e regex sem
+  palavras que só existem em canal sobre YouTube. O exemplo principal de cada
+  fórmula não fala mais de crescer no YouTube.
+- **Exemplos de culinária** na pasta `exemplos/` e no README, no lugar do canal
+  sobre crescimento no YouTube.
+
+### Mudou
+
+- O tipo de canal `nicho` passou a se chamar `tematico`, para não confundir com
+  o assunto. Canais criados antes continuam funcionando.
+- `calibrar.py --gravar` agora pede o `--nicho`.
+
 ## 1.1.2 · 5 de dezembro de 2026
 
 ### Atualizado: políticas do YouTube

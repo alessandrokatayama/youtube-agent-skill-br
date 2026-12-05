@@ -3,9 +3,10 @@ name: yt-canais
 description: >-
   Gerencia vários canais do YouTube no mesmo pacote: cria uma pasta por canal
   (voz, swipe file, histórico e plano separados), troca o canal em uso, lista
-  os canais e liga cada um à sua skill de persona. Use quando o usuário disser
+  os canais, guarda o nicho de cada um (com os cuidados daquele assunto) e liga
+  cada canal à sua skill de persona. Use quando o usuário disser
   "cria um canal novo", "agora é pro outro canal", "troca pro canal X", "quais
-  canais eu tenho", "esse vídeo é do @canal", ou cuidar de mais de um canal
+  canais eu tenho", "esse vídeo é do @canal", "meu canal é de culinária", ou cuidar de mais de um canal
   (pessoal, marca, temático ou personagem feito com IA).
 ---
 
@@ -20,7 +21,11 @@ Uma ferramenta fica nesta pasta e ela roda:
 
 ```bash
 python3 canais.py listar
-python3 canais.py criar lia --arroba @liaexplica --tipo persona --persona lia-persona
+python3 canais.py criar lia --arroba @liaexplica --tipo persona --persona lia-persona --nicho educacao
+python3 canais.py criar cozinha-da-bia --nicho "receitas de bolo"   # o nicho sai das palavras do usuário
+python3 canais.py definir lia --nicho tecnologia   # muda nicho, tipo, persona, fuso, ppm ou @
+python3 canais.py nichos              # os nichos conhecidos
+python3 canais.py nicho               # cuidados, provas, formatos e faixas do nicho do canal ativo
 python3 canais.py usar lia
 python3 canais.py ativo
 python3 canais.py pasta cozinha-da-bia
@@ -34,7 +39,7 @@ python3 canais.py importar lia        # traz o voice.md do pacote original em in
     ativo                 nome do canal em uso
     canais/
         <canal>/
-            canal.json    @, tipo, skill de persona, fuso do público, palavras por minuto
+            canal.json    @, tipo, nicho, skill de persona, fuso do público, palavras por minuto
             voz.md        como este canal fala na câmera
             swipe.md      o que funciona no nicho deste canal (/yt-viral)
             historico.md  o que foi publicado e respondido (/yt-roteiro, /yt-titulo, /yt-resposta...)
@@ -43,7 +48,9 @@ python3 canais.py importar lia        # traz o voice.md do pacote original em in
 ```
 
 Ao lado de `canais.py` ficam `regras.md` e `regras.json`, que valem para todos
-os canais (ver abaixo).
+os canais (ver abaixo), e `nichos.json`, com os cuidados de cada assunto. Fora
+do pacote, `~/.claude/youtube-br/calibragem/<nicho>.json` guarda as faixas do
+gancho que o usuário mediu no nicho dele (`calibrar.py --gravar --nicho`).
 
 Nas outras skills, `{pasta do canal}` quer dizer
 `~/.claude/youtube-br/canais/<canal>/`. Para descobrir, rode `canais.py pasta`
@@ -54,12 +61,17 @@ Nas outras skills, `{pasta do canal}` quer dizer
 Pergunte numa mensagem só:
 
 1. **O @** e um nome curto para a pasta (`lia`, `cozinha-da-bia`).
-2. **O tipo**: `pessoal` (a pessoa falando por ela mesma), `marca` (empresa ou
-   loja), `nicho` (canal temático ou de fã: um time, uma série, receitas,
+2. **O assunto do canal**, com as palavras do usuário ("receitas de bolo",
+   "finanças para quem está endividado", "Minecraft"). Passe em `--nicho`: o
+   script acha o nicho conhecido (`canais.py nichos`) e guarda as palavras como
+   assunto. Assunto que não bate com nenhum fica como `outro`, com os cuidados
+   gerais, e funciona do mesmo jeito.
+3. **O tipo**: `pessoal` (a pessoa falando por ela mesma), `marca` (empresa ou
+   loja), `tematico` (canal temático ou de fã: um time, uma série, receitas,
    notícias de um assunto) ou `persona` (personagem feito com IA).
-3. **Se existe uma skill de persona** para esse canal. Se existe, registre com
+4. **Se existe uma skill de persona** para esse canal. Se existe, registre com
    `--persona`. Ela passa a valer por cima do voz.md.
-4. **Quantas palavras por minuto** a pessoa fala, se souber (`--ppm`). O padrão
+5. **Quantas palavras por minuto** a pessoa fala, se souber (`--ppm`). O padrão
    é 150.
 
 Depois rode `canais.py criar` e preencha o voz.md do canal, de preferência a
@@ -103,7 +115,27 @@ Quando `canal.json` tem `tipo: persona`:
 - **Publi da persona é publi.** O guia do CONAR vale para avatar e personagem
   virtual do mesmo jeito.
 
-## Canais do tipo nicho
+## O nicho do canal
+
+O pacote serve para qualquer assunto. O que muda de um nicho para outro fica
+no `nichos.json` e aparece com `canais.py nicho`:
+
+- **Cuidados**: o que a política do YouTube e a lei brasileira mudam naquele
+  assunto (finanças e a CVM, saúde e a desinformação médica, infantil e o
+  "feito para crianças", futebol e os direitos de transmissão...). Somam-se às
+  regras gerais do `regras.md`. Toda skill que escreve, sugere ou audita lê.
+- **O que conta como prova** naquele assunto.
+- **Formatos e fórmulas de gancho que costumam combinar**: ponto de partida,
+  não medição. O `resultados.md` do canal manda mais.
+- **As faixas do gancho**: as do pacote, até o usuário calibrar o nicho dele
+  (ver `/yt-roteiro`).
+
+Canal sem nicho gravado: pergunte o assunto e rode `canais.py definir <canal>
+--nicho "..."`. Os exemplos de cada fórmula vêm de nichos diferentes de
+propósito: escreva sempre no assunto do canal, nunca copie o assunto do
+exemplo.
+
+## Canais do tipo temático
 
 Canal temático ou de fã fala de um assunto, não de uma pessoa. Por isso:
 

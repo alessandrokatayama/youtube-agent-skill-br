@@ -15,7 +15,9 @@ description: >-
 Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
 o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
 pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
-Diga o canal na primeira linha da resposta. Leia o `voz.md` dele e, se o
+Diga o canal na primeira linha da resposta. Rode `python3 canais.py nicho` (na pasta `yt-canais`) para ver o nicho do
+canal e os cuidados dele, que valem junto com as regras gerais; os exemplos
+deste pacote vêm de nichos variados e nunca decidem o assunto. Leia o `voz.md` dele e, se o
 `canal.json` indicar uma skill de persona, leia essa skill também: as regras
 dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
 outro.
@@ -26,7 +28,7 @@ para o feed de inscritos, diga isso e gaste o esforço no `/yt-titulo`.
 
 ```bash
 python3 descricao.py descricao.txt --titulo "..." --busca "termo um,termo dois,termo três"
-python3 descricao.py descricao.txt --publi --tags "claude,youtube studio"
+python3 descricao.py descricao.txt --publi --tags "bolo de cenoura,receita fácil"
 ```
 
 ## Antes de escrever

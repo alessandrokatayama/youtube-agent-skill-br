@@ -19,7 +19,7 @@ Duas etapas, porque só a primeira precisa de internet:
 Uso
   python3 calibrar.py coletar "https://www.youtube.com/@canal1" "https://www.youtube.com/@canal2" --pasta acervo
   python3 calibrar.py medir --pasta acervo
-  python3 calibrar.py medir --pasta acervo --gravar      # grava as faixas no regras.json
+  python3 calibrar.py medir --pasta acervo --gravar --nicho culinaria   # faixas próprias do nicho
   python3 calibrar.py medir --tsv meus_ganchos.tsv        # acervo à mão: canal, grupo (bom/ruim), gancho
 
 O que a medição NÃO diz: views dependem de título, thumbnail, assunto, época e
@@ -334,16 +334,30 @@ def render(m, out=sys.stdout):
     print(file=out)
 
 
-def gravar(m):
-    with open(REGRAS, encoding="utf-8") as fh:
-        r = json.load(fh)
+def gravar(m, nicho):
+    """Grava as faixas de um nicho na pasta do usuário (calibragem/<nicho>.json), que
+    sobrevive à atualização do pacote. --nicho pacote grava no regras.json (quem mantém o pacote)."""
     f = m["faixas_sugeridas"]
-    r["gancho"] = {"forte": f["forte"], "ok": f["ok"], "medido_em": m["data"], "videos": m["videos"],
-                   "canais": m["canais"], "auc_real_contra_ruim": m["auc_real_contra_ruim"],
-                   "auc_dentro_do_canal": m["auc_dentro_do_canal"]}
-    with open(REGRAS, "w", encoding="utf-8") as fh:
-        json.dump(r, fh, indent=1, ensure_ascii=False)
+    g = {"forte": f["forte"], "ok": f["ok"], "medido_em": m["data"], "videos": m["videos"],
+         "canais": m["canais"], "auc_real_contra_ruim": m["auc_real_contra_ruim"],
+         "auc_dentro_do_canal": m["auc_dentro_do_canal"]}
+    if nicho == "pacote":
+        with open(REGRAS, encoding="utf-8") as fh:
+            r = json.load(fh)
+        g["nota"] = r.get("gancho", {}).get("nota", "")
+        r["gancho"] = g
+        destino = REGRAS
+        dados = r
+    else:
+        sys.path.insert(0, os.path.join(HERE, "..", "yt-canais"))
+        import canais                                                    # noqa: E402
+        destino = canais.arquivo_calibragem(nicho)
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        dados = dict(g, nicho=nicho)
+    with open(destino, "w", encoding="utf-8") as fh:
+        json.dump(dados, fh, indent=1, ensure_ascii=False)
         fh.write("\n")
+    return destino
 
 
 def cmd_medir(a):
@@ -365,11 +379,18 @@ def cmd_medir(a):
     else:
         render(m)
     if a.gravar:
+        if not a.nicho:
+            print("não gravei: diga o nicho com --nicho (ex.: --nicho culinaria). Veja: canais.py nichos", file=sys.stderr)
+            sys.exit(2)
         if m["videos"] < 60:
             print("não gravei: com menos de 60 vídeos as faixas mudariam por ruído. Colete mais.", file=sys.stderr)
             sys.exit(1)
-        gravar(m)
-        print("faixas gravadas em yt-canais/regras.json (seção gancho). O gancho.py passa a usar.", file=sys.stderr)
+        if not m["faixas_sugeridas"]:
+            print("não gravei: a medição não separou os grupos o bastante para sugerir faixas.", file=sys.stderr)
+            sys.exit(1)
+        destino = gravar(m, a.nicho)
+        print(f"faixas gravadas em {destino}. O gancho.py --canal (ou --nicho {a.nicho}) passa a usar.",
+              file=sys.stderr)
 
 
 def main():
@@ -393,7 +414,8 @@ def main():
     s.add_argument("--de-json", help="mede de novo a partir de um --saida (ou --json --detalhes) anterior")
     s.add_argument("--saida", help="grava o resultado completo em JSON UTF-8 (use no lugar do > do PowerShell)")
     s.add_argument("--segundos", type=float, default=15)
-    s.add_argument("--gravar", action="store_true", help="grava as faixas sugeridas no regras.json")
+    s.add_argument("--gravar", action="store_true", help="grava as faixas sugeridas para o --nicho")
+    s.add_argument("--nicho", help="o nicho medido (chave de canais.py nichos); 'pacote' grava no regras.json")
     s.add_argument("--json", action="store_true")
     s.add_argument("--detalhes", action="store_true", help="com --json, inclui a nota de cada gancho")
     s.set_defaults(fn=cmd_medir)

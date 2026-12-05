@@ -240,18 +240,31 @@ def _faixas():
 FORTE, OK = _faixas()
 
 
-def band(v):
-    return "FORTE" if v >= FORTE else "OK" if v >= OK else "FRACO"
+def faixas_do(canal=None, nicho=None):
+    """Faixas do canal ou do nicho (calibragem do usuário, se houver), pelo canais.py."""
+    if not canal and not nicho:
+        return {"forte": FORTE, "ok": OK, "nicho": None, "origem": "medição geral do pacote"}
+    sys.path.insert(0, os.path.join(HERE, "..", "yt-canais"))
+    try:
+        import canais                                                    # noqa: E402
+    finally:
+        sys.path.pop(0)
+    return canais.faixas_gancho(canal=canal, nicho=nicho)
 
 
-def score(text):
+def band(v, faixas=None):
+    forte, ok = (faixas["forte"], faixas["ok"]) if faixas else (FORTE, OK)
+    return "FORTE" if v >= forte else "OK" if v >= ok else "FRACO"
+
+
+def score(text, faixas=None):
     parts = {"CONCRETO": specificity(text), "DIREÇÃO": address(text), "EM JOGO": stakes(text),
              "CURIOSIDADE": curiosity(text), "TAMANHO": brevity(text)}
     flags = [msg for pat, msg in FLAGS if pat.search(text)]
     vals = list(parts.values())
     verdict = clamp(0.6 * (sum(vals) / len(vals)) + 0.4 * min(vals) - 12 * len(flags))
     fid, name, hits = classify(text)
-    return {"gancho": text.strip(), "criterios": parts, "nota": verdict, "faixa": band(verdict),
+    return {"gancho": text.strip(), "criterios": parts, "nota": verdict, "faixa": band(verdict, faixas),
             "formula_id": fid, "formula": name, "padroes": hits, "alertas": flags,
             "mais_fraco": min(PROPS, key=lambda k: parts[k]),
             "palavras": len(words(text))}
@@ -278,8 +291,11 @@ def main():
     ap = argparse.ArgumentParser(description="Dá nota para o gancho de um vídeo do YouTube em cinco critérios.")
     ap.add_argument("entrada", nargs="?", default="-", help="arquivo com um gancho por linha, ou - para stdin")
     ap.add_argument("--gancho", help="avalia um único gancho passado na linha de comando")
+    ap.add_argument("--canal", help="usa as faixas do nicho deste canal (calibradas pelo usuário, se houver)")
+    ap.add_argument("--nicho", help="usa as faixas deste nicho (ver canais.py nichos)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+    faixas = faixas_do(args.canal, args.nicho)
 
     if args.gancho:
         lines = [args.gancho]
@@ -293,16 +309,18 @@ def main():
         print("nada para avaliar", file=sys.stderr)
         sys.exit(2)
 
-    rows = sorted((score(l) for l in lines), key=lambda r: -r["nota"])
+    rows = sorted((score(l, faixas) for l in lines), key=lambda r: -r["nota"])
     if args.json:
         print(json.dumps(rows if len(rows) > 1 else rows[0], indent=2, ensure_ascii=False))
         return
+    if args.canal or args.nicho:
+        print(f"\n  faixas: OK {faixas['ok']}, FORTE {faixas['forte']} - {faixas['origem']}")
     for r in rows:
         report(r)
     if len(rows) > 1:
         print(f"\n  vencedor: {rows[0]['gancho']}  ({rows[0]['nota']}, {rows[0]['faixa']})")
-        if rows[0]["nota"] < OK:
-            print(f"  Nenhum passou de {OK}. Você ainda não tem o gancho; edição nenhuma resolve isso.")
+        if rows[0]["nota"] < faixas["ok"]:
+            print(f"  Nenhum passou de {faixas['ok']}. Você ainda não tem o gancho; edição nenhuma resolve isso.")
     print()
 
 

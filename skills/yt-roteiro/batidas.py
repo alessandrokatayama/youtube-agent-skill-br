@@ -40,7 +40,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from gancho import FLAGS, score as hook_score  # noqa: E402
+from gancho import FLAGS, faixas_do, score as hook_score  # noqa: E402
 
 
 def _regras(secao):
@@ -117,7 +117,7 @@ def parse_time(v):
     return float(v.replace(",", "."))
 
 
-def analyse(beats, ppm=PPM, alvo=None, max_tela=40):
+def analyse(beats, ppm=PPM, alvo=None, max_tela=40, faixas=None):
     t = 0.0
     for b in beats:
         b["palavras"] = len(WORD_RE.findall(b["fala"]))
@@ -136,7 +136,7 @@ def analyse(beats, ppm=PPM, alvo=None, max_tela=40):
 
     # GANCHO
     first = beats[0]
-    hs = hook_score(first["fala"]) if first["fala"] else None
+    hs = hook_score(first["fala"], faixas) if first["fala"] else None
     nota = f", nota {hs['nota']} {hs['faixa']} ({hs['formula']})" if hs else ""
     if first["segundos"] > HOOK_S:
         add("ATENÇÃO", "GANCHO", f"a primeira batida dura ~{first['segundos']:.0f}s - o gancho cabe em {HOOK_S}s"
@@ -245,7 +245,7 @@ def main():
     ap = argparse.ArgumentParser(description="Cronometra um roteiro de vídeo longo, batida por batida.")
     ap.add_argument("roteiro", help="arquivo de texto, uma batida por parágrafo")
     ap.add_argument("--ppm", type=int, help="palavras por minuto (padrão: o do canal, ou 150)")
-    ap.add_argument("--canal", help="usa a velocidade gravada no canal.json deste canal")
+    ap.add_argument("--canal", help="usa a velocidade e as faixas de gancho do nicho deste canal")
     ap.add_argument("--alvo", help="duração alvo, em segundos ou 10:00")
     ap.add_argument("--max-tela", type=float, default=40, help="segundos máximos com a mesma tela (padrão 40)")
     ap.add_argument("--json", action="store_true")
@@ -256,7 +256,11 @@ def main():
     with open(a.roteiro, encoding="utf-8") as fh:
         beats = parse(fh.read())
     ppm = a.ppm or ppm_do_canal(a.canal) or PPM
-    r = analyse(beats, ppm, parse_time(a.alvo), a.max_tela)
+    try:
+        faixas = faixas_do(canal=a.canal) if a.canal else None
+    except Exception:
+        faixas = None
+    r = analyse(beats, ppm, parse_time(a.alvo), a.max_tela, faixas)
     if a.json:
         print(json.dumps(r, indent=2, ensure_ascii=False))
     else:

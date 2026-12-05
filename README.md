@@ -10,18 +10,46 @@ como um par, transformam a transcrição numa lista de cortes, leem a retenção
 exportada do Studio, acham os Shorts dentro do vídeo longo, escrevem capítulos
 que aparecem de verdade, conferem a descrição e a identificação de publi,
 respondem comentários, planejam a semana e tiram a "cara de ChatGPT" do texto.
-Funciona com um ou vários canais ao mesmo tempo.
+Funciona em qualquer nicho, com um ou vários canais ao mesmo tempo.
 
 Grátis, licença MIT, sem cadastro, sem chave de API, nada para conectar. E
 nada é publicado sem você.
 
-**Para quem é:** criador de conteúdo, editor, agência, empresa com canal,
-canal temático ou de fã, e quem cria personagem ou apresentador virtual com IA.
+**Para quem é:** criador de conteúdo de qualquer assunto (culinária, finanças,
+games, beleza, fitness, educação, futebol, religião, pets...), editor, agência,
+empresa com canal, canal temático ou de fã, e quem cria personagem ou
+apresentador virtual com IA.
+
+## Funciona em qualquer nicho
+
+Nada no pacote parte de um assunto. Você diz do que é o seu canal, com as suas
+palavras, e o pacote se ajusta:
+
+```bash
+python3 canais.py criar cozinha-da-bia --nicho "receitas de bolo"
+#  Nicho: culinaria (Culinária e receitas), a partir de "receitas de bolo"
+python3 canais.py nicho
+```
+
+- **Os cuidados do seu assunto** entram em toda skill que escreve ou audita:
+  finanças e a CVM, saúde e a política de desinformação médica, canal infantil
+  e o "feito para crianças", futebol e os direitos de transmissão, beleza e a
+  Anvisa, react e o conteúdo reutilizado. São 19 nichos em
+  [`nichos.json`](skills/yt-canais/nichos.json); assunto que não está lá fica
+  como `outro`, com as regras gerais, e funciona do mesmo jeito.
+- **As 21 fórmulas de gancho trazem exemplos em nichos diferentes** (um bolo,
+  um extrato do banco, uma fase de jogo, um cachorro que late para a visita).
+  Eles mostram a estrutura; o assunto é sempre o do seu canal.
+- **A nota do gancho pode ser calibrada no seu nicho**, e a calibragem fica
+  guardada para todo canal daquele assunto (veja abaixo).
+- **O que manda é o seu canal**: o `resultado.py` lê a exportação do seu Studio
+  e diz quais fórmulas funcionam com o seu público. Isso vale mais que qualquer
+  sugestão do nicho.
 
 ## Comece aqui em 5 minutos
 
 Não precisa de canal, de arquivo nem de cadastro. A pasta [`exemplos/`](exemplos/)
-tem um canal fictício completo: o roteiro, a gravação, a retenção, a descrição e
+tem um canal fictício de culinária completo: o roteiro, a gravação, a retenção, a descrição e
 a exportação do Studio. Baixe o repositório e rode, da pasta dele:
 
 ```bash
@@ -132,9 +160,10 @@ canal de tecnologia. Cada canal tem a sua pasta:
 ```
 
 ```bash
-python3 canais.py criar lia --arroba @liaexplica --tipo persona --persona lia-persona
-python3 canais.py criar cozinha-da-bia --arroba @cozinhadabia --tipo marca
+python3 canais.py criar lia --arroba @liaexplica --tipo persona --persona lia-persona --nicho educacao
+python3 canais.py criar cozinha-da-bia --arroba @cozinhadabia --tipo marca --nicho "receitas de bolo"
 python3 canais.py usar cozinha-da-bia
+python3 canais.py definir lia --nicho "inglês para viagem"   # muda o nicho depois
 python3 canais.py listar
 ```
 
@@ -175,23 +204,25 @@ Instagram com um bloco novo de vícios de canal.
 ### O gancho
 
 ```
-  Seus primeiros 30 segundos são o motivo de ninguém terminar os seus vídeos. Não é o assunto.
+  Você está batendo o bolo do jeito errado, e é o motivo de ele solar no meio. Não é o fermento.
   ------------------------------------------------------------------------
-    CONCRETO      56  ###########
-    DIREÇÃO       96  ###################
-    EM JOGO       62  ############
-    CURIOSIDADE   58  ###########
+    CONCRETO      34  ######
+    DIREÇÃO       76  ###############
+    EM JOGO       48  #########
+    CURIOSIDADE   41  ########
     TAMANHO      100  ####################
-    NOTA          67  FORTE
-    fórmula      O Erro  (3 padrão(ões) encontrado(s))
+    NOTA          49  FORTE
+    fórmula      O Erro  (2 padrão(ões) encontrado(s))
     mais fraco   CONCRETO - troque um adjetivo por um número, um nome ou uma data
 
-  Fala galera, beleza? Hoje eu vou falar sobre produtividade, então se inscreve no canal.
+  Fala galera, beleza? Hoje eu vou fazer bolo, então se inscreve no canal.
     ...
-    NOTA           0  FRACO
+    NOTA           1  FRACO
     alerta       Saudação ou abertura de canal. O espectador clicou no título, não no cumprimento.
     alerta       Pedido de inscrição no gancho. Ainda não foi merecido, e é a causa mais comum do penhasco dos 30s.
 ```
+
+Com `--canal`, valem as faixas do nicho do canal, se você já calibrou.
 
 ### O roteiro, cronometrado
 
@@ -199,16 +230,17 @@ Uma batida por parágrafo, `[NA TELA: ...]` em cada uma e `[PUBLI]` na leitura
 de patrocínio. O `batidas.py` usa a velocidade de fala do canal:
 
 ```
-  MAPA DE BATIDAS  ·  6 batidas  ·  150 ppm  ·  ~1:04
+  MAPA DE BATIDAS  ·  8 batidas  ·  150 ppm  ·  ~1:43
 
     0:00 - 0:06   #1     15 pal  tela x1  Fala galera, sejam bem-vindos ao canal! Antes de com
-    0:06 - 0:13   #2     17 pal  tela x0  Seus primeiros 30 segundos são o motivo de ninguém t
-    0:24 - 0:37   #4     32 pal  tela x0 [PUBLI]  Esse vídeo tem o oferecimento da Marca X, que faz o
+    0:06 - 0:15   #2     22 pal  tela x1  Você está batendo o bolo do jeito errado, e é o moti
     ...
-  ATENÇÃO  GANCHO    primeira batida em ~6s, nota 0 FRACO (O Aviso). Rode o gancho.py com outras opções
+    1:05 - 1:21   #6     40 pal  tela x1 [PUBLI]  Antes de seguir, uma palavra do patrocinador deste v
+    ...
   ERRO     VIRADA    nos primeiros 45s: Saudação ou abertura de canal.
-  ATENÇÃO  TELA      batida(s) sem [NA TELA: ...]: 2, 4, 6 - rosto falando sem nada para olhar é podcast
-  OK       PUBLI     identificada nos primeiros 30s
+  ERRO     VIRADA    nos primeiros 45s: Pedido de inscrição no gancho.
+  ATENÇÃO  TELA      batida(s) sem [NA TELA: ...]: 5, 8 - rosto falando sem nada para olhar é podcast
+  ERRO     PUBLI     o vídeo tem publi e nada a identifica nos primeiros 30s.
   ATENÇÃO  FECHO     3 pedidos no fim (inscrição, like, comentário) - escolha um
 ```
 
@@ -220,9 +252,9 @@ pensamento completo, têm uma virada e fecham numa frase, e não atravessam troc
 de assunto. A primeira frase de cada um leva a nota do `gancho.py`:
 
 ```
-  #1  0:08 - 0:30  (22s)  nota 65  · primeira frase com nota 67, tem virada, termina numa frase
-      abre:  "Seus primeiros 30 segundos são o motivo de ninguém terminar os seus vídeos."
-      fecha: "Apaguei a vinheta e a retenção dos 30 segundos subiu de 52% para 71%."
+  #2  1:39 - 2:02  (23s)  nota 53  · primeira frase com nota 46, tem virada, termina numa frase
+      abre:  "Por que o seu bolo de cenoura fica com o fundo molhado?"
+      fecha: "O ingrediente era o óleo, na medida que o caderno da minha avó pedia."
 ```
 
 ### A descrição
@@ -230,17 +262,17 @@ de assunto. A primeira frase de cada um leva a nota do `gancho.py`:
 ```
   O QUE APARECE ANTES DO "...MAIS"  (aproximado)
   +------------------------------------------------------------+
-  | Neste vídeo eu mostro como montar a agenda de uploads da   |
-  | semana com o Claude e a exportação do YouTube Studio.      |
-  | Planilha grátis: https://exemplo.com/pl                    |
+  | Assei três bolos com a mesma receita e mostro, passo por   |
+  | passo, onde cada um desandou e o que eu mudei.             |
+  | Receita completa grátis: https://exemplo.com/r             |
   +--------------------------------------------------- ...mais +
 
-  ATENÇÃO  BUSCA        2/3 presentes no título ou nas duas primeiras linhas. Faltando: calendario editorial
+  ATENÇÃO  BUSCA        0/3 presentes no título ou nas duas primeiras linhas. Faltando: bolo solado,
+                        bolo fofinho, bolo de cenoura
   ERRO     PUBLICIDADE  há sinal de patrocínio, permuta ou link de afiliado e nenhuma identificação. Ponha
                         "#publi" ou "Contém links de afiliado" na primeira linha
-  OK       CAPÍTULOS    4 capítulos válidos
-  ATENÇÃO  HASHTAGS     hashtag com acento é diferente da sem acento: #organização. Escolha a que o
-                        público digita
+  OK       HASHTAGS     3: #receitas #bolo #confeitaria
+  OK       CAPÍTULOS    5 capítulos válidos
 ```
 
 O `descricao.py` reconhece link de afiliado da Amazon, Shopee, Mercado Livre,
@@ -271,8 +303,9 @@ Uma fórmula só ganha veredito com 3 vídeos ou mais.
 
 ## Calibrar a nota do gancho no seu nicho
 
-A primeira medição brasileira usou canais de tecnologia, ciência e notícias. O
-`calibrar.py` mede de novo no seu nicho, na sua máquina, do mesmo jeito que o
+A primeira medição brasileira usou canais de tecnologia, ciência e notícias, e
+é ela que vale até você medir o seu assunto. O `calibrar.py` mede de novo no
+seu nicho, na sua máquina, do mesmo jeito que o
 autor original fez em inglês: os primeiros 15 segundos da legenda automática dos vídeos mais vistos e
 dos menos vistos de cada canal.
 
@@ -281,8 +314,10 @@ python3 -m pip install yt-dlp
 python3 skills/yt-roteiro/calibrar.py coletar "https://www.youtube.com/@canal1" "https://www.youtube.com/@canal2" \
     "https://www.youtube.com/@canal3" "https://www.youtube.com/@canal4" "https://www.youtube.com/@canal5" --pasta acervo
 python3 skills/yt-roteiro/calibrar.py medir --pasta acervo --saida calibragem.json
-python3 skills/yt-roteiro/calibrar.py medir --pasta acervo --gravar
+python3 skills/yt-roteiro/calibrar.py medir --pasta acervo --gravar --nicho culinaria
 ```
+
+Escolha cinco canais brasileiros do seu nicho, de tamanhos parecidos.
 
 No Windows, use `--saida` em vez de `> arquivo.json`: o `>` do PowerShell troca a
 codificação e estraga os acentos. Um arquivo antigo pode ser medido de novo com
@@ -295,15 +330,18 @@ da conta.
 
 O `coletar` baixa só legendas, nenhum vídeo. O `medir` dá três AUC (real contra
 ruim de propósito, vídeo bom contra ruim, e dentro do mesmo canal), a AUC de
-cada critério e as faixas sugeridas. Com 60 vídeos ou mais, o `--gravar` põe as
-faixas no `regras.json`, e o `gancho.py` passa a usá-las. Dá para medir também
+cada critério e as faixas sugeridas. Com 60 vídeos ou mais, o `--gravar --nicho` guarda as
+faixas em `~/.claude/youtube-br/calibragem/<nicho>.json`, fora do pacote (uma
+atualização não apaga), e todo canal daquele nicho passa a usá-las no
+`gancho.py --canal` e no `batidas.py --canal`. Dá para medir também
 um acervo montado à mão (`--tsv`, com as colunas canal, grupo e gancho).
 
 ## Regras que envelhecem, num lugar só
 
 Limites do YouTube, regras do CONAR e a régua de monetização ficam em
-[`skills/yt-canais/regras.md`](skills/yt-canais/regras.md), e os números que os
-scripts usam, em `regras.json`, ao lado. As skills citam esse arquivo em vez de
+[`skills/yt-canais/regras.md`](skills/yt-canais/regras.md), os números que os
+scripts usam, em `regras.json`, e os cuidados de cada nicho, em `nichos.json`,
+todos ao lado. As skills citam esse arquivo em vez de
 repetir número. Um teste falha quando a revisão passa de seis meses, de
 propósito: confira as fontes, corrija os dois arquivos e atualize o
 `revisado_em`.
@@ -315,9 +353,10 @@ propósito: confira as fontes, corrija os dois arquivos e atualize o
   `/yt-edicao`, `/yt-resposta`, `/yt-retencao`, `/yt-capitulos`,
   `/yt-auditoria`) para conviver com o original instalado.
 - **As 21 fórmulas de gancho foram reescritas**, não traduzidas. Cada uma tem
-  exemplo em português e regex que reconhecem o jeito brasileiro de falar
-  ("todo mundo diz", "se você tem", "deixei uma IA", "por que seus vídeos").
-  Os 21 exemplos são classificados na própria fórmula, e isso é testado.
+  três exemplos em português, cada um de um nicho, e regex que reconhecem o
+  jeito brasileiro de falar ("todo mundo diz", "se você tem", "testei",
+  "por que o seu"). Os 63 exemplos são classificados na própria fórmula, e isso
+  é testado.
 - **Os scripts entendem português**: acentos, `R$ 18.000`, "412 mil", "1,2 mi",
   números por extenso, enchimento brasileiro ("é...", "tipo", "né", "tá",
   "enfim"), saudação de canal ("fala galera", "sejam bem-vindos"), pedido de
@@ -353,6 +392,9 @@ propósito: confira as fontes, corrija os dois arquivos e atualize o
   visível sem clicar), "Contém promoção paga" no Studio, horário de Brasília e
   os outros fusos do país, datas comemorativas, golpe nos comentários com o
   nome do criador.
+- **Qualquer nicho**: o nicho é uma configuração do canal, com os cuidados de
+  plataforma e de lei daquele assunto e a calibragem da nota por nicho. O
+  original não tem isso.
 - **Vários canais**: o `/yt-canais` e o `/yt-humano` são novos; o original
   trabalha com um canal só e não tem humanizador.
 - **Tudo com argumentos nomeados** (`argparse`), mensagens de erro em
@@ -399,7 +441,7 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 350 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São mais de 440 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
@@ -411,7 +453,11 @@ aparece nos exemplos.
 
 Alguns exemplos do que é verificado:
 
-- cada uma das 21 frases de exemplo é reconhecida pela própria fórmula;
+- cada um dos 63 exemplos de gancho, de nichos diferentes, é reconhecido pela
+  própria fórmula, e nenhum exemplo principal fala de crescer no YouTube;
+- "receitas de bolo" vira o nicho culinária, "educação financeira" vira
+  finanças, e um assunto desconhecido vira `outro` sem quebrar nada;
+- a calibragem de um nicho fica na pasta do usuário e não mexe no pacote;
 - "Fala galera, beleza? ... se inscreve no canal" tira FRACO com alerta;
 - um retake com "atenção" e "iluminação" é achado como recomeço;
 - a retenção exportada em português, em inglês ou como proporção dá os mesmos
@@ -439,7 +485,7 @@ Os testes de canais usam uma pasta temporária e nunca mexem no seu `~/.claude`.
 ## Arquivos
 
 ```
-skills/yt-roteiro/ganchos.json       21 fórmulas: formato, exemplo, como estraga e as regex
+skills/yt-roteiro/ganchos.json       21 fórmulas: formato, exemplos em nichos diferentes, como estraga e as regex
 skills/yt-roteiro/gancho.py          o painel de cinco critérios do gancho
 skills/yt-roteiro/batidas.py         roteiro para mapa de batidas cronometrado
 skills/yt-roteiro/calibrar.py        coleta (yt-dlp) e medição da nota do gancho num acervo
@@ -454,11 +500,12 @@ skills/yt-auditoria/resultado.py     o que funciona no próprio canal, pela expo
 skills/yt-humano/cliches.json        o léxico, com o bloco de vícios de canal
 skills/yt-humano/humanizar.py        as três passadas de limpeza
 skills/yt-humano/detectar.py         o painel de cinco critérios do texto
-skills/yt-canais/canais.py           cria, lista, troca e importa os canais
+skills/yt-canais/canais.py           cria, lista, troca e importa os canais, e guarda o nicho de cada um
+skills/yt-canais/nichos.json         os cuidados, provas, formatos e ganchos de cada nicho
 skills/yt-canais/voz.md              modelo do perfil de voz, copiado para cada canal
 skills/yt-canais/regras.md           as regras de plataforma e de publicidade, com data de revisão
 skills/yt-canais/regras.json         os números que os scripts usam
-exemplos/                            um canal fictício completo para testar tudo sem arquivo seu
+exemplos/                            um canal fictício de culinária para testar tudo sem arquivo seu
 tests/                               os testes automáticos
 CHANGELOG.md                         o que mudou em cada versão
 CONTRIBUTING.md                      como sugerir, reportar e contribuir

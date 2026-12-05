@@ -15,7 +15,9 @@ description: >-
 Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
 o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
 pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
-Diga o canal na primeira linha da resposta. Leia o `voz.md` dele e, se o
+Diga o canal na primeira linha da resposta. Rode `python3 canais.py nicho` (na pasta `yt-canais`) para ver o nicho do
+canal e os cuidados dele, que valem junto com as regras gerais; os exemplos
+deste pacote vêm de nichos variados e nunca decidem o assunto. Leia o `voz.md` dele e, se o
 `canal.json` indicar uma skill de persona, leia essa skill também: as regras
 dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
 outro.
@@ -25,7 +27,7 @@ de quase toda embalagem falhar: a thumbnail repete o título, e metade da
 superfície de clique diz a mesma coisa duas vezes.
 
 ```bash
-python3 titulo.py --titulo "..." --thumb "NÃO ENCOSTEI"
+python3 titulo.py --titulo "..." --thumb "SEM ACADEMIA"
 python3 titulo.py titulos.txt                  # um por linha, ranqueados
 python3 titulo.py titulos.txt --thumb "..."    # todos contra a mesma thumbnail
 ```
@@ -73,7 +75,7 @@ pelo clique. Quem pode usar e o que fica de fora estão em `../yt-canais/regras.
 
 ## Português do Brasil
 
-- Título em caixa de frase ("Deixei uma IA cuidar do meu canal"), não Em Caixa
+- Título em caixa de frase ("Treinei 20 minutos por dia durante um mês"), não Em Caixa
   De Título Como Em Inglês. Nome próprio com maiúscula.
 - "R$ 4 mil" e "4 mil reais" são números para o script. "Mil" por extenso
   também.
@@ -90,7 +92,7 @@ Se a linha mais recente veio do `/yt-roteiro` e ainda não tem título, complete
 essa mesma linha; senão, crie uma nova:
 
 ```
-- 2026-12-01 | gancho: o-erro | primeira: "..." | título: Deixei uma IA cuidar do meu canal | thumb: NÃO ENCOSTEI
+- 2026-12-01 | gancho: o-erro | primeira: "..." | título: Treinei 20 minutos por dia durante um mês | thumb: SEM ACADEMIA
 ```
 
 Depois que o vídeo for publicado, peça o id do vídeo (as 11 letras e números

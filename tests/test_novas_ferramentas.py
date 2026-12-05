@@ -199,8 +199,26 @@ def test_medir_acervo(tmp_path):
 
 
 def test_gravar_exige_60_videos(tmp_path):
-    r = rodar("yt-roteiro/calibrar.py", "medir", "--pasta", acervo(tmp_path, 2), "--gravar")
+    r = rodar("yt-roteiro/calibrar.py", "medir", "--pasta", acervo(tmp_path, 2), "--gravar", "--nicho", "culinaria")
     assert r.returncode == 1 and "60" in r.stderr
+
+
+def test_gravar_exige_o_nicho(tmp_path):
+    r = rodar("yt-roteiro/calibrar.py", "medir", "--pasta", acervo(tmp_path, 10), "--gravar")
+    assert r.returncode == 2 and "--nicho" in r.stderr
+
+
+def test_gravar_por_nicho_fica_na_pasta_do_usuario_e_o_gancho_usa(tmp_path, base_canais):
+    antes = (SKILLS / "yt-canais" / "regras.json").read_text(encoding="utf-8")
+    r = rodar("yt-roteiro/calibrar.py", "medir", "--pasta", acervo(tmp_path, 10), "--gravar", "--nicho", "culinaria")
+    assert r.returncode == 0, r.stderr
+    gravado = json.loads((base_canais / "calibragem" / "culinaria.json").read_text(encoding="utf-8"))
+    assert gravado["videos"] == 60 and gravado["nicho"] == "culinaria"
+    assert (SKILLS / "yt-canais" / "regras.json").read_text(encoding="utf-8") == antes   # o pacote não muda
+    g = rodar("yt-roteiro/gancho.py", "--nicho", "culinaria", "--gancho", "Fala galera, beleza?")
+    assert "calibragem do nicho culinaria" in g.stdout
+    g = rodar("yt-roteiro/gancho.py", "--nicho", "games", "--gancho", "Fala galera, beleza?")
+    assert "medição geral do pacote" in g.stdout and "games ainda não foi calibrado" in g.stdout
 
 
 def test_medir_tsv_feito_a_mao(arquivo):

@@ -1,7 +1,9 @@
 # Exemplos
 
-Um canal **fictício** completo, para você ver cada ferramenta funcionar antes de
-usar os seus arquivos. Nenhum número aqui é de um canal real.
+Um canal **fictício** de culinária, completo, para você ver cada ferramenta
+funcionar antes de usar os seus arquivos. Nenhum número aqui é de um canal real.
+O assunto é só um exemplo: as ferramentas leem a estrutura do texto e servem
+para qualquer nicho.
 
 | arquivo | o que é | quem usa |
 | --- | --- | --- |
@@ -34,8 +36,8 @@ No Windows, troque `python3` por `python` e `/` por `\`.
 
 ## O que você deve ver
 
-- **gancho.py**: o gancho "Seus primeiros 30 segundos..." vence como FORTE; o
-  "Fala galera... se inscreve no canal" tira 0.
+- **gancho.py**: o gancho "Você está batendo o bolo do jeito errado..." vence
+  como FORTE; o "Fala galera... se inscreve no canal" fica em último.
 - **titulo.py**: o título com "SEGREDO INCRÍVEL" e "assista até o final" fica em
   último, com isca, palavra vaga e caixa alta apontadas.
 - **batidas.py**: erros de abertura de canal e de publi sem identificação no
@@ -43,7 +45,7 @@ No Windows, troque `python3` por `python` e `/` por `\`.
 - **cortes.py**: um recomeço de frase, dois enchimentos e as pausas longas.
 - **retencao.py**: um penhasco só, na leitura do patrocínio, com a fala daquele
   momento.
-- **trechos.py**: três Shorts; nenhum deles é a leitura do patrocínio.
+- **trechos.py**: dois Shorts; nenhum deles é a leitura do patrocínio.
 - **descricao.py**: ERRO de publicidade, porque o link de afiliado não tem
   identificação antes do "...mais".
 - **resultado.py**: no canal de exemplo, títulos "Eu Testei" ficam quase 3 vezes

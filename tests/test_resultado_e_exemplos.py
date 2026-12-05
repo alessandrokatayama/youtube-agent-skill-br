@@ -131,14 +131,14 @@ def test_cli_grava_resultados_na_pasta_do_canal(base_canais):
 
 EXEMPLOS = [
     # (script, argumentos, código de saída esperado, texto que tem que aparecer)
-    ("yt-roteiro/gancho.py", ["ganchos.txt"], 0, "vencedor: Seus primeiros 30 segundos"),
+    ("yt-roteiro/gancho.py", ["ganchos.txt"], 0, "vencedor: Você está batendo o bolo"),
     ("yt-titulo/titulo.py", ["titulos.txt"], 0, "isca"),
     ("yt-roteiro/batidas.py", ["roteiro.txt", "--alvo", "2:30"], 1, "Pedido de inscrição"),
     ("yt-edicao/cortes.py", ["video.srt"], 0, "REPETIÇÃO"),
     ("yt-capitulos/capitulos.py", ["video.srt", "--alvo", "5"], 0, "0:00"),
     ("yt-capitulos/capitulos.py", ["--validar", "descricao.txt"], 0, "VALE"),
     ("yt-retencao/retencao.py", ["retencao.csv", "--transcricao", "video.srt"], 0, "patrocinador"),
-    ("yt-shorts/trechos.py", ["video.srt", "--top", "3"], 0, "Seus primeiros 30 segundos"),
+    ("yt-shorts/trechos.py", ["video.srt", "--top", "3"], 0, "Você está batendo o bolo"),
     ("yt-seo/descricao.py", ["descricao.txt"], 1, "PUBLICIDADE"),
     ("yt-auditoria/resultado.py", ["studio-conteudo.csv", "--historico", "historico.md"], 0, "FUNCIONA AQUI"),
     ("yt-humano/detectar.py", ["roteiro.txt"], None, "VOZ"),
