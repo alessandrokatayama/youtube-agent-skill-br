@@ -3,6 +3,18 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.1.1 · 5 de dezembro de 2026
+
+### Corrigido
+
+- Os testes automáticos rodam só nos envios para o ramo principal, e um envio
+  novo cancela a bateria antiga. A criação de uma versão disparava uma bateria
+  repetida.
+- O macOS virou um teste separado e opcional (`testes-macos.yml`), que roda a
+  cada envio e toda segunda-feira. Quando o GitHub fica sem máquina macOS
+  gratuita, o projeto não é mais marcado como quebrado. Linux e Windows
+  continuam obrigatórios.
+
 ## 1.1.0 · 2 de dezembro de 2026
 
 ### Novo

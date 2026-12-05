@@ -1,0 +1,38 @@
+name: Testes no macOS (opcional)
+
+# O macOS fica num teste separado e opcional: as máquinas macOS gratuitas do GitHub
+# às vezes não ficam disponíveis, e isso não deve marcar o projeto como quebrado.
+# O selo "Testes" do README vem só do Linux e do Windows.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"        # toda segunda, para pegar uma mudança do macOS mesmo sem envio
+
+concurrency:
+  group: testes-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: Python 3.13 (macos-latest)
+    runs-on: macos-latest
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar o pytest
+        run: python -m pip install --upgrade pip pytest
+      - name: Rodar os testes
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: python -m pytest -v tests

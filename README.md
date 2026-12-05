@@ -399,8 +399,10 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 350 testes automáticos, que rodam no GitHub a cada envio, em Linux,
-Windows e macOS e em várias versões do Python. Eles rodam cada exemplo da pasta
+São mais de 350 testes automáticos, que rodam no GitHub a cada envio, em Linux
+e Windows e em várias versões do Python. O macOS roda num teste separado e
+opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
+disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
 `exemplos/` de ponta a ponta e conferem os catorze scripts,
 os dados (as 21 fórmulas e o léxico) e a coerência do pacote: toda skill segue
 a regra de canais e termina na trava, todo script ou comando que uma skill cita
