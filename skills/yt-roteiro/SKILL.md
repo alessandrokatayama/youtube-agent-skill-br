@@ -160,6 +160,15 @@ nota, só para não tratá-la como previsão.
   link de afiliado, diga no começo do vídeo, na fala ou na tela, e lembre de
   marcar "Contém promoção paga" no Studio. As regras do CONAR estão em
   `../yt-canais/regras.md`; o `batidas.py` avisa se a identificação chegou tarde.
+- **Publi de categoria restrita** (bebida, serviço financeiro, saúde e
+  remédio, aposta, política) exige parceiro certificado pelo Google e cuidado com
+  idade e país; algumas categorias são proibidas. Confira em `../yt-canais/regras.md` antes de
+  escrever o roteiro da publi.
+- **Roteiro feito com IA não precisa ser declarado.** O que se declara é
+  imagem, voz ou cena realista que não aconteceu. Ver `../yt-canais/regras.md`.
+- **Nada de vídeo feito só para chocar.** Tragédia falsa realista, tema
+  perturbador repetido para gerar view e fórmula emocional manipuladora tiram a
+  monetização do canal.
 - **Música e trecho alheio têm dono.** Não escreva roteiro que depende de
   música famosa, trecho de filme ou de transmissão sem licença. Content ID pega.
 - **Persona feita com IA** não testou, não comprou e não viveu nada. Ver

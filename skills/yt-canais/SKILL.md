@@ -91,9 +91,15 @@ Quando `canal.json` tem `tipo: persona`:
 - **Nunca invente vivência.** Personagem feito com IA não "testou" nada, não
   "foi" a lugar nenhum e não tem cliente. Fórmula do tipo Eu Testei ou O Recibo
   só se o fato for real e da operação por trás do canal, dito como tal.
-- **Transparência de IA.** O YouTube pede que conteúdo realista feito ou
-  alterado com IA seja declarado no envio; a skill de persona diz como o canal
-  avisa o resto. Humanizar o texto nunca é esconder isso.
+- **Transparência de IA.** Personagem realista feito com IA é declarado no
+  envio ("Uso de IA" no Studio), e o YouTube também detecta e rotula sozinho; a
+  skill de persona diz como o canal avisa o resto. Humanizar o texto nunca é
+  esconder isso. O que precisa e o que não precisa declarar está em `regras.md`.
+- **Persona de IA não é especialista em tema sensível.** Personagem de IA que se
+  apresenta como médico, advogado, consultor financeiro ou comentarista político
+  e dá conselho faz o canal perder a monetização. Ele pode falar do assunto como
+  personagem que conta, explica o básico e indica um profissional; nunca como o
+  profissional.
 - **Publi da persona é publi.** O guia do CONAR vale para avatar e personagem
   virtual do mesmo jeito.
 
@@ -108,6 +114,11 @@ Canal temático ou de fã fala de um assunto, não de uma pessoa. Por isso:
   detalhe que não está na fonte.
 - **Canal de fã não é o oficial.** Escudo, mascote e marca são do dono; o nome
   e o banner precisam deixar claro que é de torcedor ou de fã.
+- **Molde repetido não monetiza.** Canal temático, sem rosto ou feito com IA
+  em série é o alvo da regra de conteúdo inautêntico: vídeos com cara de modelo
+  pronto, que mudam só o assunto, podem tirar a monetização do canal inteiro.
+  Cada vídeo precisa de uma transformação real: análise, opinião, contexto,
+  pesquisa própria. Ver `regras.md`.
 - **Música, transmissão e trecho de jogo têm dono.** Usar sem licença rende
   reivindicação de Content ID ou aviso de direitos autorais, que pode tirar a
   monetização do vídeo ou derrubar o canal. Comentar e analisar é diferente de

@@ -48,6 +48,11 @@ antes de escrever qualquer coisa:
    remova e denuncie, e se for alguém se passando pelo canal, sugira fixar um
    aviso de que o canal nunca pede contato por WhatsApp para dar prêmio.
 
+Nunca escreva uma resposta que ofereça prêmio, sorteio ou brinde em troca de
+like, inscrição ou comentário: isso é manipulação de engajamento pela política
+do YouTube. E não responda dezenas de comentários com o mesmo texto: comentário
+repetido em massa também é spam.
+
 ## Escrevendo a resposta
 
 - Menos de 30 palavras. Resposta longa em comentário é post de blog que

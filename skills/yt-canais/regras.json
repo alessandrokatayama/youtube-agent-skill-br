@@ -1,5 +1,5 @@
 {
- "revisado_em": "2026-12-01",
+ "revisado_em": "2026-12-05",
  "revisar_a_cada_dias": 183,
  "nota": "Números de plataforma usados pelos scripts. É o único lugar onde eles moram: quando o YouTube mudar um limite, mude aqui e em regras.md, atualize revisado_em nos dois e rode os testes. Os scripts têm o mesmo valor como reserva, só para funcionar se este arquivo sumir.",
  "titulo": {
@@ -39,5 +39,14 @@
   "auc_real_contra_ruim": 0.92,
   "auc_dentro_do_canal": 0.6,
   "nota": "Primeira medição brasileira: canais de tecnologia, ciência e notícias. Recalibre no seu nicho com calibrar.py."
+ },
+ "monetizacao": {
+  "inscritos": 1000,
+  "horas_ate_jan_2027": 4000,
+  "shorts_views_ate_jan_2027": 10000000,
+  "a_partir_de": "2027-02-01",
+  "horas_novos": 8000,
+  "shorts_views_novos": 20000000,
+  "shorts_receita_atuais": 10000000
  }
 }

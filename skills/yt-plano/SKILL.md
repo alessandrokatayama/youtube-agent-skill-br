@@ -43,6 +43,11 @@ realmente tem esta semana**, e **o que já está meio pronto**.
 - **Shorts tirados do âncora.** Três, cortados do vídeo longo, não escritos à
   parte. O `/yt-shorts` acha.
 
+Variar o molde é regra, não só gosto: série de vídeos com cara de modelo
+pronto, que mudam só o assunto, entra na regra de conteúdo inautêntico e pode
+tirar a monetização do canal (ver `../yt-canais/regras.md`). Numa semana, o âncora e o barato
+não podem ser o mesmo formato com outro tema.
+
 Três envios numa semana de sete dias, não sete. Plano de vídeo todo dia não é
 plano que alguém cumpra, e os dias vazios é que deixam os cheios sobreviverem a
 uma semana ruim.

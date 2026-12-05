@@ -3,6 +3,31 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.1.2 · 5 de dezembro de 2026
+
+### Atualizado: políticas do YouTube
+
+Revisão das políticas do YouTube em vigor em dezembro de 2026, com as fontes no
+fim do `regras.md`.
+
+- **Monetização:** as regras novas do Programa de Parcerias a partir de 1º de
+  fevereiro de 2027, para quem vai entrar e para quem já está dentro (receita de
+  Shorts), e o prazo de 31 de janeiro de 2027 para aceitar os termos novos.
+- **Conteúdo inautêntico** (esclarecimento de julho de 2026): vídeos em molde
+  repetido, vídeos feitos para chocar e persona de IA como especialista em saúde,
+  direito, finanças ou política deixam o canal sem monetização. Entrou no
+  `/yt-canais` (persona e nicho), `/yt-plano`, `/yt-viral`, `/yt-roteiro` e
+  `/yt-auditoria`.
+- **Conteúdo de marca:** a política nova do YouTube, que detecta publi não
+  declarada, e as categorias proibidas e restritas. Entrou no `/yt-roteiro` e no
+  `/yt-auditoria`.
+- **Conteúdo feito com IA:** o que precisa e o que não precisa declarar
+  (roteiro, título e thumbnail feitos com IA não precisam) e a detecção
+  automática desde maio de 2026.
+- **Spam:** clickbait enganoso pode tirar o vídeo do ar (`/yt-titulo`); pedir
+  inscrição é permitido, dar recompensa em troca não é (`/yt-resposta`,
+  `/yt-humano`).
+
 ## 1.1.1 · 5 de dezembro de 2026
 
 ### Corrigido

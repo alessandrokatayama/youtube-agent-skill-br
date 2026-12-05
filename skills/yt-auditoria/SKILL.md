@@ -49,7 +49,10 @@ python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro 
 1. **Os últimos dez títulos, como conjunto.** Leia como lista, do jeito que a
    página do canal mostra. Prometem coisas diferentes? Rode todos no
    `../yt-titulo/titulo.py`. Canal em que todo título tem o mesmo formato tem
-   problema de formato, não de título.
+   problema de formato, não de título. E se os vídeos também parecem feitos no
+   mesmo molde, mudando só o assunto, o problema é maior: é o tipo de canal que a
+   regra de conteúdo inautêntico deixa sem monetização (ver
+   `../yt-canais/regras.md`). Se for o caso, essa é a correção.
 2. **As thumbnails no tamanho do feed.** Diminua. O que sobrevive? Se três
    estão ilegíveis nesse tamanho, essa é a correção e nada mais importa ainda.
 3. **Os primeiros 15 segundos dos três vídeos mais recentes.** Transcreva e
@@ -64,7 +67,8 @@ python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro 
 ## Coisas que só aparecem no Brasil
 
 - **Publi sem identificação** em vídeo antigo é risco de representação no
-  CONAR, inclusive link de afiliado (ver `../yt-canais/regras.md`). Se achar, diga, mas não
+  CONAR, inclusive link de afiliado, e o YouTube também detecta conteúdo de
+  marca não declarado e pode tirar o vídeo do ar (ver `../yt-canais/regras.md`). Se achar, diga, mas não
   é "a correção" a menos que seja o padrão do canal.
 - **Golpe nos comentários** com o nome ou a foto do criador é sinal de canal
   que cresceu sem cuidar da seção de comentários. Ver `/yt-resposta`.

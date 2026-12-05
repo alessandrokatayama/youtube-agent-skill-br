@@ -54,6 +54,10 @@ python3 titulo.py titulos.txt --thumb "..."    # todos contra a mesma thumbnail
 - **Duas palavras em maiúsculas** é o teto antes de parecer spam.
 - **Isca** ("assista até o final", "você não vai acreditar") é apontada. O
   título promete o vídeo; quem pede para assistir já perdeu o clique.
+- **Promessa que o vídeo não cumpre é spam para o YouTube**, não só um título
+  ruim: título ou thumbnail usados para enganar podem tirar o vídeo do ar (ver
+  `../yt-canais/regras.md`). Antes de entregar, confira que o vídeo entrega
+  exatamente o que o par título e thumbnail promete.
 - **< e >** não são aceitos pelo YouTube no título.
 
 ## Escreva dez, fique com dois

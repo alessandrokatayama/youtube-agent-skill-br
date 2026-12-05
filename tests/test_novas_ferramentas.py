@@ -323,3 +323,18 @@ def test_le_json_gravado_pelo_powershell_em_utf16(tmp_path):
     ps.write_bytes(b"\xff\xfe" + origem.read_text(encoding="utf-8").encode("utf-16-le"))
     r = rodar("yt-roteiro/calibrar.py", "medir", "--de-json", ps)
     assert r.returncode == 0 and "CALIBRAGEM" in r.stdout
+
+
+def test_regras_tem_fontes_e_as_politicas_atuais():
+    md = (SKILLS / "yt-canais" / "regras.md").read_text(encoding="utf-8")
+    for secao in ("## Conteúdo que não monetiza", "## Conteúdo de marca", "## Conteúdo feito com IA",
+                  "## Monetização", "## Título, thumbnail e spam", "## Fontes"):
+        assert secao in md, secao
+    fontes = md.split("## Fontes", 1)[1]
+    assert len(re.findall(r"https://", fontes)) >= 8
+    assert "1º de fevereiro de 2027" in md
+
+
+def test_persona_nao_e_especialista_em_tema_sensivel():
+    texto = (SKILLS / "yt-canais" / "SKILL.md").read_text(encoding="utf-8")
+    assert "não é especialista em tema sensível" in texto

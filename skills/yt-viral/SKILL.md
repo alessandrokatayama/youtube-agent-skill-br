@@ -65,6 +65,12 @@ O que entregar: os cinco maiores com o múltiplo, a fórmula de cada um e a UMA
 coisa de estrutura que eles têm em comum. Depois a linha mais difícil: qual
 desses o usuário conseguiria fazer esta semana, na voz dele, com o que ele tem.
 
+Estudar não é clonar. O swipe file serve para entender a estrutura que
+funciona; copiar o formato de outro canal a ponto de os vídeos ficarem
+intercambiáveis é exatamente o que a regra de conteúdo inautêntico do YouTube
+não paga (ver `../yt-canais/regras.md`). Toda ideia que sair daqui precisa da transformação
+do próprio canal.
+
 Se o canal é de um nicho brasileiro, colete canais brasileiros. O que funciona
 em canal americano do mesmo assunto ensina formato, não ensina título.
 

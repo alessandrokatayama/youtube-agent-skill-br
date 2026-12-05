@@ -101,6 +101,10 @@ Se o canal é de uma persona feita com IA, humanizar o texto não substitui
 avisar que é IA, nem a declaração de conteúdo alterado ou sintético que o
 YouTube pede no envio.
 
+O bloco **youtube** do léxico corta "se inscreve" e "ativa o sininho" por
+estilo e por retenção, não por regra: pedir like e inscrição é permitido pelo
+YouTube. O que a política proíbe é oferecer recompensa em troca.
+
 ## Ordem das operações
 
 1. `humanizar.py rascunho.txt -o limpo.txt --relatorio`
