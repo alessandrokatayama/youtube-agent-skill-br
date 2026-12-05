@@ -54,7 +54,7 @@ def checar_python():
 def checar_ytdlp():
     try:
         cmd = importar("yt-roteiro", "calibrar").ytdlp()
-    except Exception:
+    except (Exception, SystemExit):                    # o calibrar.py encerra quando não acha o yt-dlp
         cmd = ["yt-dlp"] if shutil.which("yt-dlp") else [sys.executable, "-m", "yt_dlp"]
     try:
         r = subprocess.run(cmd + ["--version"], capture_output=True, text=True, timeout=60)

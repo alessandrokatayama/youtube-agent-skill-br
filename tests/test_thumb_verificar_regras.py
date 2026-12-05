@@ -202,6 +202,25 @@ def test_verificar_com_canal_e_nicho_mostra_as_faixas(tmp_path):
     assert "nicho culinaria" in r.stdout and "faixas do gancho" in r.stdout
 
 
+def test_verificar_sem_ytdlp_diz_falta_e_segue(tmp_path, monkeypatch):
+    """Máquina sem yt-dlp: o calibrar.ytdlp() encerra o programa; o verificar tem de seguir."""
+    import types
+    verif = carregar_raiz("verificar.py")
+    monkeypatch.setitem(sys.modules, "calibrar", types.SimpleNamespace(ytdlp=lambda: sys.exit(2)))
+    monkeypatch.setattr(verif, "importar", lambda pasta, mod: sys.modules[mod])
+    monkeypatch.setattr(verif.shutil, "which", lambda nome: None)
+    monkeypatch.setattr(verif.sys, "executable", str(tmp_path / "python-que-nao-existe"))
+    assert verif.checar_ytdlp() == "FALTA"
+
+
+def carregar_raiz(nome):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t_" + nome[:-3], RAIZ / nome)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def test_verificar_avisa_regras_vencidas(tmp_path):
     r = verificar({"YT_BR_DIR": str(tmp_path), "YT_BR_HOJE": "2027-09-01"})
     assert "atrasado" in r.stdout
