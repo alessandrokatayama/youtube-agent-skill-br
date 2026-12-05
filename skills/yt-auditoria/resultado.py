@@ -15,7 +15,7 @@ Como exportar do Studio
   ("Table data.csv" com o Studio em inglês). O script também aceita o .zip inteiro.
 
 Canal que não é seu (ou sem acesso ao Studio)
-  python3 resultado.py --coletar @canal            # baixa a lista pública pelo yt-dlp e analisa
+  python3 resultado.py --coletar "@canal"            # baixa a lista pública pelo yt-dlp e analisa
   Grava canal-publico.json (ou --saida) e dá para analisar de novo sem baixar.
   Sem Studio não há CTR nem retenção: a análise usa visualizações, curtidas,
   comentários e datas.

@@ -306,7 +306,7 @@ auditar um canal que não é seu ou quando não há acesso ao Studio:
 
 ```bash
 python3 -m pip install yt-dlp
-python3 skills/yt-auditoria/resultado.py --coletar @canal
+python3 skills/yt-auditoria/resultado.py --coletar "@canal"
 ```
 
 Sem Studio não há CTR nem retenção, então ele soma três leituras do canal:

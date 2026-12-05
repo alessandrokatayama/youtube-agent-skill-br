@@ -29,7 +29,7 @@ Uma ferramenta fica nesta pasta e ela roda:
 
 ```bash
 python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro da exportação
-python3 resultado.py --coletar @canal                       # canal público, sem acesso ao Studio
+python3 resultado.py --coletar "@canal"                       # canal público, sem acesso ao Studio
 ```
 
 ## Antes de olhar
@@ -45,8 +45,9 @@ python3 resultado.py --coletar @canal                       # canal público, se
    canal, que o `/yt-titulo` passa a ler. Uma fórmula com menos de 3 vídeos não
    tem veredito: não tire conclusão dela.
 3. **Canal que não é do usuário, ou sem acesso ao Studio**: rode
-   `resultado.py --coletar @canal` na máquina dele (usa o `yt-dlp`, o mesmo do
-   `calibrar.py`; instale com `python3 -m pip install yt-dlp`). Ele baixa a lista
+   `resultado.py --coletar "@canal"` na máquina dele (usa o `yt-dlp`, o mesmo do
+   `calibrar.py`; instale com `python3 -m pip install yt-dlp`). No PowerShell, o
+   `@` do canal precisa de aspas, senão o próprio PowerShell apaga o nome. Ele baixa a lista
    pública de vídeos e Shorts, com data, curtidas e comentários, grava
    tudo num JSON (para analisar de novo sem baixar) e analisa. Sem Studio não há CTR nem retenção: diga isso
    na auditoria e não tire conclusão que dependa deles. Para os ganchos, o

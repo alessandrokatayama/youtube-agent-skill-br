@@ -10,7 +10,7 @@ narrativas históricas.
 
 ### Novo
 
-- **Auditoria de canal público** (`resultado.py --coletar @canal`): baixa pelo
+- **Auditoria de canal público** (`resultado.py --coletar "@canal"`): baixa pelo
   yt-dlp a lista pública de vídeos e Shorts, com data, curtidas e comentários,
   grava `canal-publico.json` e analisa. O `resultado.py` também lê o JSON do
   yt-dlp direto.
