@@ -52,7 +52,16 @@ ORIGINAL_VOICE = os.path.join("~", ".claude", "youtube", "voice.md")
 
 
 def base_dir():
-    return os.path.expanduser(os.environ.get("YT_BR_DIR", "~/.claude/youtube-br"))
+    """A pasta dos canais. YT_BR_DIR precisa ser um caminho absoluto: um valor
+    relativo (ou vazio) cairia num lugar que depende de onde o comando rodou,
+    então volta o padrão com aviso em vez de escrever no lugar errado."""
+    v = os.environ.get("YT_BR_DIR", "~/.claude/youtube-br")
+    base = os.path.expanduser(v)
+    if not base or not os.path.isabs(base):
+        print(f"YT_BR_DIR inválido ({v!r}): precisa ser um caminho absoluto. Usando o padrão.",
+              file=sys.stderr)
+        return os.path.expanduser("~/.claude/youtube-br")
+    return base
 
 
 def canais_dir():

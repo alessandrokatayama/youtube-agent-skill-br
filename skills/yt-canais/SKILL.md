@@ -15,7 +15,9 @@ description: >-
 Quem cuida de mais de um canal não pode ter um voz.md só. O tom do canal
 pessoal vaza para o da marca, o swipe file de culinária manda título para o
 canal de tecnologia, e o histórico de comentários mistura quem comentou onde.
-Esta skill separa tudo por canal.
+Esta skill separa tudo por canal. A regra de descobrir para qual canal é o
+trabalho (a mesma nas outras 12 skills) fica em `qual-canal.md`, nesta pasta:
+é a única cópia dela.
 
 Uma ferramenta fica nesta pasta e ela roda:
 
