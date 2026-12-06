@@ -12,15 +12,10 @@ description: >-
 
 ## Qual canal
 
-Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
-o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
-pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
-Diga o canal na primeira linha da resposta. Rode `python3 canais.py nicho` (na pasta `yt-canais`) para ver o nicho do
-canal e os cuidados dele, que valem junto com as regras gerais; os exemplos
-deste pacote vêm de nichos variados e nunca decidem o assunto. Leia o `voz.md` dele e, se o
-`canal.json` indicar uma skill de persona, leia essa skill também: as regras
-dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
-outro.
+A regra completa, igual para todas as skills, está em `../yt-canais/qual-canal.md`.
+Leia esse arquivo antes de começar: ele diz como descobrir o canal (o que o
+usuário disse, senão o ativo, senão pergunte), que o canal vai na primeira
+linha da resposta, e que vale rodar `canais.py nicho` e ler o `voz.md` dele.
 
 Auditoria que lista vinte problemas é um jeito de fugir do único que importa.
 Esta termina em UMA correção.
@@ -32,6 +27,11 @@ python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro 
 python3 resultado.py --coletar "@canal"                       # canal público, sem acesso ao Studio
 python3 conferir.py "Dados da tabela.csv" --canal lia       # a nota de antes contra o resultado de depois
 ```
+
+**Com API (opcional):** se o usuário autorizou o YouTube (`docs/api-youtube.md`),
+o `youtube_api.py` lê o canal sem exportar o Studio à mão — `videos`, `video`,
+`comentarios` e `analytics` (retenção média de verdade, não estimada). Sem
+credencial, ele explica como criar e o fluxo sem API continua valendo.
 
 ## Conferir depois de publicar
 

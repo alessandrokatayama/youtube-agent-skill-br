@@ -12,15 +12,10 @@ description: >-
 
 ## Qual canal
 
-Antes de começar, descubra para qual canal é, pela regra do `/yt-canais`: o que
-o usuário disse (nome ou @), senão o canal ativo (`python3 canais.py ativo`, na
-pasta `yt-canais`, ou o arquivo `~/.claude/youtube-br/ativo`), senão pergunte.
-Diga o canal na primeira linha da resposta. Rode `python3 canais.py nicho` (na pasta `yt-canais`) para ver o nicho do
-canal e os cuidados dele, que valem junto com as regras gerais; os exemplos
-deste pacote vêm de nichos variados e nunca decidem o assunto. Leia o `voz.md` dele e, se o
-`canal.json` indicar uma skill de persona, leia essa skill também: as regras
-dela valem por cima das deste arquivo. Nada de um canal entra no trabalho de
-outro.
+A regra completa, igual para todas as skills, está em `../yt-canais/qual-canal.md`.
+Leia esse arquivo antes de começar: ele diz como descobrir o canal (o que o
+usuário disse, senão o ativo, senão pergunte), que o canal vai na primeira
+linha da resposta, e que vale rodar `canais.py nicho` e ler o `voz.md` dele.
 
 Plano que não cabe na semana é lista de arrependimentos. Faça duas perguntas
 antes de escrever qualquer coisa, numa mensagem só: **quantas horas você
@@ -80,6 +75,11 @@ uma semana ruim.
 Uma tabela: dia, formato, título provisório, a frase única que o vídeo promete
 e o que já existe para ele. Depois a linha honesta no fim: quantas horas isso
 custa e o que cortar primeiro se a semana der errado.
+
+Antes de entregar, valide: `python3 plano.py plano.json` (nesta pasta; um
+exemplo válido está em `exemplo_plano.json`). Ele barra o plano que custa mais
+horas do que você tem, sem UM âncora, com âncora e barato no mesmo formato, ou
+com mais de 3 longos — e avisa quando faltam os 3 Shorts do âncora.
 
 ## Vários canais
 

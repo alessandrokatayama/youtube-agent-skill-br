@@ -168,13 +168,26 @@ def test_publi_nao_vira_short():
 
 def test_todo_exemplo_esta_no_leia_me():
     leia = (EX / "README.md").read_text(encoding="utf-8")
-    for arq in EX.iterdir():
-        if arq.name != "README.md":
+    for arq in EX.rglob("*"):
+        if arq.is_file() and arq.name != "README.md":
             assert arq.name in leia, arq.name
 
 
 def test_exemplos_sao_ficticios():
-    for arq in EX.iterdir():
+    for arq in EX.rglob("*"):
+        if not arq.is_file():
+            continue
         texto = arq.read_text(encoding="utf-8").lower()
         for real in ("geninho", "mais empório", "maisemporio", "alviverde"):
             assert real not in texto, (arq.name, real)
+
+
+def test_financas_esta_em_queda_e_a_publi_esta_certa():
+    r = rodar("yt-auditoria/resultado.py", EX / "financas" / "studio-conteudo.csv",
+              "--historico", EX / "financas" / "historico.md")
+    assert r.returncode == 0 and "CAINDO" in r.stdout, r.stdout[-800:]
+    r = rodar("yt-seo/descricao.py", EX / "financas" / "descricao.txt")
+    assert r.returncode == 0, r.stdout + r.stderr
+    painel = (EX / "financas" / "painel.html").read_text(encoding="utf-8")
+    assert "financas-da-lia" in painel and "cozinha-da-bia" in painel
+    assert "O que fazer agora" in painel and "CAINDO" in painel

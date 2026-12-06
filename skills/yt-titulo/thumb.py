@@ -58,6 +58,8 @@ ESCURA, CLARA, SEM_CONTRASTE = 20, 88, 12
 PARECIDA = 0.70         # piso; o par também precisa estar entre os 10% mais parecidos do próprio canal
 MESMA_CARA = 0.62       # mediana de todos os pares acima disso: o canal inteiro tem a mesma cara
 URL = "https://i.ytimg.com/vi/{id}/mqdefault.jpg"
+VID = re.compile(r"^[A-Za-z0-9_-]{6,20}$")   # id do YouTube: sem / nem .. — sem isso, um id
+# vindo do JSON escreveria fora da pasta de destino
 
 
 def pixels(im):
@@ -249,6 +251,10 @@ def baixar(videos, pasta):
     os.makedirs(pasta, exist_ok=True)
     feitos = 0
     for vid, _, _ in videos:
+        if not VID.match(vid or ""):
+            print(f"  id inválido, não baixei: {vid!r} (o id do YouTube tem 6 a 20 letras, números, _ ou -)",
+                  file=sys.stderr)
+            continue
         destino = os.path.join(pasta, f"{vid}.jpg")
         if os.path.exists(destino):
             continue

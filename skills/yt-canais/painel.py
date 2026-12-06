@@ -26,7 +26,6 @@ import datetime
 import html
 import json
 import os
-import statistics
 import sys
 import webbrowser
 
@@ -175,6 +174,10 @@ details{margin-top:10px}summary{cursor:pointer;color:var(--mut)}svg{display:bloc
 
 
 def e(t):
+    """Escapa todo dado de canal antes de ir para o HTML: nome, @, título de
+    vídeo, tema, cuidado e ação passam por aqui — nada que veio de um canal
+    (ou de um título dele) entra cru na página. É o que impede um título com
+    <script> de virar código no painel."""
     return html.escape(str(t if t is not None else ""))
 
 

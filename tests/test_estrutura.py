@@ -39,11 +39,26 @@ def test_toda_skill_segue_a_regra_de_canais(pasta):
         assert "## A trava" in corpo and "publica assim, ou muda?" in corpo
 
 
+def test_qual_canal_extraido():
+    """A regra de qual canal existe numa cópia só (qual-canal.md); as skills apontam para ela."""
+    canonico = SKILLS / "yt-canais" / "qual-canal.md"
+    assert canonico.exists()
+    texto = " ".join(canonico.read_text(encoding="utf-8").split())
+    assert "## Qual canal" in texto and "Nada de um canal entra no trabalho de outro." in texto
+    for pasta in PASTAS:
+        if pasta.name == "yt-canais":
+            continue
+        _, corpo = frontmatter(pasta)
+        assert "../yt-canais/qual-canal.md" in corpo, pasta.name
+        assert "Nada de um canal entra no trabalho de outro." not in " ".join(corpo.split()), pasta.name
+
+
 @pytest.mark.parametrize("pasta", PASTAS, ids=NOMES)
 def test_scripts_e_dados_citados_existem(pasta):
     _, corpo = frontmatter(pasta)
     for arq in set(re.findall(r"\b([a-z_]+\.(?:py|json))\b", corpo)):
-        if arq in ("canal.json", "coletados.json", "calibragem.json", "publico.json"):  # arquivo que a skill manda criar ou exemplo de entrada
+        if arq in ("canal.json", "coletados.json", "calibragem.json", "publico.json", "plano.json",
+                   "comentarios.json"):  # arquivo que a skill manda criar ou exemplo de entrada
             continue
         assert list(SKILLS.glob(f"*/{arq}")), f"{pasta.name} cita {arq}, que não existe"
 

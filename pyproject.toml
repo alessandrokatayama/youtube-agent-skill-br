@@ -1,0 +1,20 @@
+[project]
+name = "youtube-agent-skill-br"
+version = "1.7.0"
+description = "Skills de YouTube para o Claude em português do Brasil: roteiro, título e thumbnail, cortes, retenção, Shorts, capítulos, publi (CONAR) e vários canais."
+requires-python = ">=3.10"
+dependencies = ["pillow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# E4/E7/E9: erros de sintaxe e estilo que quebram; F: pyflakes (import sem uso,
+# variável sem uso). E741 (nome ambíguo `l`) fica fora de propósito: o pacote
+# usa `l` para "linha" em todo lugar, e renomear tudo seria ruído no diff.
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E741"]

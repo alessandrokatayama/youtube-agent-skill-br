@@ -38,7 +38,6 @@ import json
 import os
 import re
 import sys
-import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FORMULAS_PATH = os.path.join(HERE, "ganchos.json")

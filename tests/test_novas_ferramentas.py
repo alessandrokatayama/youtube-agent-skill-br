@@ -7,7 +7,7 @@ from datetime import date
 
 import pytest
 
-from conftest import RAIZ, SKILLS, carregar, ler_json, rodar
+from conftest import SKILLS, carregar, ler_json, rodar
 
 batidas = carregar("yt-roteiro/batidas.py")
 trechos = carregar("yt-shorts/trechos.py")
@@ -356,3 +356,105 @@ def test_regras_tem_fontes_e_as_politicas_atuais():
 def test_persona_nao_e_especialista_em_tema_sensivel():
     texto = (SKILLS / "yt-canais" / "SKILL.md").read_text(encoding="utf-8")
     assert "não é especialista em tema sensível" in texto
+
+
+# ---------- responder.py e plano.py (1.7.0) ----------
+
+responder = carregar("yt-resposta/responder.py")
+plano = carregar("yt-plano/plano.py")
+
+COMENTARIOS = [
+    {"texto": "Como você calcula a retenção dos 30 segundos?", "curtidas": 12, "video": "V1",
+     "autor": "ana", "do_canal": False, "resposta": False},
+    {"texto": "Como você calcula a retenção dos 30 segundos no Short?", "curtidas": 3, "video": "V1",
+     "autor": "bia", "do_canal": False, "resposta": False},
+    {"texto": "Faz um vídeo sobre a retenção do primeiro minuto", "curtidas": 5, "video": "V1",
+     "autor": "cai", "do_canal": False, "resposta": False},
+    {"texto": "Na verdade foi em 1755, não em 1756.", "curtidas": 9, "video": "V1",
+     "autor": "dan", "do_canal": False, "resposta": False},
+    {"texto": "Adorei esse vídeo, parabéns!", "curtidas": 20, "video": "V1",
+     "autor": "eli", "do_canal": False, "resposta": False},
+    {"texto": "Me segue lá no meu canal que eu sigo de volta", "curtidas": 0, "video": "V1",
+     "autor": "felipe", "do_canal": False, "resposta": False},
+    {"texto": "Me chama no zap pra ganhar dinheiro", "curtidas": 0, "video": "V1",
+     "autor": "golpista", "do_canal": False, "resposta": False},
+    {"texto": "Achei o vídeo legal.", "curtidas": 1, "video": "V1",
+     "autor": "gus", "do_canal": False, "resposta": False},
+    {"texto": "Obrigado pela resposta!", "curtidas": 4, "video": "V1",
+     "autor": "lia", "do_canal": True, "resposta": False},
+]
+
+
+def test_responder_separa_nas_cinco_pilhas():
+    r = responder.separar("lia", COMENTARIOS)
+    cont = {p: len(r["pilhas"][p]) for p in responder.PILHAS + ("outros",)}
+    assert cont == {"perguntas": 3, "correcoes": 1, "elogios": 1, "isca_ataque": 1,
+                    "golpes": 1, "outros": 1}
+    assert r["do_canal"] == 1
+
+
+def test_responder_fixa_a_pergunta_que_mais_se_repete():
+    r = responder.separar("lia", COMENTARIOS)
+    fx = responder.fixar(r)
+    assert fx and "retenção dos 30 segundos" in fx["texto"] and fx["vezes"] == 2
+
+
+def test_responder_cli_json(arquivo):
+    texto = "\n".join(c["texto"] for c in COMENTARIOS)
+    r = rodar("yt-resposta/responder.py", arquivo(texto), "--canal", "lia", "--json")
+    assert r.returncode == 0
+    d = json.loads(r.stdout)
+    assert d["contagem"]["perguntas"] == 3 and d["fixar"]["vezes"] == 2
+
+
+PLANO_OK = {"canal": "lia", "horas_disponiveis": 10, "videos": [
+    {"titulo": "A", "formato": "análise", "tipo": "ancora", "horas": 6, "dia": "quinta"},
+    {"titulo": "B", "formato": "teste", "tipo": "barato", "horas": 2, "dia": "sábado"},
+    {"titulo": "S1", "formato": "short", "tipo": "short", "origem": "ancora", "horas": 0.5, "dia": "sexta"},
+    {"titulo": "S2", "formato": "short", "tipo": "short", "origem": "ancora", "horas": 0.5, "dia": "sábado"},
+    {"titulo": "S3", "formato": "short", "tipo": "short", "origem": "ancora", "horas": 0.5, "dia": "domingo"}]}
+
+
+def test_plano_exemplo_do_pacote_vale():
+    exemplo = json.loads((SKILLS / "yt-plano" / "exemplo_plano.json").read_text(encoding="utf-8"))
+    r = plano.validar(exemplo)
+    assert r["erros"] == [] and r["avisos"] == [] and r["total_horas"] == 9.5
+
+
+def test_plano_sem_horas_e_erro():
+    p = json.loads(json.dumps(PLANO_OK))
+    p["horas_disponiveis"] = 5
+    r = plano.validar(p)
+    assert any("custa" in e for e in r["erros"])
+
+
+def test_plano_ancora_e_barato_no_mesmo_formato_e_erro():
+    p = json.loads(json.dumps(PLANO_OK))
+    p["videos"][1]["formato"] = "análise"
+    r = plano.validar(p)
+    assert any("mesmo formato" in e for e in r["erros"])
+
+
+def test_plano_sem_ancora_e_erro():
+    p = json.loads(json.dumps(PLANO_OK))
+    p["videos"][0]["tipo"] = "barato"
+    r = plano.validar(p)
+    assert any("âncora" in e for e in r["erros"])
+
+
+def test_plano_com_poucos_shorts_e_aviso_e_nao_erro():
+    p = json.loads(json.dumps(PLANO_OK))
+    p["videos"] = p["videos"][:3]
+    r = plano.validar(p)
+    assert r["erros"] == [] and any("Short" in a for a in r["avisos"])
+
+
+def test_plano_cli_sai_1_com_erro_e_0_com_aviso(arquivo):
+    ruim = json.loads(json.dumps(PLANO_OK))
+    ruim["horas_disponiveis"] = 5
+    r = rodar("yt-plano/plano.py", arquivo(json.dumps(ruim), "plano.json"))
+    assert r.returncode == 1 and "ERRO" in r.stdout
+    curto = json.loads(json.dumps(PLANO_OK))
+    curto["videos"] = curto["videos"][:3]
+    r = rodar("yt-plano/plano.py", arquivo(json.dumps(curto), "plano2.json"))
+    assert r.returncode == 0 and "AVISO" in r.stdout
