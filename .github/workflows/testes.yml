@@ -32,8 +32,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Instalar o pytest e o Pillow (só o thumb.py usa)
-        run: python -m pip install --upgrade pip pytest pillow
+      - name: Instalar o pytest, o Pillow e o ruff (versões pinadas)
+        run: python -m pip install --upgrade pip pytest==9.2.0 pillow==13.0.0 ruff==0.17.6
+      - name: Lint (ruff)
+        run: ruff check skills/ tests/ verificar.py
       - name: Rodar os testes
         env:
           PYTHONIOENCODING: utf-8
