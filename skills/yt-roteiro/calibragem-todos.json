@@ -1,0 +1,68 @@
+{
+ "como_medir": "Para medir um nicho: python3 skills/yt-roteiro/calibrar.py nicho <nicho> (coleta, mede e grava as faixas) ou python3 skills/yt-roteiro/calibrar.py todos (os 25 nichos, algumas horas; grava acervo/calibragem-todos.json). Depois, mande o arquivo para quem mantém o pacote: o embutir só aceita nicho com 60 vídeos ou mais e AUC real contra ruim de 0,75 ou mais. Entrada com status a_medir não é medição: não tem AUC nem faixa, e o embutir a ignora.",
+ "data": "2026-12-06",
+ "medicao_geral": {
+  "auc_bom_contra_ruim": null,
+  "auc_dentro_do_canal": 0.6,
+  "auc_real_contra_ruim": 0.92,
+  "canais": 5,
+  "canais_usados": "5 canais brasileiros (nomes no acervo original, fora do pacote)",
+  "faixas_sugeridas": {
+   "forte": 40,
+   "ok": 30
+  },
+  "mediana_bons": null,
+  "mediana_ruins": null,
+  "medido_em": "2026-12-01",
+  "nichos": "tecnologia, ciência e notícias",
+  "nota": "Primeira medição brasileira. É ela que vale até o seu nicho ser medido: as faixas 40/30 são o padrão do pacote (regras.json, gancho). auc_bom_contra_ruim e medianas não foram registradas na primeira medição — por isso null, não zero.",
+  "videos": 61
+ },
+ "nichos": [
+  {
+   "auc_bom_contra_ruim": null,
+   "auc_dentro_do_canal": null,
+   "auc_por_canal": null,
+   "auc_real_contra_ruim": null,
+   "canais": null,
+   "canais_usados": null,
+   "data": null,
+   "faixas_sugeridas": null,
+   "mediana_bons": null,
+   "mediana_ruins": null,
+   "nicho": "culinaria",
+   "status": "a_medir",
+   "videos": null
+  },
+  {
+   "auc_bom_contra_ruim": null,
+   "auc_dentro_do_canal": null,
+   "auc_por_canal": null,
+   "auc_real_contra_ruim": null,
+   "canais": null,
+   "canais_usados": null,
+   "data": null,
+   "faixas_sugeridas": null,
+   "mediana_bons": null,
+   "mediana_ruins": null,
+   "nicho": "financas",
+   "status": "a_medir",
+   "videos": null
+  },
+  {
+   "auc_bom_contra_ruim": null,
+   "auc_dentro_do_canal": null,
+   "auc_por_canal": null,
+   "auc_real_contra_ruim": null,
+   "canais": null,
+   "canais_usados": null,
+   "data": null,
+   "faixas_sugeridas": null,
+   "mediana_bons": null,
+   "mediana_ruins": null,
+   "nicho": "educacao",
+   "status": "a_medir",
+   "videos": null
+  }
+ ]
+}
