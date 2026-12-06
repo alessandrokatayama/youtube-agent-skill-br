@@ -178,3 +178,53 @@ def test_regras_falam_de_dublagem():
     texto = (SKILLS / "yt-canais" / "regras.md").read_text(encoding="utf-8")
     assert "## Dublagem automática e outros idiomas" in texto and "answer/15569972" in texto
     assert "Outros idiomas" in (SKILLS / "yt-seo" / "SKILL.md").read_text(encoding="utf-8")
+
+
+# ---------- regressões do primeiro teste com comentários reais (textos parecidos, não copiados) ----------
+
+@pytest.mark.parametrize("texto", [
+    "Essas tragédias fazem parte da natureza.",
+    "Ele conta a História de um jeito bonito, parabéns.",
+    "Que preguiça usar IA pra fazer vídeos de história.",
+])
+def test_nao_e_pedido(texto):
+    assert not com.PEDIDO.search(texto)
+
+
+@pytest.mark.parametrize("texto", [
+    "O maior erro do homem é achar que manda na natureza.",
+    "No meu ponto de vista o erro está na sociedade.",
+])
+def test_opiniao_com_erro_nao_e_correcao(texto):
+    assert not com.CORRECAO.search(texto)
+
+
+@pytest.mark.parametrize("texto", ["Na verdade o terremoto foi em 1755", "Corrigindo: eram 300 pessoas",
+                                   "Você errou o ano, não foi em 1912"])
+def test_correcao_de_fato(texto):
+    assert com.CORRECAO.search(texto)
+
+
+def test_tema_em_minuscula_e_sem_o_nome_de_quem_pede():
+    pedidos = [{"texto": "Já faça a história de cracatoa por favor", "curtidas": 0},
+               {"texto": "Eu Marcos Silva queria saber sobre a ilha de Páscoa", "curtidas": 2}]
+    nomes = {t["tema"] for t in com.temas(pedidos)}
+    assert "Cracatoa" in nomes and "Páscoa" in nomes and not any("Marcos" in n for n in nomes)
+
+
+def test_tema_ja_feito_mesmo_com_erro_de_digitacao():
+    t = com.temas([{"texto": "Faz um vídeo sobre a tragédia de Galviston", "curtidas": 1}],
+                  titulos=["A TRAGÉDIA DE GALVESTON: A cidade que o mar apagou"])
+    assert t and all(x["ja_feito"] for x in t)
+
+
+def test_citados_sem_pedir_so_caso_ou_nome_proprio():
+    coms = [{"texto": "Aqui na Cidade de Caraguatatuba houve uma tragédia parecida", "curtidas": 3},
+            {"texto": "Procurem sobre a catástrofe de halifax de 1917", "curtidas": 1},
+            {"texto": "Li isso num livro de mitologia quando criança", "curtidas": 9}]
+    nomes = {t["tema"] for t in com.citados(coms)}
+    assert {"Caraguatatuba", "Halifax"} <= nomes and "Mitologia" not in nomes
+
+
+def test_falsa_parceria_em_ingles_e_spam():
+    assert com.GOLPE.search("Hey! Do you have a business contact?")

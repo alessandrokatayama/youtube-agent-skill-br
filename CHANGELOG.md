@@ -3,6 +3,23 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.5.1 · 5 de dezembro de 2026
+
+### Corrigido (primeiro teste com comentários reais: 636 comentários de 13 vídeos)
+
+- `comentarios.py`, temas pedidos: acha o assunto mesmo em minúscula ("faça a
+  história de cracatoa"), não confunde quem pede com o tema ("Eu André Luis
+  queria saber..."), marca o tema que o canal já fez (inclusive com erro de
+  digitação, "Galviston") e não lê "faz parte", "conta a história de um jeito
+  bonito" ou "usar IA pra fazer vídeos" como pedido.
+- Correções: só fato corrigido ("na verdade foi em 1755", "você errou o ano"),
+  não opinião com a palavra "erro".
+- Novo bloco **CITADOS SEM PEDIR**: o caso que o público conta ("aqui na Cidade
+  de Caragua houve uma tragédia", "a catástrofe de halifax"), pauta em
+  potencial.
+- Golpes: oferta de "parceria" em inglês ("Do you have a business contact?")
+  conta como spam.
+
 ## 1.5.0 · 5 de dezembro de 2026
 
 ### Novo
