@@ -486,6 +486,13 @@ python3 skills/yt-roteiro/calibrar.py medir --pasta acervo --saida calibragem.js
 python3 skills/yt-roteiro/calibrar.py medir --pasta acervo --gravar --nicho culinaria
 ```
 
+O pacote já traz `skills/yt-roteiro/calibragem-todos.json`: a medição geral
+documentada (61 vídeos, 5 canais, tecnologia/ciência/notícias, AUC 0,60) e
+três nichos a medir — culinária, finanças e educação — com `status: a_medir`
+e sem número inventado. Quando um deles for medido, a entrada dele no arquivo
+ganha os números do `resumo` do `calibrar.py`; o `embutir` só aceita nicho
+com 60 vídeos ou mais e AUC de 0,75.
+
 Escolha cinco canais brasileiros do seu nicho, de tamanhos parecidos.
 
 No Windows, use `--saida` em vez de `> arquivo.json`: o `>` do PowerShell troca a
@@ -504,6 +511,13 @@ faixas em `~/.claude/youtube-br/calibragem/<nicho>.json`, fora do pacote (uma
 atualização não apaga), e todo canal daquele nicho passa a usá-las no
 `gancho.py --canal` e no `batidas.py --canal`. Dá para medir também
 um acervo montado à mão (`--tsv`, com as colunas canal, grupo e gancho).
+
+## API do YouTube e operação
+
+A API é opcional (o pacote funciona sem ela): [`docs/api-youtube.md`](docs/api-youtube.md)
+explica como autorizar e ler o canal com OAuth, e [`docs/operacao.md`](docs/operacao.md)
+é a cadência semanal e mensal — quando reexportar o Studio, quando recalibrar
+e como lançar uma versão.
 
 ## Regras que envelhecem, num lugar só
 
@@ -611,11 +625,11 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 550 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São 597 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
-`exemplos/` de ponta a ponta e conferem os dezenove scripts,
+`exemplos/` de ponta a ponta e conferem os vinte e quatro scripts,
 os dados (as 22 fórmulas e o léxico) e a coerência do pacote: toda skill segue
 a regra de canais e termina na trava, todo script ou comando que uma skill cita
 existe, nenhum nome do pacote original ficou para trás e nenhum canal real
