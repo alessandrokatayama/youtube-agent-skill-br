@@ -122,6 +122,22 @@ def test_cli_com_json_do_canal_usa_titulo_e_views(pasta, tmp_path):
     assert d["folha"] and len(d["thumbnails"]) == 3
 
 
+def test_legenda_de_serie_mostra_a_promessa():
+    assert thumb.curto("A TRAGÉDIA DE POMPEIA: A cidade que foi engolida") == "A cidade que foi engolida"
+    assert thumb.curto("Um título sem série") == "Um título sem série"
+
+
+def test_legenda_cabe_na_largura_da_thumbnail():
+    fnt, _ = thumb.fonte()
+    d = ImageDraw.Draw(Image.new("RGB", (10, 10)))
+    texto = thumb.legenda("A TRAGÉDIA DE X: " + "uma promessa muito comprida " * 5, 150, fnt, d)
+    assert d.textlength(texto, font=fnt) <= 150 and texto.endswith("…")
+
+
+def test_sem_fonte_do_sistema_tira_os_acentos():
+    assert thumb.sem_acento("TRAGÉDIA na AMAZÔNIA: Últimos") == "TRAGEDIA na AMAZONIA: Ultimos"
+
+
 def test_cli_sem_imagem_explica(tmp_path):
     r = rodar("yt-titulo/thumb.py", tmp_path)
     assert r.returncode != 0 and "nenhuma imagem" in r.stderr
@@ -186,6 +202,7 @@ def test_verificar_sem_canal_aponta_o_proximo_passo(tmp_path):
     r = verificar({"YT_BR_DIR": str(tmp_path / "nada")})
     assert r.returncode == 0, r.stdout + r.stderr
     assert "Python" in r.stdout and "canais.py criar" in r.stdout
+    assert "aviso(s) acima" in r.stdout
 
 
 def test_verificar_com_canal_sem_nicho_avisa(tmp_path):

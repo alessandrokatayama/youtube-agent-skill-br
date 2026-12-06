@@ -162,7 +162,8 @@ def main():
     elif faltas:
         print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).")
     else:
-        print("  Tudo pronto.")
+        avisos = estados.count("AVISO")
+        print("  Tudo pronto." + (f" {avisos} aviso(s) acima, que não impedem o uso." if avisos else ""))
     sys.exit(1 if erros else 0)
 
 

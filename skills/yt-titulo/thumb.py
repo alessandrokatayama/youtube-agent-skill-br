@@ -37,11 +37,12 @@ import os
 import re
 import math
 import statistics
+import unicodedata
 import sys
 import urllib.request
 
 try:
-    from PIL import Image, ImageDraw, ImageOps
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
 except ImportError:                                        # pragma: no cover - depende da máquina
     Image = None
 
@@ -168,17 +169,59 @@ def alertas(m, med):
     return out
 
 
+FONTES = ("arial.ttf", "segoeui.ttf", "DejaVuSans.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+          "LiberationSans-Regular.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf",
+          "/System/Library/Fonts/Helvetica.ttc", "/Library/Fonts/Arial.ttf")
+
+
+def fonte(tamanho=11):
+    """Uma fonte do sistema com acentos (Arial no Windows, DejaVu no Linux, Helvetica no Mac).
+
+    Devolve (fonte, tem_acento). A fonte embutida do Pillow não tem letra acentuada: sem fonte do
+    sistema, as legendas saem sem acento, que é melhor que o símbolo quebrado."""
+    for nome in FONTES:
+        try:
+            return ImageFont.truetype(nome, tamanho), True
+        except OSError:
+            continue
+    return ImageFont.load_default(), False
+
+
+def sem_acento(t):
+    return "".join(c for c in unicodedata.normalize("NFKD", t) if not unicodedata.combining(c))
+
+
+def curto(rotulo):
+    """Título de série ("A TRAGÉDIA DE X: a promessa") vira só a promessa: é ela que diferencia."""
+    m = re.match(r"^([^:]{3,45}):\s+(\S.*)$", rotulo)
+    return m.group(2) if m else rotulo
+
+
+def legenda(rotulo, largura, fnt, d):
+    """O texto que cabe embaixo da thumbnail. Título de série mostra a promessa, não o nome da série."""
+    texto = curto(rotulo)
+    while texto and d.textlength(texto, font=fnt) > largura:
+        texto = texto[:-2].rstrip() + "…" if len(texto) > 2 else ""
+        texto = texto.replace("……", "…")
+    return texto
+
+
 def folha(medidas, caminho, por_linha=5):
     """Todas no tamanho do feed, numeradas, num fundo escuro como o do app."""
     m = 10
     w, h = FEED
     linhas = (len(medidas) + por_linha - 1) // por_linha
-    fol = Image.new("RGB", (por_linha * (w + m) + m, linhas * (h + m + 14) + m), (15, 15, 15))
+    fol = Image.new("RGB", (por_linha * (w + m) + m, linhas * (h + m + 16) + m), (15, 15, 15))
     d = ImageDraw.Draw(fol)
+    fnt, acento = fonte()
     for k, x in enumerate(medidas):
-        cx, cy = m + (k % por_linha) * (w + m), m + (k // por_linha) * (h + m + 14)
+        cx, cy = m + (k % por_linha) * (w + m), m + (k // por_linha) * (h + m + 16)
         fol.paste(x["_img"], (cx, cy))
-        d.text((cx, cy + h + 2), f"{k + 1}  {x.get('rotulo', os.path.basename(x['arquivo']))[:24]}", fill=(220, 220, 220))
+        rot = x.get("rotulo", os.path.basename(x["arquivo"]))
+        rot = rot if acento else sem_acento(rot)
+        num = f"{k + 1}  "
+        d.text((cx, cy + h + 2), num + legenda(rot, w - d.textlength(num, font=fnt), fnt, d), font=fnt,
+               fill=(220, 220, 220))
     fol.save(caminho)
     return caminho
 
@@ -262,7 +305,7 @@ def render(a, out=sys.stdout):
     if not a["pares"]:
         print("    nenhum par se destaca do resto do canal.", file=out)
     for i, j, sc in a["pares"]:
-        print(f"    {br(sc * 100):>3}  {i + 1} {ms[i]['rotulo'][:34]:<34}  ~  {j + 1} {ms[j]['rotulo'][:34]}", file=out)
+        print(f"    {br(sc * 100):>3}  {i + 1} {curto(ms[i]['rotulo'])[:34]:<34}  ~  {j + 1} {curto(ms[j]['rotulo'])[:34]}", file=out)
     if a.get("mediana_pares") is not None and a["mediana_pares"] >= MESMA_CARA:
         print(f"    ATENÇÃO  o canal inteiro tem a mesma cara (parecença mediana {br(a['mediana_pares'] * 100)}): "
               "mesma paleta e mesma composição em tudo. É marca, mas o vídeo novo parece repetido.", file=out)

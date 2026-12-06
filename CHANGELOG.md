@@ -3,6 +3,17 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.4.1 · 5 de dezembro de 2026
+
+### Corrigido
+
+- `thumb.py`: as legendas da folha saíam com os acentos quebrados ("TRAG�DIA"),
+  porque a fonte embutida do Pillow não tem letra acentuada. Agora usa a fonte do
+  sistema (Arial, DejaVu ou Helvetica) e, sem nenhuma, tira os acentos. Título de
+  série mostra a promessa, não o nome da série, na folha e na lista de pares.
+- `verificar.py`: com aviso na lista, diz "Tudo pronto. 1 aviso(s) acima", em vez
+  de só "Tudo pronto".
+
 ## 1.4.0 · 5 de dezembro de 2026
 
 ### Novo
