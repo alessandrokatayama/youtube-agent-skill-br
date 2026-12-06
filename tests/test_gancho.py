@@ -1,4 +1,4 @@
-"""Nota do gancho (yt-roteiro/gancho.py) e as 21 fórmulas (ganchos.json)."""
+"""Nota do gancho (yt-roteiro/gancho.py) e as 22 fórmulas (ganchos.json)."""
 
 import json
 import re
