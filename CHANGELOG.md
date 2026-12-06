@@ -3,6 +3,53 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.7.0 · 6 de dezembro de 2026 · não lançado
+
+### Novo
+
+- **API do YouTube, opcional** (`youtube_api.py`, em `/yt-auditoria`): com
+  OAuth do usuário, lê vídeos, estatísticas, comentários e retenção média
+  (Analytics API). Só usa a biblioteca padrão, só leitura no início, e o
+  upload em rascunho é opt-in (`--confirmo`), sempre privado ou não listado —
+  `public` é recusado. Sem credencial, explica como criar em
+  `docs/api-youtube.md` e o modo sem API continua valendo.
+- **`responder.py` (`/yt-resposta`)**: separa os comentários nas cinco pilhas
+  da skill (perguntas, correções, elogios, isca/ataque, golpe/spam), com as
+  mesmas regras do `comentarios.py`, e diz qual comentário fixar.
+- **`plano.py` (`/yt-plano`)**: valida o plano da semana em JSON — horas
+  somadas contra as horas que o criador tem, UM âncora, âncora e barato em
+  formatos diferentes, no máximo 3 longos, e avisa quando faltam os 3 Shorts
+  do âncora. Exemplo válido em `exemplo_plano.json`.
+- **`thumb_imagem.py` (`/yt-titulo`)**: legibilidade do texto da thumbnail no
+  tamanho do feed — com OCR (tesseract + pytesseract, opcionais) mede a altura
+  da letra; sem OCR, diz isso e dá só a heurística de contraste. Rosto e
+  emoção são checklist manual, e sugere 3 variações de texto.
+- **Segundo canal fictício em `exemplos/financas/`**: finanças, em queda
+  (52 mil → 7,1 mil views), com publi identificada (`#publi` na primeira
+  linha) e o `painel.html` esperado dos dois canais de exemplo.
+- **`docs/operacao.md`**: a cadência semanal e mensal, quando reexportar o
+  Studio, quando recalibrar e como lançar uma versão.
+- **Benchmark mensal** (`.github/workflows/calibragem-mensal.yml`): todo dia 1,
+  roda `calibrar.py medir` no acervo-semente e falha se a AUC dentro-do-canal
+  ficar abaixo de 0,55 com 60 vídeos ou mais. Com a semente (12 ganchos), o
+  veredito é "SEMENTE — sem veredito", de propósito.
+
+### Corrigido
+
+- **A regra de qual canal existe numa cópia só**: `skills/yt-canais/qual-canal.md`.
+  As 12 skills apontam para ele (o bloco era byte a byte igual nas 12), e um
+  teste falha se o texto voltar a ser copiado.
+- **Endurecimento**: `thumb.py` só baixa id de vídeo válido
+  (`^[A-Za-z0-9_-]{6,20}$`); `canais.py` recusa `YT_BR_DIR` relativo e volta o
+  padrão com aviso; `painel.py` já escapava todo dado de canal no HTML, e
+  agora há um teste de regressão provando isso.
+- **`calibragem-todos.json`** (`skills/yt-roteiro/`): a medição geral
+  documentada (61 vídeos, 5 canais, AUC 0,60) e três nichos a medir
+  (culinária, finanças, educação), sem número inventado.
+- **`pyproject.toml` + ruff no CI**: lint com `ruff check` (regras E4/E7/E9/F,
+  menos E741, que o pacote usa de propósito para "linha"), e `pytest` e
+  `pillow` pinados nos workflows.
+
 ## 1.6.0 · 6 de dezembro de 2026
 
 ### Novo
