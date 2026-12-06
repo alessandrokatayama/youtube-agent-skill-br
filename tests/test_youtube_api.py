@@ -145,7 +145,8 @@ def test_upload_confirmado_envia_como_privado(monkeypatch, tmp_path):
     monkeypatch.setattr(api_mod.urllib.request, "urlopen", falso_urlopen)
     video = tmp_path / "v.mp4"
     video.write_bytes(b"fake")
-    assert api_mod.upload_rascunho(api, str(video), "T", confirmar=True) == 0
+    assert api_mod.upload_rascunho(api, str(video), "T", confirmar=True) == 2          # falta "feito para crianças"
+    assert api_mod.upload_rascunho(api, str(video), "T", confirmar=True, para_criancas=False) == 0
 
 
 def test_sem_credencial_explica_e_sai_2(monkeypatch):
@@ -154,3 +155,34 @@ def test_sem_credencial_explica_e_sai_2(monkeypatch):
     with pytest.raises(SystemExit) as e:
         api_mod.Api()
     assert e.value.code == 2
+
+
+def test_token_gravado_so_para_o_dono(tmp_path, monkeypatch):
+    import os
+    import stat
+    monkeypatch.setenv("YT_BR_TOKEN", str(tmp_path / "t" / "token.json"))
+    caminho = api_mod.gravar_token({"access_token": "x"})
+    if os.name != "nt":
+        assert stat.S_IMODE(os.stat(caminho).st_mode) == 0o600
+
+
+def test_upload_marca_feito_para_criancas_quando_pedido(monkeypatch, tmp_path):
+    monkeypatch.setattr(api_mod, "ler_secrets", lambda: {"client_id": "c", "client_secret": "s"})
+    monkeypatch.setattr(api_mod, "ler_token",
+                        lambda: {"access_token": "tok", "refresh_token": "ref", "scope": "youtube.upload"})
+    api = api_mod.Api()
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def falso(req, timeout=600):
+        assert b'"selfDeclaredMadeForKids": true' in req.data
+        return Resp(b'{"id": "novo12345678"}')
+    monkeypatch.setattr(api_mod.urllib.request, "urlopen", falso)
+    video = tmp_path / "v.mp4"
+    video.write_bytes(b"fake")
+    assert api_mod.upload_rascunho(api, str(video), "T", confirmar=True, para_criancas=True) == 0

@@ -51,7 +51,8 @@ def test_variacoes_sao_deterministicas():
 
 def test_cli_json(tmp_path, monkeypatch):
     monkeypatch.setattr(thumb_imagem, "OCR", False)
-    r = rodar("yt-titulo/thumb_imagem.py", imagem(tmp_path), "--texto", "SEM ACADEMIA", "--json")
+    r = rodar("yt-titulo/thumb_imagem.py", imagem(tmp_path), "--texto", "SEM ACADEMIA", "--json",
+              env={"YT_BR_SEM_OCR": "1"})              # o CLI roda em outro processo: o monkeypatch não chega lá
     assert r.returncode == 0
     import json
     d = json.loads(r.stdout)

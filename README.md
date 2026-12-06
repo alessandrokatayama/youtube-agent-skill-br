@@ -587,9 +587,11 @@ propósito: confira as fontes, corrija os dois arquivos e atualize o
 ## Letra miúda, que é a parte honesta
 
 **Estas skills não publicam.** A API de dados do YouTube permitiria, com a sua
-própria autorização, e é isso que diferencia este pacote dos de Instagram e
-LinkedIn. Mesmo assim não foi feito aqui: toda skill termina num bloco para
-copiar e numa pergunta, "publica assim, ou muda?". Qualquer coisa que diga
+própria autorização. O máximo que o pacote faz, e só se você pedir, é o
+`youtube_api.py upload-rascunho`: sobe o vídeo como privado ou não listado,
+com `--confirmo` e com "feito para crianças" dito por você, e recusa público.
+Toda skill termina num bloco para copiar e numa pergunta, "publica assim, ou
+muda?". Qualquer coisa que diga
 cuidar do seu canal sozinha merece ser lida com essa diferença em mente.
 
 **A nota do gancho é heurística, não previsão.** O autor original mediu o
@@ -715,7 +717,9 @@ inclusive os scripts. Colando um `SKILL.md` numa conversa comum, as instruções
 funcionam e os scripts ficam de fora.
 
 **Ele publica no meu canal?**
-Não. Ele escreve, revisa e planeja. Você publica.
+Não. Ele escreve, revisa e planeja. Você publica. Com a API do YouTube
+configurada (opcional), ele pode subir um rascunho privado quando você pede,
+nunca público.
 
 **Serve para canal em inglês ou espanhol?**
 Não. O pacote é feito para canais em português do Brasil. Os números

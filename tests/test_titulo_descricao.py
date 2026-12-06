@@ -140,3 +140,9 @@ def test_limites():
 def test_cli_codigo_de_saida(arquivo):
     assert rodar("yt-seo/descricao.py", arquivo(DESC)).returncode == 0
     assert rodar("yt-seo/descricao.py", arquivo(DESC), "--publi").returncode == 1
+
+
+def test_palavra_comum_em_caixa_alta_nao_e_nome():
+    t = carregar("yt-titulo/titulo.py")
+    assert t.names("O SEGREDO QUE OS BANCOS NÃO QUEREM QUE VOCÊ SAIBA") == []
+    assert "CLT" in t.names("A CLT mudou e ninguém te avisou")

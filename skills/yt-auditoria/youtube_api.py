@@ -24,7 +24,7 @@ O que lê (tudo GET, nada escreve):
   analytics     views, duração média e % média assistida de um vídeo
 
 Upload em rascunho (opt-in, nunca publica):
-  upload-rascunho video.mp4 --titulo "..." --confirmo
+  upload-rascunho video.mp4 --titulo "..." --feito-para-criancas nao --confirmo
   Sobe como PRIVADO (ou não listado, com --privacidade unlisted). PUBLICADO
   não existe aqui: o comando recusa --privacidade public. Depois de subir,
   revise no Studio e mude a privacidade quando quiser — e a última pergunta
@@ -37,7 +37,7 @@ Uso
   python3 youtube_api.py video ID_DO_VIDEO --json
   python3 youtube_api.py comentarios ID_DO_VIDEO --json
   python3 youtube_api.py analytics ID_DO_VIDEO --json
-  python3 youtube_api.py upload-rascunho video.mp4 --titulo "T" --confirmo
+  python3 youtube_api.py upload-rascunho video.mp4 --titulo "T" --feito-para-criancas nao --confirmo
 
 Só usa a biblioteca padrão do Python. Testes com mocks, sem rede: tests/test_youtube_api.py.
 """
@@ -116,8 +116,14 @@ def ler_token():
 def gravar_token(tok):
     caminho = caminho_token()
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
-    with open(caminho, "w", encoding="utf-8") as fh:
+    # o token dá acesso ao canal: só o dono do arquivo lê (no Windows o chmod não restringe, e não quebra)
+    fd = os.open(caminho, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
         json.dump(tok, fh, indent=2, ensure_ascii=False)
+    try:
+        os.chmod(caminho, 0o600)
+    except OSError:
+        pass
     return caminho
 
 
@@ -205,9 +211,15 @@ class Api:
                         "curtidas": int(c.get("likeCount", 0)), "data": c.get("publishedAt")})
         return out
 
-    def analytics(self, video_id, inicio="2026-01-01", fim=None):
+    def analytics(self, video_id, inicio=None, fim=None):
+        """Sem --inicio, conta desde a publicação do vídeo (todo o período dele)."""
         import datetime
         fim = fim or datetime.date.today().isoformat()
+        if not inicio:
+            try:
+                inicio = self.detalhes_videos([video_id])[0]["publicado"][:10]
+            except Exception:
+                inicio = "2010-01-01"
         q = urllib.parse.urlencode({"ids": "channel==MINE", "startDate": inicio, "endDate": fim,
                                     "metrics": "views,averageViewDuration,averagePercentageViewed",
                                     "dimensions": "video", "filters": f"video=={video_id}"})
@@ -221,9 +233,14 @@ class Api:
                 "porcentagem_media": round(float(pct), 1)}
 
 
-def upload_rascunho(api, arquivo, titulo, descricao="", privacidade="private", confirmar=False):
+def upload_rascunho(api, arquivo, titulo, descricao="", privacidade="private", confirmar=False, para_criancas=None):
     """Sobe um vídeo como rascunho. Sem --confirmo, recusa. Sem privacidade
-    public: o comando nem aceita o valor."""
+    public: o comando nem aceita o valor. "Feito para crianças" é obrigatório e
+    explícito: marcar errado tem punição (ver o nicho infantil no nichos.json)."""
+    if para_criancas is None:
+        print("Diga se o vídeo é feito para crianças: --feito-para-criancas sim ou nao. O pacote não\n"
+              "escolhe por você, porque marcar errado tem punição no YouTube.", file=sys.stderr)
+        return 2
     if privacidade not in ("private", "unlisted"):
         print("upload-rascunho só aceita private ou unlisted. Publicar é decisão sua, no Studio.",
               file=sys.stderr)
@@ -241,7 +258,7 @@ def upload_rascunho(api, arquivo, titulo, descricao="", privacidade="private", c
               "  youtube_api.py auth --upload  (depois cole o código)", file=sys.stderr)
         return 2
     meta = {"snippet": {"title": titulo, "description": descricao, "categoryId": "22"},
-            "status": {"privacyStatus": privacidade, "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": privacidade, "selfDeclaredMadeForKids": bool(para_criancas)}}
     limite = "YT_BR_UPLOAD"
     corpo = (f"--{limite}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
              f"{json.dumps(meta, ensure_ascii=False)}\r\n--{limite}\r\n"
@@ -282,7 +299,7 @@ def main():
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("analytics", help="views, duração média e % assistida de um vídeo")
     s.add_argument("id")
-    s.add_argument("--inicio", default="2026-01-01")
+    s.add_argument("--inicio", help="AAAA-MM-DD (padrão: a data de publicação do vídeo)")
     s.add_argument("--fim")
     s.add_argument("--json", action="store_true")
     s = sub.add_parser("upload-rascunho", help="sobe um vídeo como PRIVADO ou não listado (opt-in)")
@@ -291,6 +308,7 @@ def main():
     s.add_argument("--descricao", default="")
     s.add_argument("--privacidade", default="private", choices=["private", "unlisted", "public"])
     s.add_argument("--confirmo", action="store_true", help="confirma o envio como rascunho")
+    s.add_argument("--feito-para-criancas", choices=["sim", "nao"], help="obrigatório: o vídeo é feito para crianças?")
     a = ap.parse_args()
 
     if a.cmd == "auth":
@@ -320,7 +338,8 @@ def main():
     elif a.cmd == "analytics":
         out = api.analytics(a.id, a.inicio, a.fim)
     elif a.cmd == "upload-rascunho":
-        sys.exit(upload_rascunho(api, a.arquivo, a.titulo, a.descricao, a.privacidade, a.confirmo))
+        criancas = None if a.feito_para_criancas is None else a.feito_para_criancas == "sim"
+        sys.exit(upload_rascunho(api, a.arquivo, a.titulo, a.descricao, a.privacidade, a.confirmo, criancas))
     if getattr(a, "json", False):
         print(json.dumps(out, ensure_ascii=False, indent=1))
     else:

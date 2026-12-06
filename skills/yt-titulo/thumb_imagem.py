@@ -49,7 +49,9 @@ try:
 except ImportError:                                            # pragma: no cover - depende da máquina
     pytesseract = None
 
-OCR = pytesseract is not None and shutil.which("tesseract") is not None
+# YT_BR_SEM_OCR=1 desliga o OCR (para testar o caminho sem OCR numa máquina que tem o tesseract)
+OCR = (pytesseract is not None and shutil.which("tesseract") is not None
+       and os.environ.get("YT_BR_SEM_OCR", "") not in ("1", "sim", "true"))
 ALTURA_MINIMA_PX = 8       # altura da letra no tamanho do feed (168x94) para ler sem esforço
 CONFIANCA_MINIMA = 50      # confiança mediana do OCR para confiar no texto lido
 PALAVRAS_PARA = {"de", "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "e", "o", "a", "os", "as",

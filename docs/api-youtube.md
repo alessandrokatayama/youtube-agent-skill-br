@@ -55,7 +55,7 @@ upload, separada, e só com `--confirmo`.
 ## Upload em rascunho
 
 ```bash
-python3 youtube_api.py upload-rascunho video.mp4 --titulo "Título" --confirmo
+python3 youtube_api.py upload-rascunho video.mp4 --titulo "Título" --feito-para-criancas nao --confirmo
 ```
 
 Sobe como **privado** (ou `--privacidade unlisted`). `--privacidade public`

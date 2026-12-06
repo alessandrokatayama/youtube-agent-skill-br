@@ -79,7 +79,8 @@ def is_name(c):
     if len(c) < 2 or not c[0].isalpha():
         return False
     if c.isupper():
-        return len(c) <= 4
+        # sigla curta conta (IA, CLT, PIX); palavra comum em caixa alta não ("QUE", "OS", "NÃO")
+        return len(c) <= 4 and fold(c) not in STOP and fold(c) not in {"nao", "sim", "voce", "vc", "ja", "so"}
     return c[0].isupper() and any(ch.islower() for ch in c[1:])
 
 

@@ -26,6 +26,7 @@ import datetime
 import html
 import json
 import os
+import pathlib
 import sys
 import webbrowser
 
@@ -286,7 +287,7 @@ def main():
         print(f"  {d['nome']:<20} {d['nicho']:<22} {d['acao']}")
     print(f"\n  painel gravado em {saida}")
     if a.abrir:
-        webbrowser.open("file://" + os.path.abspath(saida))
+        webbrowser.open(pathlib.Path(saida).resolve().as_uri())        # file:///C:/... certo também no Windows
 
 
 if __name__ == "__main__":

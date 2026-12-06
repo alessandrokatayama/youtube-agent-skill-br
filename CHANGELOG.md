@@ -3,6 +3,25 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.7.1 · 6 de dezembro de 2026
+
+### Corrigido (checagem geral)
+
+- `youtube_api.py`: o token do Google é gravado só para o dono do arquivo
+  (permissão 600). O `upload-rascunho` exige `--feito-para-criancas sim|nao`:
+  antes marcava "não é para crianças" sozinho, o que é errado em canal
+  infantil e tem punição. O `analytics` sem `--inicio` conta desde a publicação
+  do vídeo, em vez de uma data fixa.
+- `titulo.py`: palavra comum em caixa alta ("QUE", "OS", "NÃO") não conta mais
+  como nome próprio; sigla curta (CLT, IA) continua contando.
+- `thumb_imagem.py`: `YT_BR_SEM_OCR=1` desliga o OCR; o teste do caminho sem
+  OCR falhava em máquina com o tesseract instalado.
+- `painel.py --abrir` monta o endereço do arquivo certo também no Windows.
+- `pyproject.toml`: o Pillow virou dependência opcional (`thumb`, `ocr`), como
+  o README sempre disse.
+- README: a "Letra miúda" e as perguntas frequentes falam do rascunho privado
+  da API, que antes não existia.
+
 ## 1.7.0 · 6 de dezembro de 2026
 
 ### Novo
