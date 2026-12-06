@@ -16,6 +16,46 @@ para qualquer nicho.
 | `studio-conteudo.csv` | a exportação de conteúdo do Studio (modo avançado): 17 vídeos longos e 6 Shorts | `resultado.py` |
 | `historico.md` | o histórico do canal, no formato que as skills gravam | `resultado.py` |
 
+## Um segundo canal: finanças, em queda (`financas/`)
+
+O mesmo formato, outro nicho — para ver as ferramentas num canal que não é o
+de culinária, e num canal em queda. Nenhum número é de um canal real.
+
+| arquivo | o que é | quem usa |
+| --- | --- | --- |
+| `financas/ganchos.txt` | cinco opções de gancho, de propósito boas e ruins | `gancho.py` |
+| `financas/titulos.txt` | cinco títulos, um deles com isca e caixa alta | `titulo.py` |
+| `financas/roteiro.txt` | um roteiro com publi identificada e tela final | `batidas.py`, `detectar.py` |
+| `financas/video.srt` | a gravação bruta desse roteiro, com uma repetição de frase | `cortes.py`, `capitulos.py`, `trechos.py` |
+| `financas/studio-conteudo.csv` | a exportação do Studio: 12 longos em queda (52 mil → 7,1 mil views) e 3 Shorts | `resultado.py` |
+| `financas/historico.md` | o histórico do canal, no formato que as skills gravam | `resultado.py` |
+| `financas/descricao.txt` | a descrição, com `#publi` na primeira linha (o certo, ao contrário do exemplo de culinária) | `descricao.py` |
+| `financas/painel.html` | o painel dos dois canais de exemplo (culinária e finanças), gerado pelo `painel.py` | `painel.py` |
+
+Para gerar o `painel.html` de novo (a data de geração muda): crie os dois
+canais numa pasta temporária, copie as exportações e o histórico de cada um
+para a pasta dele como `canal-publico.json` e `historico.md`, preencha o
+`voz.md`, e rode `painel.py --saida exemplos/financas/painel.html`.
+
+```bash
+python3 skills/yt-roteiro/gancho.py exemplos/financas/ganchos.txt
+python3 skills/yt-titulo/titulo.py exemplos/financas/titulos.txt
+python3 skills/yt-roteiro/batidas.py exemplos/financas/roteiro.txt --alvo 2:30
+python3 skills/yt-seo/descricao.py exemplos/financas/descricao.txt
+python3 skills/yt-auditoria/resultado.py exemplos/financas/studio-conteudo.csv --historico exemplos/financas/historico.md
+```
+
+## O que você deve ver (finanças)
+
+- **gancho.py**: o gancho "Por que o seu salário some no dia 10 se você ganha
+  bem?" vence como FORTE (61), seguido de perto por "Você está perdendo R$ 400
+  por mês sem perceber..." (60); o "Fala galera, beleza?..." fica em último.
+- **titulo.py**: o título com "O SEGREDO QUE OS BANCOS NÃO QUEREM..." fica em
+  último, com isca e caixa alta apontadas.
+- **descricao.py**: passa (código 0), porque o `#publi` está na primeira linha.
+- **resultado.py**: o canal está CAINDO — os longos caem de 52 mil para 7,1 mil
+  views ao longo do ano, e a auditoria termina em UMA correção.
+
 ## Rodando tudo
 
 Da raiz do repositório:
