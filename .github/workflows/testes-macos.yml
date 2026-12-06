@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Instalar o pytest e o Pillow (só o thumb.py usa)
-        run: python -m pip install --upgrade pip pytest pillow
+      - name: Instalar o pytest e o Pillow (versões pinadas; só o thumb.py usa o Pillow)
+        run: python -m pip install --upgrade pip pytest==9.2.0 pillow==13.0.0
       - name: Rodar os testes
         env:
           PYTHONIOENCODING: utf-8

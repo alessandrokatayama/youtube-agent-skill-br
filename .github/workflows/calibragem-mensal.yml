@@ -1,0 +1,33 @@
+name: Benchmark da calibragem (mensal)
+
+# Todo dia 1, roda o calibrar.py medir no acervo-semente do pacote e confere
+# a AUC dentro-do-canal. O acervo-semente tem 12 ganchos (6 bons dos exemplos,
+# 6 ruins de propósito): é teste do pipeline, não medição — por isso o
+# checar_benchmark.py diz "SEMENTE — sem veredito" e o job passa. O veredito
+# de verdade só existe com um acervo real de 60 vídeos ou mais: meça o seu
+# nicho (calibrar.py nicho <nicho>) e mande o calibragem-todos.json para quem
+# mantém o pacote. Ver docs/operacao.md ("Benchmark mensal").
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"        # todo dia 1, às 9h UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar o pytest e o Pillow (versões pinadas)
+        run: python -m pip install --upgrade pip pytest==9.2.0 pillow==13.0.0
+      - name: Medir o acervo-semente
+        run: python3 skills/yt-roteiro/calibrar.py medir --tsv skills/yt-roteiro/acervo-semente.tsv --saida /tmp/medir.json
+      - name: Veredito (falha se AUC dentro-do-canal < 0,55 com 60 vídeos ou mais)
+        run: python3 skills/yt-roteiro/checar_benchmark.py /tmp/medir.json
