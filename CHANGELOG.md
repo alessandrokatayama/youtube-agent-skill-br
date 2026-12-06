@@ -3,7 +3,7 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
-## 1.7.0 · 6 de dezembro de 2026 · não lançado
+## 1.7.0 · 6 de dezembro de 2026
 
 ### Novo
 
