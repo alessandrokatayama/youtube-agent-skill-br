@@ -159,11 +159,13 @@ def main():
     print()
     if erros:
         print(f"  {erros} erro(s): resolva antes de usar o pacote.")
-    elif faltas:
-        print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).")
     else:
         avisos = estados.count("AVISO")
-        print("  Tudo pronto." + (f" {avisos} aviso(s) acima, que não impedem o uso." if avisos else ""))
+        extra = f" {avisos} aviso(s) acima, que não impedem o uso." if avisos else ""
+        if faltas:
+            print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).{extra}")
+        else:
+            print("  Tudo pronto." + extra)
     sys.exit(1 if erros else 0)
 
 
