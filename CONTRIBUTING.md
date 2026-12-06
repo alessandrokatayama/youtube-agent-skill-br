@@ -14,7 +14,7 @@ que importa).
 
 Use o modelo **"Sugestão"**. As ideias que mais ajudam:
 
-- uma fórmula de gancho que funciona no seu nicho e não está nas 21;
+- uma fórmula de gancho que funciona no seu nicho e não está nas 22;
 - um vício de texto de canal que o `/yt-humano` ainda não pega;
 - uma regra de plataforma ou do CONAR que mudou (diga a fonte e a data).
 

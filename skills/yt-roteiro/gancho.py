@@ -18,8 +18,13 @@ O QUE ISTO NÃO É: previsor de views. A versão original, em inglês, foi medid
 em 74 ganchos reais (os primeiros 15 segundos de legenda automática, os 8
 melhores e os 8 piores por views de cinco canais): separa bem gancho ruim de
 propósito de gancho real, e quase não separa os acertos de um criador dos
-erros do mesmo criador. Esta adaptação para o português ainda não foi medida
-num acervo brasileiro. Nota baixa é motivo para olhar de novo; nota alta não é
+erros do mesmo criador. Esta adaptação para o português já foi medida num
+acervo brasileiro: em 1º de dezembro de 2026, 61 vídeos de cinco canais
+brasileiros de tecnologia, ciência e notícias (ver `regras.json`, seção
+`gancho`, e `regras.md`, "Nota do gancho"). A nota separa gancho real de
+gancho ruim de propósito (AUC 0,92), mas quase não separa os vídeos mais
+vistos dos menos vistos de um mesmo canal (AUC dentro do canal 0,60).
+Nota baixa é motivo para olhar de novo; nota alta não é
 promessa. Confie no gráfico de retenção mais do que neste script.
 
 Uso
@@ -228,13 +233,18 @@ def classify(text, formulas=None):
 
 
 def _faixas():
-    """FORTE e OK vêm de yt-canais/regras.json (seção gancho) quando o calibrar.py gravou uma medição."""
+    """FORTE e OK vêm de yt-canais/regras.json (seção gancho) quando o calibrar.py gravou uma medição.
+
+    Se o arquivo sumir ou estiver ilegível, volta o padrão brasileiro medido em
+    1º de dezembro de 2026 (61 vídeos, 5 canais: FORTE 40, OK 30) — nunca os
+    72/55 do original em inglês, que não valem para este pacote.
+    """
     try:
         with open(os.path.join(HERE, "..", "yt-canais", "regras.json"), encoding="utf-8") as fh:
             g = json.load(fh).get("gancho", {})
-        return int(g.get("forte", 72)), int(g.get("ok", 55))
+        return int(g.get("forte", 40)), int(g.get("ok", 30))
     except (OSError, ValueError, TypeError):
-        return 72, 55
+        return 40, 30
 
 
 FORTE, OK = _faixas()

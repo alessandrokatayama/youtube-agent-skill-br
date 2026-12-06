@@ -20,7 +20,7 @@ nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
   do nicho e "o que fazer agora". `--atualizar` baixa os dados públicos de cada
   canal antes.
 - **Seis nichos novos**: crimes reais, cortes de podcast, agro, desenvolvimento
-  pessoal, relacionamentos e astrologia/tarô, cada um com os cuidados de
+  pessoal, relacionamentos e esoterismo (Astrologia, tarô e esoterismo), cada um com os cuidados de
   plataforma e de lei. São 25 nichos.
 - **Só português do Brasil**: o pacote declara isso; o `calibrar.py` descarta
   canal que não é em português, e o `resultado.py` e o `comentarios.py` avisam

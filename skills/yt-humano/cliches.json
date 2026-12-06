@@ -1291,7 +1291,7 @@
       "id": "muro-hashtag",
       "regex": "(?:#\\w+[ \\t]*){6,}",
       "name": "Muro de hashtags (6 ou mais)",
-      "fix": "Até cinco. O Instagram limita a cinco por post desde dezembro de 2025."
+      "fix": "No YouTube, só 3 hashtags aparecem acima do título e, com mais de 60 na descrição, o YouTube ignora todas. Use no máximo 3, e só as relevantes."
     },
     {
       "id": "como-ia",
@@ -1303,7 +1303,7 @@
       "id": "fecho-redacao",
       "regex": "(?im)^\\s*(?:em resumo|resumindo|em suma|em conclusão|concluindo|por fim)\\b",
       "name": "Abertura de conclusão de redação",
-      "fix": "Post não precisa de parágrafo de conclusão."
+      "fix": "Um texto não precisa de parágrafo de conclusão."
     },
     {
       "id": "isca-engajamento",
@@ -1319,15 +1319,15 @@
     },
     {
       "id": "preambulo-video",
-      "regex": "(?i)\\b(?:n(?:ess|est)e (?:vídeo|video|reel|post)|no (?:vídeo|video|reel) de hoje|hoje eu vou (?:te |vos )?(?:mostrar|ensinar|falar)|vou (?:te )?(?:mostrar|ensinar) como)\\b",
+      "regex": "(?i)\\b(?:n(?:ess|est)e (?:vídeo|video)|no (?:vídeo|video) de hoje|hoje eu vou (?:te |vos )?(?:mostrar|ensinar|falar)|vou (?:te )?(?:mostrar|ensinar) como)\\b",
       "name": "Preâmbulo de vídeo (\"nesse vídeo eu vou te mostrar\")",
-      "fix": "Apague e comece pelo resultado. Os dois primeiros segundos decidem o reel inteiro."
+      "fix": "Apague e comece pelo resultado. Os dois primeiros segundos decidem o vídeo inteiro."
     },
     {
       "id": "lista-emoji",
       "regex": "(?m)^\\s*[🌀-🫿✅➡⬅✔✨▶⭐]\\s*\\S",
       "name": "Lista com emoji como marcador",
-      "fix": "Use hífen ou quebra de linha. Emoji como marcador é a coisa mais 'cara de modelo pronto' numa legenda."
+      "fix": "Use hífen ou quebra de linha. Emoji como marcador é a coisa mais 'cara de modelo pronto' numa descrição."
     },
     {
       "id": "caps-grito",
@@ -1339,7 +1339,7 @@
       "id": "isca-seguir",
       "regex": "(?i)\\b(?:segue (?:pra|para) mais|siga para mais|marca (?:aquele|alguém)|marque alguém|toque duas vezes|deixa (?:seu|o) like|compartilha (?:com|se))\\b",
       "name": "Pedido automático de seguir, marcar ou curtir",
-      "fix": "Peça a única ação que este post realmente merece. O pedido genérico ensina o público a ignorar todos."
+      "fix": "Peça a única ação que este vídeo realmente merece. O pedido genérico ensina o público a ignorar todos."
     },
     {
       "id": "pedido-inscricao",
