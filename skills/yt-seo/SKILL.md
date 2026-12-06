@@ -83,6 +83,15 @@ com `--busca`. O script confere, sem ligar para acento, se as palavras delas
 estão no título ou nas duas primeiras linhas. Se não estão, o problema é o
 título, não a descrição: volte ao `/yt-titulo`.
 
+## Outros idiomas
+
+Se o canal usa a dublagem automática (ver "Dublagem automática e outros
+idiomas" em `../yt-canais/regras.md`), ofereça o título e as duas primeiras
+linhas da descrição em inglês e em espanhol, para o usuário colar em Conteúdo,
+Idiomas. Traduza a promessa, não as palavras: o título em outro idioma segue as
+mesmas regras do `/yt-titulo`. Nome de lugar ou de pessoa que o público de fora
+conhece por outro nome vai pelo nome de lá (Pompeii, Lisbon).
+
 ## A trava
 
 Nada aqui publica. Esta skill escreve e você publica. Toda saída termina num

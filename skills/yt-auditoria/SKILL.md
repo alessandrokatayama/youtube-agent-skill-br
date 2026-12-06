@@ -30,7 +30,25 @@ Uma ferramenta fica nesta pasta e ela roda:
 ```bash
 python3 resultado.py "Dados da tabela.csv" --canal lia      # ou o .zip inteiro da exportação
 python3 resultado.py --coletar "@canal"                       # canal público, sem acesso ao Studio
+python3 conferir.py "Dados da tabela.csv" --canal lia       # a nota de antes contra o resultado de depois
 ```
+
+## Conferir depois de publicar
+
+Quando o usuário pedir "a nota acertou?", ou uma auditoria de canal que já usa
+este pacote, rode o `conferir.py` com a exportação (ou o JSON público) e o
+`--canal`. Ele cruza a `nota_gancho` e a `nota_titulo` de cada linha do
+`historico.md` com o resultado aos 7 e aos 28 dias e diz:
+
+- **ACERTOU ou ERROU**, vídeo a vídeo (vídeo com menos de 7 dias: AGUARDE);
+- **a correlação** da nota com o resultado neste canal (acima de 0,3 a nota ajuda
+  a escolher; perto de 0 não ajuda; com menos de 8 vídeos é só indício);
+- **o que falta no histórico** (nota, id).
+
+Com 12 vídeos conferidos e a nota separando bem os bons dos fracos,
+`--gravar-faixas` grava faixas de gancho próprias do canal, que passam a valer
+no `gancho.py --canal`. Se a nota NÃO ajuda no canal, diga isso com todas as
+letras: aí manda o `resultado.py`, não a nota.
 
 ## Antes de olhar
 
@@ -92,7 +110,12 @@ python3 resultado.py --coletar "@canal"                       # canal público, 
 4. **O ritmo de envio.** Não a frequência: a CONSTÂNCIA. Seis vídeos numa
    semana e depois um mês de nada é pior que um a cada quinze dias para sempre.
 5. **O formato da retenção**, se o usuário consegue exportar. `/yt-retencao`.
-6. **Shorts contra longos.** Se o canal faz os dois, compare cada formato com
+6. **Dublagem.** Se os vídeos aparecem como "dublado automaticamente", parte
+   das visualizações vem de outros idiomas. Não compare um vídeo dublado com um
+   sem dublagem como se fossem iguais, e veja as Análises por país e idioma.
+   Título e descrição traduzidos por quem fez o canal ajudam o público de fora
+   (ver `../yt-canais/regras.md`).
+7. **Shorts contra longos.** Se o canal faz os dois, compare cada formato com
    ele mesmo, nunca um com o outro: a view de Short é contada de outro jeito
    (ver `../yt-canais/regras.md`).
 

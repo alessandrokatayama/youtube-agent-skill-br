@@ -194,10 +194,12 @@ No "publica", acrescente uma linha em `{pasta do canal}/historico.md`, neste
 formato exato, porque o `resultado.py` do `/yt-auditoria` lê essa linha:
 
 ```
-- 2026-12-01 | gancho: o-erro | primeira: "Você está salgando a carne na hora errada..."
+- 2026-12-01 | gancho: o-erro | nota_gancho: 48 | primeira: "Você está salgando a carne na hora errada..."
 ```
 
-`gancho` é o `id` da fórmula vencedora no `ganchos.json`. Quando o título for
+`gancho` é o `id` da fórmula vencedora no `ganchos.json`, e `nota_gancho` é a
+nota que o `gancho.py` deu a ela. Com a nota gravada, o `conferir.py` do
+`/yt-auditoria` confere aos 7 e aos 28 dias se ela acertou neste canal. Quando o título for
 escolhido no `/yt-titulo`, ele completa esta mesma linha.
 
 ## A trava

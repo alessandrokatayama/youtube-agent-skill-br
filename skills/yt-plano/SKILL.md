@@ -31,10 +31,16 @@ realmente tem esta semana**, e **o que já está meio pronto**.
 1. Leia `{pasta do canal}/voz.md` (horas por semana, dia que funciona, se faz
    Shorts), `{pasta do canal}/historico.md` (perguntas que se repetiram nos
    comentários, o que já saiu) e `{pasta do canal}/swipe.md`, se existirem.
-2. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
+2. **Ouça os comentários.** Rode `python3 comentarios.py --coletar "@canal"`
+   (nesta pasta; usa o yt-dlp) ou passe um arquivo de comentários. Ele lista os
+   temas pedidos, as perguntas que se repetem, as correções e os golpes. Um tema
+   pedido por muita gente entra no plano antes de qualquer ideia sua; uma
+   pergunta repetida vira vídeo ou fixado; uma correção confirmada vira
+   errata. Com `--canal`, grava `comentarios.md` na pasta do canal.
+3. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
    está no YouTube"), no horário de Brasília. Se o usuário não sabe, peça para
    ele olhar; não chute terça às 18h.
-3. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
+4. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
 
 ## O formato da semana
 

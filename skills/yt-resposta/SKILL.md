@@ -48,7 +48,10 @@ antes de escrever qualquer coisa:
 5. **Golpe e spam**: "me chama no zap pra ganhar dinheiro", perfil falso com o
    nome ou a foto do criador, link encurtado oferecendo prêmio. Não responda:
    remova e denuncie, e se for alguém se passando pelo canal, sugira fixar um
-   aviso de que o canal nunca pede contato por WhatsApp para dar prêmio.
+   aviso de que o canal nunca pede contato por WhatsApp para dar prêmio. O
+   `../yt-plano/comentarios.py` conta os golpes e os perfis com o nome do
+   canal; com muitos, sugira bloquear links e pôr WhatsApp, Telegram e o nome
+   do canal nas palavras bloqueadas do Studio.
 
 Nunca escreva uma resposta que ofereça prêmio, sorteio ou brinde em troca de
 like, inscrição ou comentário: isso é manipulação de engajamento pela política

@@ -199,6 +199,8 @@ python3 skills/yt-auditoria/resultado.py "Dados da tabela.csv"      # o que func
 python3 skills/yt-titulo/titulo.py --titulo "..." --thumb "..."     # título e thumbnail como um par
 python3 skills/yt-titulo/thumb.py pasta-de-thumbnails/              # no tamanho do feed, e as repetidas
 python3 verificar.py                                                # o que falta instalar ou configurar
+python3 skills/yt-plano/comentarios.py --coletar "@canal"           # temas pedidos, perguntas, correções, golpes
+python3 skills/yt-auditoria/conferir.py dados.csv --canal lia       # a nota de antes contra o resultado de depois
 python3 skills/yt-edicao/cortes.py transcricao.srt                  # lista de cortes
 python3 skills/yt-capitulos/capitulos.py transcricao.srt            # capítulos que valem
 python3 skills/yt-retencao/retencao.py retencao.csv --duracao 10:35 # onde saíram, e por quê
@@ -349,6 +351,41 @@ Ele grava `folha-thumbs.png` com todas lado a lado, do tamanho que o espectador
 vê. Abra a folha antes de concluir: a ferramenta compara composição e cor, não
 entende o assunto.
 
+### O que o público pede
+
+```bash
+python3 skills/yt-plano/comentarios.py --coletar "@canal"
+```
+
+```
+  TEMAS PEDIDOS  (assunto com nome próprio dentro de um pedido)
+      2x  Chernobyl                         200 curtidas   "Faz um vídeo sobre Chernobyl por favor!"
+      2x  Césio                             105 curtidas   "Queria ver um vídeo sobre o Césio 137 em Goiânia"
+
+  PERGUNTAS QUE SE REPETEM
+      3x     72 curtidas  [imagens]
+          "Qual programa você usa para fazer as imagens?"
+
+  CORREÇÕES  (confira na fonte antes de responder; a mais curtida pode virar vídeo ou fixado)
+       90 curtidas  "Na verdade o terremoto foi em 1755, não em 1775"
+
+  GOLPES E SPAM
+    2 comentário(s) com link, contato, Pix ou promessa de dinheiro, 1 com o nome do canal.
+```
+
+### A nota acertou?
+
+O `/yt-roteiro` e o `/yt-titulo` gravam a nota de cada vídeo no `historico.md`.
+Aos 7 e aos 28 dias, o `conferir.py` cruza essa nota com o resultado e diz se ela
+ajuda a escolher **neste canal**. Com 12 vídeos conferidos, `--gravar-faixas`
+grava faixas de gancho próprias do canal.
+
+```
+    A faixa do gancho acertou 10 de 15 vídeo(s) conferidos.
+    nota do gancho: correlação 0,78 com o resultado em 15 vídeo(s) -> AJUDA
+    nota do título: correlação -0,37 com o resultado em 15 vídeo(s) -> NÃO AJUDA
+```
+
 ## Calibrar a nota do gancho no seu nicho
 
 A primeira medição brasileira usou canais de tecnologia, ciência e notícias, e
@@ -490,7 +527,7 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São 500 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São mais de 520 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
@@ -548,6 +585,8 @@ skills/yt-retencao/retencao.py       leitura da retenção exportada do Studio
 skills/yt-viral/swipe.py             ranking por múltiplo, Shorts e longos separados
 skills/yt-seo/descricao.py           prévia do "...mais", busca, publi, hashtags e limites
 skills/yt-auditoria/resultado.py     o que funciona no canal, pela exportação do Studio ou pelos dados públicos
+skills/yt-auditoria/conferir.py      a nota do gancho e do título contra o resultado aos 7 e 28 dias
+skills/yt-plano/comentarios.py       temas pedidos, perguntas repetidas, correções e golpes nos comentários
 skills/yt-humano/cliches.json        o léxico, com o bloco de vícios de canal
 skills/yt-humano/humanizar.py        as três passadas de limpeza
 skills/yt-humano/detectar.py         o painel de cinco critérios do texto

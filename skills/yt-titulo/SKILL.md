@@ -116,10 +116,11 @@ Se a linha mais recente veio do `/yt-roteiro` e ainda não tem título, complete
 essa mesma linha; senão, crie uma nova:
 
 ```
-- 2026-12-01 | gancho: o-erro | primeira: "..." | título: Treinei 20 minutos por dia durante um mês | thumb: SEM ACADEMIA
+- 2026-12-01 | gancho: o-erro | nota_gancho: 48 | primeira: "..." | título: Treinei 20 minutos por dia durante um mês | nota_titulo: 76 | thumb: SEM ACADEMIA
 ```
 
-Depois que o vídeo for publicado, peça o id do vídeo (as 11 letras e números
+`nota_titulo` é a nota que o `titulo.py` deu ao título escolhido. Depois que o
+vídeo for publicado, peça o id do vídeo (as 11 letras e números
 depois de `watch?v=`) e acrescente `| id: abc123XYZ_0` na linha. Com o id, o
 cruzamento com o Studio não depende do título ficar igual.
 

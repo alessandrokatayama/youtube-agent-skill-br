@@ -3,6 +3,30 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.5.0 · 5 de dezembro de 2026
+
+### Novo
+
+- **`comentarios.py` (`/yt-plano`)**: baixa pelo yt-dlp os comentários dos vídeos
+  recentes (ou lê um .json, .txt ou .csv) e separa os temas pedidos ("faz sobre
+  Chernobyl", contados por assunto), as perguntas que se repetem, as correções
+  ("na verdade foi em 1755") e os golpes, inclusive perfil com o nome do canal.
+  Com `--canal`, grava `comentarios.md` na pasta do canal.
+- **`conferir.py` (`/yt-auditoria`)**: a nota do gancho e do título, gravadas no
+  `historico.md`, contra o resultado aos 7 e aos 28 dias. Diz vídeo a vídeo se a
+  faixa acertou, a correlação da nota com o resultado no canal e o que falta no
+  histórico. Com 12 vídeos e a nota separando bem, `--gravar-faixas` grava
+  faixas de gancho próprias do canal, que passam na frente das do nicho.
+- **Dublagem automática e outros idiomas** no `regras.md`: como ligar,
+  revisar e desligar, o que não é dublado, título e descrição traduzidos,
+  quando vale e quando atrapalha. Entrou no `/yt-seo` (título e descrição em
+  inglês e espanhol) e no `/yt-auditoria` (views de vários idiomas).
+
+### Mudou
+
+- O `historico.md` ganhou `nota_gancho` e `nota_titulo`, gravadas pelo
+  `/yt-roteiro` e pelo `/yt-titulo` no "publica".
+
 ## 1.4.1 · 5 de dezembro de 2026
 
 ### Corrigido

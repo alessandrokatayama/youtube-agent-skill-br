@@ -152,6 +152,36 @@ Shorts, por cima). Segundo o YouTube, o rótulo sozinho não muda recomendação
 monetização. Personagem realista feito com IA: declare. Na dúvida, declare, e
 siga a transparência que a skill de persona do canal define.
 
+## Dublagem automática e outros idiomas
+
+- **O que é:** o YouTube gera faixas de áudio dubladas por IA. Em 2026 passou a
+  valer para todos os canais, em 27 idiomas. Vídeo em português é dublado para
+  inglês (com fala expressiva, que imita o tom de quem fala) e espanhol.
+- **Vem ligada por padrão** para quem tem acesso. Para desligar, ou para revisar
+  antes de publicar: app do YouTube Studio, foto do perfil, Configurações,
+  Conteúdo, Dublagem automática ("Publicar manualmente"). No computador, as
+  dublagens ficam em Conteúdo, Idiomas, onde dá para ouvir, publicar,
+  despublicar ou apagar.
+- **Não dá para editar a dublagem.** Tradução errada se corrige mudando o idioma
+  original do vídeo, e a dublagem é refeita.
+- **O vídeo dublado aparece como "dublado automaticamente"** na descrição, e o
+  espectador escolhe o idioma ou desliga a dublagem nas preferências dele.
+- **Não é dublado:** vídeo com mais de 120 minutos, com pouca ou nenhuma fala,
+  com fala rápida demais, em idioma não reconhecido, ou com conteúdo protegido
+  por direitos autorais.
+- **Sincronia labial** ainda é experimental, para alguns canais.
+- **Título e descrição** não vêm da dublagem. Escreva a tradução em Conteúdo,
+  Idiomas, Adicionar idioma: o título traduzido por você leva a promessa e o tom,
+  e a tradução automática, quando aparece, não.
+- **Quando vale:** fala com assunto que interessa fora do Brasil (história,
+  ciência, tutorial, tecnologia, viagem). **Quando atrapalha:** humor com
+  trocadilho, assunto muito local, e persona ou apresentador cuja voz é a marca.
+- **Thumbnail com texto em português** aparece igual em todos os idiomas: para
+  um público de fora, a imagem tem de falar sozinha.
+- **Na auditoria**, as visualizações de um canal dublado somam públicos de
+  vários idiomas. Antes de comparar um vídeo com outro, veja se os dois tinham
+  dublagem, e use as Análises do Studio por país e por idioma, quando houver.
+
 ## Brasil
 
 - Horário de Brasília (UTC-3) é o padrão. O país não tem horário de verão desde
@@ -183,4 +213,6 @@ Conferidas em 5 de dezembro de 2026.
 - Rótulos de IA (maio de 2026): https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/
 - Spam, práticas enganosas e golpes: https://support.google.com/youtube/answer/2801973
 - Shorts de até 3 minutos: https://support.google.com/youtube/answer/15424877
+- Dublagem automática: https://support.google.com/youtube/answer/15569972
+- Dublagem automática para todos, em 27 idiomas (2026): https://www.indiatvnews.com/technology/news/youtube-auto-dubbing-feature-expands-to-all-users-now-supports-27-languages-2026-02-05-1029070
 - Guia do CONAR para influenciadores (junho de 2026): https://www.contabeis.com.br/artigos/77061/conar-novas-regras-para-influenciadores-e-ia-a-partir-de-1o-de-junho/

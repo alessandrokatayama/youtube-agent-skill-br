@@ -183,10 +183,19 @@ def arquivo_calibragem(nicho):
 def faixas_gancho(canal=None, nicho=None):
     """As faixas FORTE/OK do gancho para um canal ou nicho.
 
-    Ordem: a calibragem do nicho feita pelo usuário (calibragem/<nicho>.json, gravada
-    pelo calibrar.py --nicho), senão a medição que vem no pacote (regras.json)."""
+    Ordem: as faixas medidas no próprio canal (faixas.json na pasta dele, gravado pelo
+    conferir.py --gravar-faixas), a calibragem do nicho feita pelo usuário
+    (calibragem/<nicho>.json, gravada pelo calibrar.py --nicho), e a medição do pacote."""
     if canal and not nicho:
         nome = resolver(canal)
+        if nome:
+            try:
+                with open(os.path.join(pasta(nome), "faixas.json"), encoding="utf-8") as fh:
+                    g = json.load(fh)
+                return {"forte": int(g["forte"]), "ok": int(g["ok"]), "nicho": nicho_do_canal(nome)[0],
+                        "origem": f"medidas no próprio canal ({g.get('videos', '?')} vídeos, {g.get('medido_em', '?')})"}
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
         nicho = nicho_do_canal(nome)[0] if nome else None
     if nicho:
         try:
