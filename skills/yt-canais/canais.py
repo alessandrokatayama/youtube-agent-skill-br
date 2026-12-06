@@ -212,9 +212,11 @@ def faixas_gancho(canal=None, nicho=None):
     try:
         with open(os.path.join(HERE, "regras.json"), encoding="utf-8") as fh:
             g = json.load(fh).get("gancho", {})
-        f = {"forte": int(g.get("forte", 72)), "ok": int(g.get("ok", 55))}
+        # Sem o arquivo ou sem as chaves, volta o padrão brasileiro medido em
+        # 1º de dezembro de 2026 (61 vídeos, 5 canais: FORTE 40, OK 30).
+        f = {"forte": int(g.get("forte", 40)), "ok": int(g.get("ok", 30))}
     except (OSError, ValueError, TypeError):
-        f = {"forte": 72, "ok": 55}
+        f = {"forte": 40, "ok": 30}
     f.update(nicho=nicho, origem="medição geral do pacote" + (f" (o nicho {nicho} ainda não foi calibrado)" if nicho else ""))
     return f
 

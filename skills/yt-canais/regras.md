@@ -203,14 +203,20 @@ de fala, gancho de 15 segundos, virada até 0:45 e identificação de publi até
 
 ## Fontes
 
-Conferidas em 5 de dezembro de 2026.
+Conferidas em 5 de dezembro de 2026. Os links do Programa de Parcerias 2027
+foram reconferidos em 6 de dezembro de 2026; o detalhe por fonte está em
+`SOURCES.md`, na raiz do pacote.
 
 - Programa de Parcerias, requisitos: https://support.google.com/youtube/answer/72851
-- Mudanças do Programa de Parcerias em 2027: https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/
+- Mudanças do Programa de Parcerias em 2027: https://support.google.com/youtube/answer/12843009
+  (anúncio oficial do YouTube, 11 de agosto de 2026, também em
+  https://blog.google/intl/en-mena/product-updates/connect-communicate/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/)
 - Conteúdo inautêntico (julho de 2026): https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
 - Conteúdo de marca: https://support.google.com/youtube/answer/17596007
 - Declaração de conteúdo alterado ou sintético: https://support.google.com/youtube/answer/14328491
-- Rótulos de IA (maio de 2026): https://blog.youtube/news-and-events/improving-ai-labels-viewers-creators/
+- Rótulos de IA (maio de 2026): anúncio do YouTube de 27 de maio de 2026. O link
+  antigo (`blog.youtube` sem `.com`) estava quebrado e foi removido; a URL
+  canônica do blog oficial não foi confirmada nesta revisão — ver `SOURCES.md`.
 - Spam, práticas enganosas e golpes: https://support.google.com/youtube/answer/2801973
 - Shorts de até 3 minutos: https://support.google.com/youtube/answer/15424877
 - Dublagem automática: https://support.google.com/youtube/answer/15569972
