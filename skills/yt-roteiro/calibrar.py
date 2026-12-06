@@ -16,7 +16,19 @@ Duas etapas, porque só a primeira precisa de internet:
                vídeo e calcula a AUC (a chance de um gancho de vídeo bom tirar nota
                maior que um de vídeo ruim; 0,50 é cara ou coroa, 1,00 é perfeito).
 
+Ou tudo de uma vez, sem escolher canal (o mais fácil):
+
+  3. nicho     acha pela busca do YouTube os canais brasileiros do nicho (pelos termos
+               de busca do nichos.json), descarta os que não são em português, coleta,
+               mede e grava as faixas do nicho.
+  4. todos     faz o "nicho" para todos os nichos (leva algumas horas; pode parar e
+               continuar depois) e grava calibragem-todos.json, para mandar a quem
+               mantém o pacote embutir as faixas de cada nicho.
+
 Uso
+  python3 calibrar.py nicho culinaria                      # um nicho, canais achados sozinhos
+  python3 calibrar.py todos                                # todos os nichos (horas)
+  python3 calibrar.py todos --nichos culinaria,games       # só alguns
   python3 calibrar.py coletar "https://www.youtube.com/@canal1" "https://www.youtube.com/@canal2" --pasta acervo
   python3 calibrar.py medir --pasta acervo
   python3 calibrar.py medir --pasta acervo --gravar --nicho culinaria   # faixas próprias do nicho
@@ -105,22 +117,51 @@ def listar(exe, url, n):
     return nome, vids
 
 
-def cmd_coletar(a):
-    exe = ytdlp()
-    os.makedirs(a.pasta, exist_ok=True)
-    rot = os.path.join(a.pasta, "rotulos.tsv")
+PT = set("não você vocês é são também até então isso fazer do da dos das no na nos nas um uma meu minha ao à às pra "
+         "como que de o a os em para com mais seu sua esse essa quando porque".split())
+ES = set("el los las y del muy pero qué cómo usted también hoy esto esta está mi tu yo hacer".split())
+EN = set("the and of to how what is you your with for this that my in on are why".split())
+
+
+def idioma(titulos):
+    """'pt', 'es', 'en' ou '?' pelos títulos. Título traduzido pelo YouTube pode enganar: na dúvida, '?'."""
+    pt = es = en = 0
+    for t in titulos:
+        baixo = t.lower()
+        ws = re.findall(r"[a-zà-ÿ]+", baixo)
+        pt += sum(w in PT for w in ws) + 2 * len(re.findall(r"[ãõç]", baixo))
+        es += sum(w in ES for w in ws) + 2 * len(re.findall(r"[ñ¿¡]", baixo))
+        en += sum(w in EN for w in ws)
+    if pt >= 3 and pt >= 2 * (es + en):
+        return "pt"
+    if es > pt and es >= en:
+        return "es"
+    if en > pt:
+        return "en"
+    return "?"
+
+
+def coletar_canais(exe, urls, pasta, n=40, extremos=8, pular_recentes=3):
+    """Lista cada canal, descarta o que não é em português, baixa a legenda dos extremos.
+    Devolve as linhas do rotulos.tsv (e grava o arquivo)."""
+    os.makedirs(pasta, exist_ok=True)
+    rot = os.path.join(pasta, "rotulos.tsv")
     linhas = []
-    for url in a.canais:
-        nome, vids = listar(exe, url, a.n)
+    for url in urls:
+        nome, vids = listar(exe, url, n)
         if not vids:
             continue
-        vids = vids[a.pular_recentes:]                     # os mais novos ainda estão crescendo
-        if len(vids) < 2 * a.extremos:
-            print(f"{nome}: só {len(vids)} vídeos com views, preciso de {2 * a.extremos}. Pulado.", file=sys.stderr)
+        lingua = idioma([v.get("title") or "" for v in vids])
+        if lingua != "pt":
+            print(f"{nome}: os títulos não parecem português do Brasil ({lingua}). Pulado.", file=sys.stderr)
+            continue
+        vids = vids[pular_recentes:]                       # os mais novos ainda estão crescendo
+        if len(vids) < 2 * extremos:
+            print(f"{nome}: só {len(vids)} vídeos com views, preciso de {2 * extremos}. Pulado.", file=sys.stderr)
             continue
         vids.sort(key=lambda e: -e["view_count"])
-        grupos = [("bom", v) for v in vids[:a.extremos]] + [("ruim", v) for v in vids[-a.extremos:]]
-        destino = os.path.join(a.pasta, re.sub(r"[^\w-]+", "_", nome))
+        grupos = [("bom", v) for v in vids[:extremos]] + [("ruim", v) for v in vids[-extremos:]]
+        destino = os.path.join(pasta, re.sub(r"[^\w-]+", "_", nome))
         os.makedirs(destino, exist_ok=True)
         ids = [v["id"] for _, v in grupos]
         print(f"{nome}: baixando a legenda de {len(ids)} vídeos (nenhum vídeo é baixado)...", file=sys.stderr)
@@ -129,12 +170,159 @@ def cmd_coletar(a):
                        + [f"https://www.youtube.com/watch?v={i}" for i in ids])
         for g, v in grupos:
             linhas.append({"canal": nome, "id": v["id"], "views": v["view_count"], "grupo": g,
-                           "pasta": os.path.relpath(destino, a.pasta)})
+                           "pasta": os.path.relpath(destino, pasta)})
     with open(rot, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=["canal", "id", "views", "grupo", "pasta"], delimiter="\t")
         w.writeheader()
         w.writerows(linhas)
-    print(f"{len(linhas)} vídeos rotulados em {rot}. Agora: calibrar.py medir --pasta {a.pasta}", file=sys.stderr)
+    return linhas
+
+
+def cmd_coletar(a):
+    linhas = coletar_canais(ytdlp(), a.canais, a.pasta, a.n, a.extremos, a.pular_recentes)
+    print(f"{len(linhas)} vídeos rotulados em {os.path.join(a.pasta, 'rotulos.tsv')}. "
+          f"Agora: calibrar.py medir --pasta {a.pasta}", file=sys.stderr)
+
+
+# ---------- descobrir os canais de um nicho ----------
+
+def nichos():
+    sys.path.insert(0, os.path.join(HERE, "..", "yt-canais"))
+    import canais                                                        # noqa: E402
+    return canais.nichos()
+
+
+def descobrir(exe, nicho, n_canais=6, por_busca=40):
+    """Canais brasileiros do nicho pela busca do YouTube: os que mais aparecem nos termos de busca
+    do nichos.json, só vídeos longos, só títulos em português."""
+    termos = nichos().get(nicho, {}).get("busca") or []
+    por_canal = {}
+    for q in termos:
+        r = subprocess.run(exe + ["--flat-playlist", "-J", "--no-warnings", f"ytsearch{por_busca}:{q}"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        try:
+            ents = json.loads(r.stdout).get("entries") or []
+        except ValueError:
+            print(f"  a busca \"{q}\" falhou: {r.stderr.strip()[-200:]}", file=sys.stderr)
+            continue
+        for e in ents:
+            if not isinstance(e, dict) or (e.get("duration") or 0) <= 180:
+                continue                                   # Short fica de fora: o gancho medido é de vídeo longo
+            url = e.get("channel_url") or (f"https://www.youtube.com/channel/{e['channel_id']}" if e.get("channel_id") else None)
+            if not url:
+                continue
+            c = por_canal.setdefault(url, {"url": url, "nome": e.get("channel") or e.get("uploader") or url,
+                                           "vezes": 0, "views": 0, "titulos": []})
+            c["vezes"] += 1
+            c["views"] += e.get("view_count") or 0
+            c["titulos"].append(e.get("title") or "")
+    bons = [c for c in por_canal.values() if idioma(c["titulos"]) == "pt"]
+    bons.sort(key=lambda c: (-c["vezes"], -c["views"]))
+    return bons[:n_canais]
+
+
+def resumo(m, nicho, canais_usados):
+    """O que vai para quem mantém o pacote: números da medição, sem os textos dos ganchos."""
+    chaves = ("data", "videos", "canais", "auc_real_contra_ruim", "auc_bom_contra_ruim", "auc_dentro_do_canal",
+              "mediana_bons", "mediana_ruins", "faixas_sugeridas", "auc_por_canal")
+    return dict({k: m.get(k) for k in chaves}, nicho=nicho, canais_usados=canais_usados)
+
+
+def calibrar_nicho(exe, nicho, pasta, refazer=False, n_canais=6, extremos=8, gravar_faixas=True):
+    destino = os.path.join(pasta, nicho)
+    canais_usados = []
+    if refazer or not os.path.exists(os.path.join(destino, "rotulos.tsv")):
+        achados = descobrir(exe, nicho, n_canais)
+        if not achados:
+            return {"nicho": nicho, "erro": "a busca não achou canal brasileiro com vídeo longo"}
+        print(f"{nicho}: {len(achados)} canal(is): " + ", ".join(c["nome"] for c in achados), file=sys.stderr)
+        canais_usados = [c["nome"] for c in achados]
+        coletar_canais(exe, [c["url"] for c in achados], destino, extremos=extremos)
+    else:
+        print(f"{nicho}: já coletado em {destino} (use --refazer para coletar de novo)", file=sys.stderr)
+    itens = carregar_acervo(argparse.Namespace(de_json=None, tsv=None, pasta=destino, segundos=15))
+    if len(itens) < 8:
+        return {"nicho": nicho, "erro": f"só {len(itens)} ganchos legíveis"}
+    m = medir(itens)
+    r = resumo(m, nicho, canais_usados or sorted({i["canal"] for i in itens}))
+    r["gravado"] = False
+    if gravar_faixas and m["videos"] >= 60 and m["faixas_sugeridas"]:
+        r["gravado"] = gravar(m, nicho)
+    with open(os.path.join(destino, "resumo.json"), "w", encoding="utf-8") as fh:
+        json.dump(r, fh, indent=1, ensure_ascii=False)
+    return r
+
+
+def linha_resumo(r):
+    if r.get("erro"):
+        return f"  {r['nicho']:<24} ERRO: {r['erro']}"
+    f = r.get("faixas_sugeridas") or {}
+    faixas = f"OK {f['ok']}, FORTE {f['forte']}" if f else "sem faixas"
+    auc = r.get("auc_real_contra_ruim")
+    dentro = r.get("auc_dentro_do_canal")
+    return (f"  {r['nicho']:<24} {r['videos']:>3} vídeos  {r['canais']:>2} canais  AUC {auc if auc is not None else '-':<5} "
+            f"dentro {dentro if dentro is not None else '-':<5}  {faixas}" + ("  (gravado)" if r.get("gravado") else ""))
+
+
+def cmd_nicho(a):
+    if a.nicho not in nichos():
+        print(f"nicho desconhecido: {a.nicho}. Veja: canais.py nichos", file=sys.stderr)
+        sys.exit(2)
+    r = calibrar_nicho(ytdlp(), a.nicho, a.pasta, a.refazer, a.canais_por_nicho)
+    print(linha_resumo(r))
+
+
+def cmd_todos(a):
+    exe = ytdlp()
+    alvo = [n for n, d in nichos().items() if d.get("busca")]
+    if a.nichos:
+        pedidos = [x.strip() for x in a.nichos.split(",") if x.strip()]
+        alvo = [n for n in pedidos if n in alvo]
+    os.makedirs(a.pasta, exist_ok=True)
+    saida = os.path.join(a.pasta, "calibragem-todos.json")
+    feitos = {}
+    if os.path.exists(saida) and not a.refazer:
+        with open(saida, encoding="utf-8") as fh:
+            feitos = {r["nicho"]: r for r in json.load(fh).get("nichos", [])}
+    for k, n in enumerate(alvo, 1):
+        if n in feitos and not feitos[n].get("erro") and not a.refazer:
+            print(f"[{k}/{len(alvo)}] {n}: já medido, pulando", file=sys.stderr)
+            continue
+        print(f"\n[{k}/{len(alvo)}] {n}", file=sys.stderr)
+        try:
+            feitos[n] = calibrar_nicho(exe, n, a.pasta, a.refazer, a.canais_por_nicho)
+        except Exception as e:                                           # um nicho com erro não para os outros
+            feitos[n] = {"nicho": n, "erro": str(e)[:200]}
+        with open(saida, "w", encoding="utf-8") as fh:                   # grava a cada nicho: dá para parar e seguir
+            json.dump({"data": date.today().isoformat(), "nichos": list(feitos.values())}, fh, indent=1,
+                      ensure_ascii=False)
+    print("\n  CALIBRAGEM POR NICHO")
+    for n in alvo:
+        if n in feitos:
+            print(linha_resumo(feitos[n]))
+    print(f"\n  Mande o arquivo {saida} para embutir as faixas no pacote (calibrar.py embutir).")
+
+
+def cmd_embutir(a):
+    """Quem mantém o pacote: põe no nichos.json as faixas medidas de cada nicho que passou no critério."""
+    with open(a.arquivo, encoding="utf-8-sig") as fh:
+        rs = json.load(fh).get("nichos", [])
+    caminho = os.path.join(HERE, "..", "yt-canais", "nichos.json")
+    with open(caminho, encoding="utf-8") as fh:
+        d = json.load(fh)
+    for r in rs:
+        n, f = r.get("nicho"), r.get("faixas_sugeridas")
+        ok = (n in d["nichos"] and f and (r.get("videos") or 0) >= 60
+              and (r.get("auc_real_contra_ruim") or 0) >= 0.75)
+        print(linha_resumo(r) + ("  -> EMBUTIDO" if ok else "  -> fora (critério: 60 vídeos e AUC 0,75)"))
+        if ok:
+            d["nichos"][n]["faixas"] = {"ok": f["ok"], "forte": f["forte"], "medido_em": r.get("data"),
+                                        "videos": r["videos"], "canais": r.get("canais"),
+                                        "auc_real_contra_ruim": r.get("auc_real_contra_ruim"),
+                                        "auc_dentro_do_canal": r.get("auc_dentro_do_canal")}
+    with open(caminho, "w", encoding="utf-8") as fh:
+        json.dump(d, fh, indent=1, ensure_ascii=False)
+        fh.write("\n")
 
 
 # ---------- medir ----------
@@ -408,6 +596,21 @@ def main():
     s.add_argument("--extremos", type=int, default=8, help="quantos dos mais e dos menos vistos (padrão 8)")
     s.add_argument("--pular-recentes", type=int, default=3, help="ignora os N mais novos (padrão 3)")
     s.set_defaults(fn=cmd_coletar)
+    s = sub.add_parser("nicho", help="acha os canais do nicho pela busca, coleta, mede e grava (usa yt-dlp)")
+    s.add_argument("nicho", help="chave do nicho (canais.py nichos)")
+    s.add_argument("--pasta", default="acervo")
+    s.add_argument("--canais-por-nicho", type=int, default=6)
+    s.add_argument("--refazer", action="store_true", help="coleta de novo mesmo se já houver acervo")
+    s.set_defaults(fn=cmd_nicho)
+    s = sub.add_parser("todos", help="calibra todos os nichos (horas; pode parar e continuar)")
+    s.add_argument("--pasta", default="acervo")
+    s.add_argument("--nichos", help="só estes, separados por vírgula")
+    s.add_argument("--canais-por-nicho", type=int, default=6)
+    s.add_argument("--refazer", action="store_true")
+    s.set_defaults(fn=cmd_todos)
+    s = sub.add_parser("embutir", help="(quem mantém o pacote) põe as faixas do calibragem-todos.json no nichos.json")
+    s.add_argument("arquivo")
+    s.set_defaults(fn=cmd_embutir)
     s = sub.add_parser("medir", help="calcula a AUC e sugere as faixas (offline)")
     s.add_argument("--pasta", help="a pasta criada pelo coletar")
     s.add_argument("--tsv", help="acervo feito à mão: colunas canal, grupo (bom/ruim), gancho")

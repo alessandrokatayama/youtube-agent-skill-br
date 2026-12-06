@@ -304,7 +304,9 @@ def analisar(canal, coms, titulos=None):
     pedidos = [c for c in limpos if PEDIDO.search(c["texto"])]
     perguntas = [c for c in limpos if c not in pedidos and PERGUNTA.search(c["texto"])]
     correcoes = [c for c in limpos if c not in pedidos and CORRECAO.search(c["texto"])]
-    return {"canal": canal, "total": len(coms), "do_canal": len(coms) - len(raiz),
+    pt = sum(1 for c in raiz if re.search(r"\b(?:não|nao|você|voce|muito|que|de|é|uma|isso|pra)\b", c["texto"], re.I))
+    lingua_ok = not raiz or pt >= 0.5 * len(raiz)
+    return {"canal": canal, "total": len(coms), "do_canal": len(coms) - len(raiz), "portugues": lingua_ok,
             "videos": len({c["video"] for c in coms if c["video"]}),
             "temas": temas(pedidos, TITULOS if titulos is None else titulos),
             "citados": citados([c for c in limpos if c not in pedidos], TITULOS if titulos is None else titulos), "pedidos": agrupar(pedidos), "perguntas": agrupar(perguntas),
@@ -323,6 +325,9 @@ def cortar(t, n=110):
 def render(a, out=sys.stdout):
     print(f"\n  COMENTÁRIOS  ·  {a['total']} lidos em {a['videos'] or '?'} vídeo(s)"
           + (f"  ·  canal {a['canal']}" if a["canal"] else ""), file=out)
+    if not a.get("portugues", True):
+        print("\n  ATENÇÃO  a maioria dos comentários não parece português do Brasil: este pacote lê comentários "
+              "em português, e os temas e as perguntas abaixo podem estar incompletos.", file=out)
     print("\n  TEMAS PEDIDOS  (o assunto dentro de um pedido; \"já tem vídeo\" quando o canal já fez)", file=out)
     if not a["temas"]:
         print("    nenhum tema pedido com nome.", file=out)

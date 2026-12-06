@@ -28,6 +28,9 @@ realmente tem esta semana**, e **o que já está meio pronto**.
 
 ## Antes de escrever
 
+0. Se o usuário tem mais de um canal, rode `python3 ../yt-canais/painel.py
+   --atualizar` e comece pelo canal com a ação mais urgente ("Atrasado",
+   "Caindo"). O plano respeita o ritmo que o painel mostra.
 1. Leia `{pasta do canal}/voz.md` (horas por semana, dia que funciona, se faz
    Shorts), `{pasta do canal}/historico.md` (perguntas que se repetiram nos
    comentários, o que já saiu) e `{pasta do canal}/swipe.md`, se existirem.

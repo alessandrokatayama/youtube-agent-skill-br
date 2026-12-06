@@ -147,6 +147,11 @@ python3 calibrar.py medir --pasta acervo --saida calibragem.json
 python3 calibrar.py medir --pasta acervo --gravar --nicho culinaria   # o nicho do canal
 ```
 
+O jeito mais fácil é `python3 calibrar.py nicho <nicho>`: ele acha sozinho, pela
+busca do YouTube, canais brasileiros do nicho, descarta os que não estão em
+português, coleta, mede e grava. `python3 calibrar.py todos` faz isso para os 25
+nichos e grava um resumo para embutir no pacote.
+
 O `--gravar` guarda as faixas em `~/.claude/youtube-br/calibragem/<nicho>.json`,
 fora do pacote, para sobreviver às atualizações. Todo canal daquele nicho passa
 a usar essas faixas no `gancho.py --canal` e no `batidas.py --canal`. Escolha

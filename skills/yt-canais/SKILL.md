@@ -26,6 +26,7 @@ python3 canais.py criar cozinha-da-bia --nicho "receitas de bolo"   # o nicho sa
 python3 canais.py definir lia --nicho tecnologia   # muda nicho, tipo, persona, fuso, ppm ou @
 python3 canais.py nichos              # os nichos conhecidos
 python3 canais.py nicho               # cuidados, provas, formatos e faixas do nicho do canal ativo
+python3 painel.py --atualizar --abrir # todos os canais numa página, com "o que fazer agora"
 python3 canais.py usar lia
 python3 canais.py ativo
 python3 canais.py pasta cozinha-da-bia
@@ -114,6 +115,21 @@ Quando `canal.json` tem `tipo: persona`:
   profissional.
 - **Publi da persona é publi.** O guia do CONAR vale para avatar e personagem
   virtual do mesmo jeito.
+
+## O painel
+
+Quando o usuário perguntar "como estão os meus canais", "qual canal está indo
+mal" ou "o que eu faço essa semana", rode `python3 painel.py --atualizar` (nesta
+pasta). Ele baixa os dados públicos de cada canal com `@` e grava uma página com
+todos, e imprime uma linha "o que fazer agora" por canal: comece a resposta por
+essas linhas. Canal sem `@`, sem nicho ou com o `voz.md` ainda no modelo aparece
+com o passo que falta.
+
+## Só português do Brasil
+
+O pacote é para canais em português do Brasil. Se o usuário cadastrar ou
+auditar um canal em outro idioma, diga que os números valem, mas a leitura de
+gancho, título, comentários e golpes não.
 
 ## O nicho do canal
 

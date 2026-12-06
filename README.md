@@ -10,13 +10,17 @@ como um par, transformam a transcrição numa lista de cortes, leem a retenção
 exportada do Studio, acham os Shorts dentro do vídeo longo, escrevem capítulos
 que aparecem de verdade, conferem a descrição e a identificação de publi,
 respondem comentários, planejam a semana e tiram a "cara de ChatGPT" do texto.
-Funciona em qualquer nicho, com um ou vários canais ao mesmo tempo.
+Funciona em qualquer nicho, com um ou vários canais ao mesmo tempo, **para
+canais em português do Brasil**: as regras que leem gancho, título, pedido e
+golpe foram escritas para o jeito brasileiro de falar, e as ferramentas avisam
+quando um canal não está em português em vez de analisar errado.
 
 Grátis, licença MIT, sem cadastro, sem chave de API, nada para conectar. E
 nada é publicado sem você.
 
 **Para quem é:** criador de conteúdo de qualquer assunto (culinária, finanças,
-games, beleza, fitness, educação, futebol, religião, pets...), editor, agência,
+games, beleza, fitness, educação, futebol, crimes reais, cortes de podcast,
+agro, religião, pets...), editor, agência,
 empresa com canal, canal temático ou de fã, e quem cria personagem ou
 apresentador virtual com IA.
 
@@ -34,7 +38,8 @@ python3 canais.py nicho
 - **Os cuidados do seu assunto** entram em toda skill que escreve ou audita:
   finanças e a CVM, saúde e a política de desinformação médica, canal infantil
   e o "feito para crianças", futebol e os direitos de transmissão, beleza e a
-  Anvisa, react e o conteúdo reutilizado. São 19 nichos em
+  Anvisa, react e o conteúdo reutilizado, crimes reais e o ECA, cortes de
+  podcast e a autorização do dono, agro e o receituário agronômico. São 25 nichos em
   [`nichos.json`](skills/yt-canais/nichos.json); assunto que não está lá fica
   como `outro`, com as regras gerais, e funciona do mesmo jeito.
 - **As 22 fórmulas de gancho trazem exemplos em nichos diferentes** (um bolo,
@@ -45,6 +50,62 @@ python3 canais.py nicho
 - **O que manda é o seu canal**: o `resultado.py` lê a exportação do seu Studio
   e diz quais fórmulas funcionam com o seu público. Isso vale mais que qualquer
   sugestão do nicho.
+
+## Do zero ao primeiro vídeo
+
+Para quem vai criar um canal novo, nesta ordem (no Windows, `python` no lugar
+de `python3`; e o `@` do canal sempre entre aspas no PowerShell):
+
+1. **Instale e confira.** Baixe o pacote, instale o yt-dlp e o Pillow e rode a
+   verificação:
+   ```bash
+   python3 -m pip install yt-dlp pillow
+   python3 verificar.py
+   ```
+2. **Cadastre o canal com o assunto, com as suas palavras.**
+   ```bash
+   python3 skills/yt-canais/canais.py criar bolo-da-bia --nicho "receitas de bolo" --arroba "@bolodabia"
+   python3 skills/yt-canais/canais.py nicho bolo-da-bia
+   ```
+   O segundo comando mostra os cuidados do nicho, o que conta como prova, os
+   formatos e as fórmulas de gancho que costumam combinar.
+3. **Escreva a voz do canal.** Peça ao Claude: "preenche o voz.md do
+   bolo-da-bia" (`/yt-canais`), ou mande três vídeos parecidos com o que você
+   quer.
+4. **Estude o nicho.** Audite dois ou três canais de referência
+   (`resultado.py --coletar "@canal"`, `thumb.py --json canal-publico.json
+   --baixar` e `comentarios.py --coletar "@canal"`) e peça ao Claude o
+   `/yt-viral` para montar o swipe dos destaques.
+5. **Primeiro vídeo.** `/yt-plano` para a semana, `/yt-roteiro` (gancho e
+   roteiro), `/yt-titulo` (título e thumbnail), `/yt-seo` (descrição) e
+   `/yt-capitulos`. No "publica", a skill grava a linha no `historico.md` com as
+   notas; depois do upload, acrescente o id do vídeo.
+
+## Toda semana
+
+1. `python3 skills/yt-canais/painel.py --atualizar --abrir`: a página com todos
+   os seus canais e uma linha "o que fazer agora" em cada um.
+2. Aos 7 e aos 28 dias de cada vídeo: `conferir.py` com o `canal-publico.json`
+   (ou a exportação do Studio) e o `--canal`. Diz se a nota acertou no seu canal.
+3. Uma vez por semana: `comentarios.py --coletar "@seu-canal" --canal seu-canal`
+   para os temas pedidos e os golpes.
+4. Com 10 vídeos ou mais, exporte o Studio e rode `resultado.py` e a
+   `/yt-retencao`: os números do Studio (CTR, retenção) valem mais que os
+   públicos.
+
+## O painel dos seus canais
+
+```bash
+python3 skills/yt-canais/painel.py --atualizar --abrir
+```
+
+Grava `painel.html` na pasta dos canais e abre no navegador. Para cada canal:
+nicho, vídeos, mediana de visualizações (longos e Shorts separados), há quantos
+dias saiu o último vídeo, tendência, alcance ou conteúdo, se a nota do gancho
+acerta no canal, os melhores e os piores vídeos, os temas pedidos nos
+comentários, os cuidados do nicho e **o que fazer agora**. O `--atualizar` baixa
+os dados públicos de cada canal com `@` (yt-dlp); sem ele, usa o que já foi
+baixado. É um arquivo no seu computador: nada é enviado.
 
 ## Comece aqui em 5 minutos
 
@@ -199,6 +260,8 @@ python3 skills/yt-auditoria/resultado.py "Dados da tabela.csv"      # o que func
 python3 skills/yt-titulo/titulo.py --titulo "..." --thumb "..."     # título e thumbnail como um par
 python3 skills/yt-titulo/thumb.py pasta-de-thumbnails/              # no tamanho do feed, e as repetidas
 python3 verificar.py                                                # o que falta instalar ou configurar
+python3 skills/yt-canais/painel.py --atualizar --abrir              # todos os seus canais numa página
+python3 skills/yt-roteiro/calibrar.py todos                         # calibra a nota do gancho nos 25 nichos
 python3 skills/yt-plano/comentarios.py --coletar "@canal"           # temas pedidos, perguntas, correções, golpes
 python3 skills/yt-auditoria/conferir.py dados.csv --canal lia       # a nota de antes contra o resultado de depois
 python3 skills/yt-edicao/cortes.py transcricao.srt                  # lista de cortes
@@ -389,10 +452,31 @@ grava faixas de gancho próprias do canal.
 ## Calibrar a nota do gancho no seu nicho
 
 A primeira medição brasileira usou canais de tecnologia, ciência e notícias, e
-é ela que vale até você medir o seu assunto. O `calibrar.py` mede de novo no
-seu nicho, na sua máquina, do mesmo jeito que o
-autor original fez em inglês: os primeiros 15 segundos da legenda automática dos vídeos mais vistos e
-dos menos vistos de cada canal.
+é ela que vale até o seu nicho ser medido. O `calibrar.py` mede de novo, na sua
+máquina, do mesmo jeito que o autor original fez em inglês: os primeiros 15
+segundos da legenda automática dos vídeos mais vistos e dos menos vistos de
+cada canal.
+
+**O jeito fácil: um comando, sem escolher canal.** O `nicho` acha pela busca do
+YouTube os canais brasileiros do nicho (pelos termos de busca do
+`nichos.json`), descarta Shorts e canais que não estão em português, baixa as
+legendas, mede e grava. O `todos` faz isso para os 25 nichos (algumas horas;
+pode parar e rodar de novo, que ele continua de onde parou) e grava
+`acervo/calibragem-todos.json`. Mande esse arquivo para quem mantém o pacote: as
+faixas de cada nicho que passarem no critério (60 vídeos e AUC de 0,75) entram
+no pacote para todo mundo.
+
+```bash
+python3 -m pip install yt-dlp
+python3 skills/yt-roteiro/calibrar.py nicho culinaria
+python3 skills/yt-roteiro/calibrar.py todos
+```
+
+A ordem das faixas que o `gancho.py --canal` usa: as medidas no próprio canal
+(`conferir.py --gravar-faixas`), as do nicho que você calibrou, as do nicho que
+vêm no pacote e, por último, a medição geral.
+
+**O jeito manual**, com os canais que você escolher:
 
 ```bash
 python3 -m pip install yt-dlp
@@ -527,7 +611,7 @@ direitos autorais, na dúvida, consulte um advogado.
 
 ## Testes
 
-São mais de 520 testes automáticos, que rodam no GitHub a cada envio, em Linux
+São mais de 550 testes automáticos, que rodam no GitHub a cada envio, em Linux
 e Windows e em várias versões do Python. O macOS roda num teste separado e
 opcional, porque as máquinas macOS gratuitas do GitHub às vezes não ficam
 disponíveis, e isso não é motivo para marcar o projeto como quebrado. Eles rodam cada exemplo da pasta
@@ -591,7 +675,8 @@ skills/yt-humano/cliches.json        o léxico, com o bloco de vícios de canal
 skills/yt-humano/humanizar.py        as três passadas de limpeza
 skills/yt-humano/detectar.py         o painel de cinco critérios do texto
 skills/yt-canais/canais.py           cria, lista, troca e importa os canais, e guarda o nicho de cada um
-skills/yt-canais/nichos.json         os cuidados, provas, formatos e ganchos de cada nicho
+skills/yt-canais/nichos.json         os 25 nichos: cuidados, provas, formatos, ganchos, termos de busca e faixas
+skills/yt-canais/painel.py           a página com todos os seus canais e o que fazer em cada um
 skills/yt-canais/voz.md              modelo do perfil de voz, copiado para cada canal
 skills/yt-canais/regras.md           as regras de plataforma e de publicidade, com data de revisão
 skills/yt-canais/regras.json         os números que os scripts usam
@@ -617,6 +702,16 @@ funcionam e os scripts ficam de fora.
 
 **Ele publica no meu canal?**
 Não. Ele escreve, revisa e planeja. Você publica.
+
+**Serve para canal em inglês ou espanhol?**
+Não. O pacote é feito para canais em português do Brasil. Os números
+(visualizações, tendência, constância) funcionam em qualquer canal, mas a
+leitura de gancho, título, comentários e golpes não, e as ferramentas avisam
+quando o canal não parece português.
+
+**Como vejo como os meus canais estão indo?**
+`python3 skills/yt-canais/painel.py --atualizar --abrir`. Veja "O painel dos
+seus canais".
 
 **Preciso do pacote original instalado?**
 Não. Este pacote é independente. Os dois podem conviver.

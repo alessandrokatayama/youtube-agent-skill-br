@@ -436,6 +436,15 @@ def analisar(videos, historico=({}, {}), hoje=None):
         return out
 
     com_gancho = [v for v in videos if v["formula_gancho"]]
+    try:
+        from calibrar import idioma                                      # noqa: E402
+        lingua = idioma([v["titulo"] for v in videos]) if len(videos) >= 3 else "pt"
+    except Exception:                                                    # pragma: no cover
+        lingua = "pt"
+    if lingua != "pt":
+        avisos.append("os títulos não parecem português do Brasil: este pacote é feito para canais brasileiros, "
+                      "e as fórmulas e os traços do título não valem aqui (os números, sim). Se o canal usa "
+                      "títulos traduzidos, exporte com o Studio em português.")
     em_serie = sum(1 for v in videos if v.get("serie"))
     if videos and em_serie >= 0.5 * len(videos):
         avisos.append(f"{em_serie} de {len(videos)} títulos têm prefixo de série (\"NOME: promessa\"): a fórmula "

@@ -38,6 +38,11 @@
     "o-relogio",
     "a-lista",
     "o-impossivel"
+   ],
+   "busca": [
+    "receita fácil",
+    "como fazer bolo caseiro",
+    "receita de almoço simples"
    ]
   },
   "financas": {
@@ -76,6 +81,11 @@
     "o-recibo",
     "o-bastidor",
     "o-prazo"
+   ],
+   "busca": [
+    "educação financeira",
+    "como investir dinheiro",
+    "sair das dívidas"
    ]
   },
   "saude-fitness": {
@@ -116,6 +126,11 @@
     "eu-testei",
     "falando-com-voce",
     "a-pergunta"
+   ],
+   "busca": [
+    "treino em casa",
+    "como emagrecer com saúde",
+    "musculação iniciante"
    ]
   },
   "beleza-moda": {
@@ -152,6 +167,11 @@
     "o-erro",
     "a-revelacao",
     "o-superlativo"
+   ],
+   "busca": [
+    "maquiagem tutorial",
+    "skincare rotina",
+    "cabelo cacheado finalização"
    ]
   },
   "games": {
@@ -191,6 +211,11 @@
     "o-prazo",
     "a-lista",
     "o-impossivel"
+   ],
+   "busca": [
+    "gameplay português",
+    "minecraft português",
+    "free fire dicas"
    ]
   },
   "educacao": {
@@ -231,6 +256,11 @@
     "a-pergunta",
     "falando-com-voce",
     "a-lista"
+   ],
+   "busca": [
+    "aula enem",
+    "matemática para concurso",
+    "redação nota mil"
    ]
   },
   "tecnologia": {
@@ -268,6 +298,11 @@
     "o-bastidor",
     "a-combinacao",
     "o-prazo"
+   ],
+   "busca": [
+    "review celular",
+    "inteligência artificial tutorial",
+    "dicas de computador"
    ]
   },
   "viagem": {
@@ -304,6 +339,11 @@
     "o-superlativo",
     "o-impossivel",
     "antes-e-depois"
+   ],
+   "busca": [
+    "vlog de viagem",
+    "quanto custa viajar",
+    "roteiro de viagem brasil"
    ]
   },
   "esporte": {
@@ -343,6 +383,11 @@
     "a-estatistica",
     "contra-a-corrente",
     "a-comparacao"
+   ],
+   "busca": [
+    "análise tática futebol",
+    "notícias do futebol",
+    "história do futebol"
    ]
   },
   "entretenimento": {
@@ -382,6 +427,11 @@
     "contra-a-corrente",
     "a-revelacao",
     "a-lista"
+   ],
+   "busca": [
+    "react filme",
+    "curiosidades séries",
+    "humor esquete"
    ]
   },
   "noticias-politica": {
@@ -418,6 +468,11 @@
     "o-bastidor",
     "a-estatistica",
     "o-recibo"
+   ],
+   "busca": [
+    "notícias do dia brasil",
+    "entenda o caso política",
+    "economia explicada"
    ]
   },
   "infantil-familia": {
@@ -456,6 +511,11 @@
     "a-lista",
     "eu-testei",
     "a-pergunta"
+   ],
+   "busca": [
+    "maternidade dicas",
+    "rotina com bebê",
+    "brincadeiras para crianças"
    ]
   },
   "negocios-marketing": {
@@ -493,6 +553,11 @@
     "o-raio-x",
     "o-bastidor",
     "o-erro"
+   ],
+   "busca": [
+    "como abrir um negócio",
+    "marketing digital para pequenos negócios",
+    "empreendedorismo"
    ]
   },
   "religiao": {
@@ -529,6 +594,11 @@
     "a-origem",
     "falando-com-voce",
     "a-revelacao"
+   ],
+   "busca": [
+    "pregação",
+    "estudo bíblico",
+    "oração da manhã"
    ]
   },
   "pets": {
@@ -563,6 +633,11 @@
     "o-erro",
     "eu-testei",
     "antes-e-depois"
+   ],
+   "busca": [
+    "adestramento de cachorro",
+    "comportamento de gatos",
+    "cuidados com pets"
    ]
   },
   "casa-diy": {
@@ -597,6 +672,11 @@
     "o-aviso",
     "o-recibo",
     "o-impossivel"
+   ],
+   "busca": [
+    "reforma barata",
+    "decoração de casa",
+    "faça você mesmo"
    ]
   },
   "carros": {
@@ -631,6 +711,11 @@
     "o-aviso",
     "eu-testei",
     "o-recibo"
+   ],
+   "busca": [
+    "avaliação de carro",
+    "mecânica automotiva",
+    "carro usado vale a pena"
    ]
   },
   "musica": {
@@ -666,6 +751,11 @@
     "a-revelacao",
     "o-raio-x",
     "o-relogio"
+   ],
+   "busca": [
+    "aula de violão",
+    "cover acústico",
+    "como cantar melhor"
    ]
   },
   "ciencia": {
@@ -701,6 +791,269 @@
     "o-bastidor",
     "a-origem",
     "contra-a-corrente"
+   ],
+   "busca": [
+    "documentário história",
+    "curiosidades ciência",
+    "história do mundo"
+   ]
+  },
+  "crimes-reais": {
+   "nome": "Crimes reais e casos policiais",
+   "sinonimos": [
+    "true crime",
+    "crimes reais",
+    "crime real",
+    "casos reais",
+    "caso policial",
+    "casos policiais",
+    "investigação",
+    "serial killer",
+    "assassino em série",
+    "crimes",
+    "desaparecimento"
+   ],
+   "cuidados": [
+    "Vítimas e famílias são pessoas reais: nada de detalhe que só choca, e cuidado com nome e foto de quem não é figura pública.",
+    "Criança ou adolescente envolvido, como vítima ou como autor, não tem nome, foto ou dado que identifique (ECA).",
+    "Caso sem condenação definitiva fala em suspeito ou acusado. Afirmar culpa sem decisão da Justiça é risco de processo por calúnia e difamação.",
+    "Imagem real de cena de crime, corpo ou ferimento entra na política de violência gráfica do YouTube: restrição de idade, anúncio limitado ou remoção. Glorificar criminoso é removido.",
+    "Canal de casos feito em série com IA é o alvo da regra de conteúdo inautêntico: cada caso precisa de pesquisa e fonte reais."
+   ],
+   "provas": "o processo, a reportagem ou o documento oficial citado com fonte e data",
+   "formatos": [
+    "o caso do começo ao fim",
+    "linha do tempo",
+    "o que a investigação errou",
+    "o caso que ninguém resolveu",
+    "a pista que mudou tudo"
+   ],
+   "ganchos": [
+    "a-cena",
+    "o-bastidor",
+    "a-pergunta",
+    "o-raio-x",
+    "o-recibo"
+   ],
+   "busca": [
+    "caso real crime documentário",
+    "true crime brasil caso",
+    "caso policial que chocou o brasil"
+   ]
+  },
+  "cortes-podcast": {
+   "nome": "Cortes de podcast e entrevistas",
+   "sinonimos": [
+    "cortes",
+    "corte de podcast",
+    "cortes de podcast",
+    "podcast",
+    "videocast",
+    "entrevista",
+    "entrevistas",
+    "talk show"
+   ],
+   "cuidados": [
+    "Corte de vídeo de outro canal precisa de autorização do dono. Muitos podcasts têm programa oficial de cortes, com regras próprias: siga as regras do programa.",
+    "Corte sem transformação (só o trecho, sem contexto nem edição própria) é conteúdo reutilizado e não monetiza; vários canais iguais cortando o mesmo episódio pioram isso.",
+    "Título e thumbnail não podem tirar a fala de contexto: frase que muda de sentido sem o resto é clickbait enganoso e pode ser difamação.",
+    "O rosto do convidado na thumbnail é a imagem dele: sem autorização do programa, não use."
+   ],
+   "provas": "o link do episódio completo na descrição, com o minuto do trecho",
+   "formatos": [
+    "o melhor momento do episódio",
+    "a pergunta que travou o convidado",
+    "a resposta que ninguém esperava",
+    "série de cortes do mesmo convidado"
+   ],
+   "ganchos": [
+    "a-revelacao",
+    "contra-a-corrente",
+    "a-pergunta",
+    "o-bastidor"
+   ],
+   "busca": [
+    "cortes podcast",
+    "corte podcast entrevista",
+    "melhores momentos podcast"
+   ]
+  },
+  "agro": {
+   "nome": "Agro, roça e vida no campo",
+   "sinonimos": [
+    "agro",
+    "agronegócio",
+    "agronegocio",
+    "roça",
+    "roca",
+    "fazenda",
+    "sítio",
+    "sitio",
+    "pecuária",
+    "pecuaria",
+    "gado",
+    "plantação",
+    "plantacao",
+    "horta",
+    "trator",
+    "agricultura",
+    "vida no campo"
+   ],
+   "cuidados": [
+    "Indicar agrotóxico e dose é receituário agronômico, que exige engenheiro agrônomo. Mostre o que você usa e diga que a recomendação é de um profissional.",
+    "Animal sofrendo como entretenimento é removido; manejo, abate e castração pedem contexto e às vezes restrição de idade.",
+    "Insumo, máquina ou semente recebidos de marca são publi.",
+    "Venda de animal ou de produto no comentário atrai golpista se passando pelo canal: avise que o canal não vende por WhatsApp de terceiros."
+   ],
+   "provas": "a lavoura ou o animal filmados de verdade, a nota da compra, a produção medida",
+   "formatos": [
+    "um dia na fazenda",
+    "quanto custa produzir",
+    "antes e depois da colheita",
+    "máquina testada na lida",
+    "erro que dá prejuízo"
+   ],
+   "ganchos": [
+    "eu-testei",
+    "o-recibo",
+    "antes-e-depois",
+    "o-erro",
+    "a-cena"
+   ],
+   "busca": [
+    "vida na roça",
+    "fazenda gado",
+    "agro brasil produtor rural"
+   ]
+  },
+  "desenvolvimento-pessoal": {
+   "nome": "Desenvolvimento pessoal, motivação e produtividade",
+   "sinonimos": [
+    "desenvolvimento pessoal",
+    "motivação",
+    "motivacao",
+    "autoajuda",
+    "produtividade",
+    "hábitos",
+    "habitos",
+    "mentalidade",
+    "disciplina",
+    "inteligência emocional",
+    "foco",
+    "rotina"
+   ],
+   "cuidados": [
+    "Não faça diagnóstico (ansiedade, depressão, TDAH): isso é de profissional de saúde, e conteúdo que contraria a orientação de saúde entra na política de desinformação médica.",
+    "Psicólogo é título protegido: só use quem tem registro no conselho. Coach não é psicólogo e não deve se apresentar como tal.",
+    "Promessa de mudar de vida ou de ganhar dinheiro em tantos dias é publicidade enganosa.",
+    "Persona de IA não pode se apresentar como terapeuta ou especialista em saúde mental (ver regras.md)."
+   ],
+   "provas": "a rotina filmada de verdade, o resultado com data, o estudo citado com fonte",
+   "formatos": [
+    "testei por trinta dias",
+    "o hábito que mudou a rotina",
+    "mito contra estudo",
+    "rotina real de uma semana",
+    "o erro de quem tenta mudar tudo"
+   ],
+   "ganchos": [
+    "eu-testei",
+    "contra-a-corrente",
+    "o-erro",
+    "falando-com-voce",
+    "antes-e-depois"
+   ],
+   "busca": [
+    "como ter disciplina",
+    "produtividade rotina",
+    "desenvolvimento pessoal hábitos"
+   ]
+  },
+  "relacionamentos": {
+   "nome": "Relacionamentos, namoro e família",
+   "sinonimos": [
+    "relacionamento",
+    "relacionamentos",
+    "namoro",
+    "casamento",
+    "paquera",
+    "conquista",
+    "separação",
+    "separacao",
+    "divórcio",
+    "divorcio",
+    "amor",
+    "casal"
+   ],
+   "cuidados": [
+    "Conteúdo que ataca mulheres, homens ou qualquer grupo como inferior entra na política de discurso de ódio e assédio. Opinião sobre comportamento é diferente de desumanizar.",
+    "Violência no relacionamento não é tema de conselho: não normalize, e indique a Central de Atendimento à Mulher e a delegacia.",
+    "Expor ex, parceiro ou terceiros sem consentimento (print de conversa, nome, foto) é risco de processo e entra na política de assédio.",
+    "Terapia de casal é de profissional: não se apresente como terapeuta sem ser."
+   ],
+   "provas": "a história contada com autorização de quem viveu, o estudo citado com fonte",
+   "formatos": [
+    "pergunta do público respondida",
+    "sinais de que",
+    "o erro que acaba o namoro",
+    "história real com autorização",
+    "os dois lados"
+   ],
+   "ganchos": [
+    "falando-com-voce",
+    "a-pergunta",
+    "o-erro",
+    "a-lista",
+    "contra-a-corrente"
+   ],
+   "busca": [
+    "relacionamento conselhos",
+    "namoro dicas casal",
+    "sinais de relacionamento"
+   ]
+  },
+  "esoterismo": {
+   "nome": "Astrologia, tarô e esoterismo",
+   "sinonimos": [
+    "astrologia",
+    "tarô",
+    "taro",
+    "tarot",
+    "signos",
+    "signo",
+    "horóscopo",
+    "horoscopo",
+    "esoterismo",
+    "numerologia",
+    "mapa astral",
+    "baralho cigano",
+    "oráculo"
+   ],
+   "cuidados": [
+    "Previsão sobre doença, cura, morte ou tratamento entra na política de desinformação médica.",
+    "Trabalho pago com promessa de resultado (amarração, volta da pessoa amada, prosperidade garantida) é golpe pela política do YouTube e pode ser estelionato.",
+    "Leitura particular paga é o golpe mais comum nos comentários desse nicho: perfis se passam pelo canal oferecendo consulta por WhatsApp. Avise que o canal não atende assim.",
+    "Apresente como crença e tradição, não como fato comprovado."
+   ],
+   "provas": "a tiragem ou o mapa mostrados na tela, com a data da leitura",
+   "formatos": [
+    "previsão do mês por signo",
+    "tiragem coletiva",
+    "o que cada signo",
+    "pergunta do público",
+    "significado das cartas"
+   ],
+   "ganchos": [
+    "falando-com-voce",
+    "o-prazo",
+    "a-pergunta",
+    "a-lista",
+    "a-revelacao"
+   ],
+   "busca": [
+    "previsão signos mês",
+    "tarô tiragem coletiva",
+    "astrologia mapa astral"
    ]
   },
   "outro": {
@@ -711,7 +1064,8 @@
    ],
    "provas": "o que o próprio canal consegue mostrar na tela, com data",
    "formatos": [],
-   "ganchos": []
+   "ganchos": [],
+   "busca": []
   }
  }
 }

@@ -3,6 +3,30 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.6.0 · 6 de dezembro de 2026
+
+### Novo
+
+- **Calibragem automática por nicho** (`calibrar.py nicho` e `calibrar.py
+  todos`): acha pela busca do YouTube os canais brasileiros de cada nicho (pelos
+  termos de busca do `nichos.json`), descarta Shorts e canais que não estão em
+  português, coleta, mede e grava as faixas. O `todos` passa pelos 25 nichos,
+  pode parar e continuar, e grava `calibragem-todos.json`; o `embutir` põe no
+  pacote as faixas de cada nicho com 60 vídeos e AUC de 0,75. As faixas do
+  nicho que vêm no pacote valem antes da medição geral.
+- **`painel.py` (`/yt-canais`)**: uma página no seu computador com todos os
+  seus canais: nicho, vídeos, medianas, último vídeo, tendência, alcance ou
+  conteúdo, se a nota acerta, melhores e piores vídeos, temas pedidos, cuidados
+  do nicho e "o que fazer agora". `--atualizar` baixa os dados públicos de cada
+  canal antes.
+- **Seis nichos novos**: crimes reais, cortes de podcast, agro, desenvolvimento
+  pessoal, relacionamentos e astrologia/tarô, cada um com os cuidados de
+  plataforma e de lei. São 25 nichos.
+- **Só português do Brasil**: o pacote declara isso; o `calibrar.py` descarta
+  canal que não é em português, e o `resultado.py` e o `comentarios.py` avisam
+  quando os títulos ou os comentários não parecem português.
+- **README com "Do zero ao primeiro vídeo" e "Toda semana"**.
+
 ## 1.5.1 · 5 de dezembro de 2026
 
 ### Corrigido (primeiro teste com comentários reais: 636 comentários de 13 vídeos)

@@ -205,6 +205,10 @@ def faixas_gancho(canal=None, nicho=None):
                     "origem": f"calibragem do nicho {nicho} ({g.get('videos', '?')} vídeos, {g.get('medido_em', '?')})"}
         except (OSError, ValueError, KeyError, TypeError):
             pass
+        g = nichos().get(nicho, {}).get("faixas")
+        if g:
+            return {"forte": int(g["forte"]), "ok": int(g["ok"]), "nicho": nicho,
+                    "origem": f"medição do pacote para {nicho} ({g.get('videos', '?')} vídeos, {g.get('medido_em', '?')})"}
     try:
         with open(os.path.join(HERE, "regras.json"), encoding="utf-8") as fh:
             g = json.load(fh).get("gancho", {})

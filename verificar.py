@@ -166,6 +166,7 @@ def main():
             print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).{extra}")
         else:
             print("  Tudo pronto." + extra)
+        print(f"  Próximo passo: {PY} skills/yt-canais/painel.py --atualizar --abrir")
     sys.exit(1 if erros else 0)
 
 
