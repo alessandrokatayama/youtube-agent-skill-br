@@ -34,7 +34,7 @@ jobs:
       - name: Instalar o pytest, o Pillow e o ruff (versões pinadas)
         run: python -m pip install --upgrade pip pytest==9.2.0 pillow==13.0.0 ruff==0.17.6
       - name: Lint (ruff)
-        run: ruff check skills/ tests/ verificar.py
+        run: ruff check skills/ tests/ app/ verificar.py yt.py
       - name: Rodar os testes
         env:
           PYTHONIOENCODING: utf-8

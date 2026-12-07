@@ -1,6 +1,6 @@
 [project]
 name = "youtube-agent-skill-br"
-version = "1.8.1"
+version = "1.9.0"
 description = "Skills de YouTube para o Claude em português do Brasil: roteiro, título e thumbnail, cortes, retenção, Shorts, capítulos, publi (CONAR) e vários canais."
 requires-python = ">=3.10"
 dependencies = []
@@ -9,6 +9,8 @@ dependencies = []
 # só o thumb.py e o thumb_imagem.py usam; o Pillow 13 pede Python 3.11 ou mais novo
 thumb = ["pillow"]
 ocr = ["pillow", "pytesseract"]
+# só o app/youtube_agent.py (o pacote dentro do app de outra pessoa)
+app = ["claude-agent-sdk"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -3,6 +3,21 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.9.0 · 7 de dezembro de 2026
+
+### Novo
+
+- **`app/youtube_agent.py` (YouTube Agent SDK)**: as treze skills dentro do app
+  de outra pessoa, pelo Claude Agent SDK. Cada usuário do app tem a própria
+  pasta de dados, o próprio token do YouTube e as próprias conversas. Uma guarda
+  confere cada ferramenta antes do uso: não alcança a pasta de outro usuário,
+  não lê credenciais, não mostra as variáveis de ambiente do servidor (onde fica
+  a chave da API), não retoma conversa alheia e só envia rascunho ao YouTube
+  quando o app libera. Testado com uma conversa real: as treze skills carregam.
+- `app/servidor_exemplo.py`: servidor FastAPI de exemplo com `POST /conversar`.
+- `docs/usar-no-seu-app.md`: passo a passo, segurança e o que funciona em cada
+  lugar (Claude Code, claude.ai, API).
+
 ## 1.8.1 · 7 de dezembro de 2026
 
 ### Corrigido

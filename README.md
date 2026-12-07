@@ -538,6 +538,20 @@ explica como autorizar e ler o canal com OAuth, e [`docs/operacao.md`](docs/oper
 é a cadência semanal e mensal — quando reexportar o Studio, quando recalibrar
 e como lançar uma versão.
 
+## Usar dentro do seu app
+
+Quer oferecer isto dentro de um app seu, para os seus usuários? O
+`app/youtube_agent.py` roda as treze skills pelo Claude Agent SDK no seu
+servidor, com uma pasta e credenciais separadas para cada usuário:
+
+```python
+from youtube_agent import conversar
+resposta = await conversar("joao", "Audite o canal @canalexemplo", limite_usd=1.0)
+```
+
+O passo a passo, a segurança entre usuários e o servidor de exemplo estão em
+[`docs/usar-no-seu-app.md`](docs/usar-no-seu-app.md).
+
 ## Regras que envelhecem, num lugar só
 
 Limites do YouTube, regras do CONAR e a régua de monetização ficam em
@@ -718,6 +732,8 @@ skills/yt-canais/painel.py           a página com todos os seus canais e o que 
 skills/yt-canais/voz.md              modelo do perfil de voz, copiado para cada canal
 skills/yt-canais/regras.md           as regras de plataforma e de publicidade, com data de revisão
 skills/yt-canais/regras.json         os números que os scripts usam
+app/youtube_agent.py                 as skills dentro do seu app, pelo Claude Agent SDK, um usuário isolado do outro
+app/servidor_exemplo.py              servidor HTTP de exemplo (FastAPI) para o app conversar com o agente
 exemplos/                            um canal fictício de culinária para testar tudo sem arquivo seu
 tests/                               os testes automáticos
 CHANGELOG.md                         o que mudou em cada versão
