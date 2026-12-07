@@ -158,6 +158,7 @@ Ok 'comando "yt" disponivel em janelas novas do terminal'
 # ---------------------------------------------------------------- 6. conferir
 Passo 6 'Conferindo tudo'
 Push-Location $Pacote
+$env:YT_BR_INSTALADOR = '1'
 try { RodaPy (Join-Path $Pacote 'verificar.py') } finally { Pop-Location }
 
 Write-Host ''

@@ -259,3 +259,19 @@ def test_verificar_aponta_token_aberto_e_token_em_repositorio(tmp_path):
     dentro.write_text("{}", encoding="utf-8")
     r = verificar({"YT_BR_DIR": str(tmp_path / "b"), "YT_BR_TOKEN": str(dentro)})
     assert "dentro de um repositório" in r.stdout
+
+
+def test_verificar_primeira_vez_nao_e_aviso(tmp_path):
+    import subprocess
+    import sys
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parent.parent
+    env = dict(__import__("os").environ, YT_BR_DIR=str(tmp_path / "novo"), PYTHONIOENCODING="utf-8")
+    r = subprocess.run([sys.executable, str(raiz / "verificar.py")], capture_output=True, text=True,
+                       encoding="utf-8", env=env)
+    assert "nenhum canal ainda" in r.stdout and "INFO" in r.stdout
+    assert "Próximo passo: crie o primeiro canal" in r.stdout
+    env["YT_BR_INSTALADOR"] = "1"
+    r = subprocess.run([sys.executable, str(raiz / "verificar.py")], capture_output=True, text=True,
+                       encoding="utf-8", env=env)
+    assert "Próximo passo" not in r.stdout and "DICA" not in r.stdout

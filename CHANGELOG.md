@@ -3,6 +3,15 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.11.1 · 7 de dezembro de 2026
+
+### Corrigido
+
+- Primeira instalação sem canal não aparece mais como AVISO: o `verificar.py`
+  mostra INFO e o próximo passo certo ("no Claude, peça: Cria o meu canal...").
+  Dentro do `instalar.bat`, ele não mostra as dicas de PowerShell nem um
+  próximo passo diferente do que o instalador mostra.
+
 ## 1.11.0 · 7 de dezembro de 2026
 
 ### Novo

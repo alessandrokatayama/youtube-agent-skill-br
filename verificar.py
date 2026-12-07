@@ -30,6 +30,12 @@ PY = "python" if os.name == "nt" else "python3"
 VERSAO_MIN = (3, 8)
 
 
+# Rodando dentro do instalar.bat: sem dicas de terminal, e o instalador mostra o próximo passo.
+INSTALADOR = os.environ.get("YT_BR_INSTALADOR") == "1"
+PRIMEIRO_CANAL = ("no Claude, peça: \"Cria o meu canal bolo-da-bia, sobre receitas de bolo\" "
+                  "(ou no terminal: yt canal criar bolo-da-bia --nicho \"receitas de bolo\")")
+
+
 def linha(estado, o_que, detalhe=""):
     print(f"  {estado:<8} {o_que}" + (f"\n           {detalhe}" if detalhe else ""))
     return estado
@@ -84,8 +90,8 @@ def checar_canais():
     estados = []
     base = canais.base_dir()
     if not os.path.isdir(base):
-        estados.append(linha("AVISO", f"pasta dos canais ainda não existe ({base})",
-                             "crie o primeiro canal: yt canal criar meu-canal --nicho \"assunto\" --arroba meucanal"))
+        # primeira vez: não é problema, é o próximo passo
+        estados.append(linha("INFO", "nenhum canal ainda (normal na primeira vez)", PRIMEIRO_CANAL))
         return estados
     try:
         teste = os.path.join(base, ".verificar")
@@ -98,8 +104,7 @@ def checar_canais():
     todos = canais.todos()
     ativo = canais.ativo()
     if not todos:
-        estados.append(linha("AVISO", "nenhum canal criado",
-                             "yt canal criar meu-canal --nicho \"assunto do canal\" --arroba meucanal"))
+        estados.append(linha("INFO", "nenhum canal ainda (normal na primeira vez)", PRIMEIRO_CANAL))
     elif not ativo:
         estados.append(linha("AVISO", f"{len(todos)} canal(is), nenhum ativo",
                              f"yt canal usar {todos[0]}"))
@@ -164,7 +169,7 @@ def checar_credenciais():
 
 def checar_git():
     if os.path.isdir(os.path.join(AQUI, ".git")):
-        return linha("OK", "pasta ligada ao GitHub: atualize com git pull")
+        return linha("OK", "pasta ligada ao GitHub: para atualizar, " + ("rode o instalar.bat de novo" if os.name == "nt" else "git pull"))
     return linha("AVISO", "a pasta não está ligada ao GitHub (veio de um .zip)",
                  "para atualizar com git pull, rode nesta pasta: git init; git remote add origin "
                  "https://github.com/alessandrokatayama/youtube-agent-skill-br.git; git fetch origin; "
@@ -181,7 +186,7 @@ def checar_yt():
 
 
 def checar_terminal():
-    if os.name != "nt":
+    if os.name != "nt" or INSTALADOR:
         return None
     if os.environ.get("PSModulePath"):
         linha("DICA", "PowerShell: no comando yt, escreva o canal sem @ (yt auditar meucanal)",
@@ -209,7 +214,12 @@ def main():
             print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).{extra}")
         else:
             print("  Tudo pronto." + extra)
-        print("  Próximo passo: yt painel --atualizar --abrir   (yt ajuda lista tudo)")
+        if INSTALADOR:
+            pass                                       # o instalador mostra o que fazer agora
+        elif "INFO" in estados:
+            print("  Próximo passo: crie o primeiro canal. " + PRIMEIRO_CANAL)
+        else:
+            print("  Próximo passo: yt painel --atualizar --abrir   (yt ajuda lista tudo)")
     sys.exit(1 if erros else 0)
 
 
