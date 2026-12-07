@@ -62,6 +62,26 @@ Sobe como **privado** (ou `--privacidade unlisted`). `--privacidade public`
 é recusado pelo comando. Depois de subir, revise no Studio e mude a
 privacidade quando quiser. A pergunta continua sendo: publica assim, ou muda?
 
+## Segurança: vale para cada pessoa que usa o pacote
+
+O pacote é público e usado por muita gente, mas a API nunca é compartilhada:
+
+- **Cada pessoa cria o próprio projeto no Google Cloud e autoriza o próprio
+  canal.** O pacote não traz credencial nenhuma, e ninguém usa a de outra
+  pessoa.
+- **A credencial fica só no computador de quem autorizou**, em
+  `~/.claude/youtube-br/`, fora da pasta do pacote. O token é gravado legível
+  só pelo dono do arquivo (no Windows, a pasta do usuário já é privada).
+- **O `youtube_api.py` se recusa a gravar o token dentro de um repositório
+  git**, e avisa se o `client_secrets.json` estiver dentro de um: um commit
+  levaria o acesso ao canal junto. O `.gitignore` do pacote também bloqueia
+  esses arquivos e os dados baixados de canais.
+- **Nenhuma ferramenta imprime o token.** O `verificar.py` confere onde estão
+  as credenciais e se estão protegidas.
+- **Nunca mande o `token.json` ou o `client_secrets.json` para ninguém**, nem
+  para quem mantém o pacote, nem num print, nem numa issue. Para pedir ajuda,
+  mande a mensagem de erro.
+
 ## Revogar e problemas comuns
 
 - Para revogar o acesso: [Permissões da conta Google](https://myaccount.google.com/permissions)

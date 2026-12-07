@@ -86,6 +86,19 @@ def http_json(metodo, url, dados=None, cabecalhos=None):
         raise ApiError(e.code, e.read().decode("utf-8", "replace")) from e
 
 
+def repositorio_de(caminho):
+    """A pasta do repositório git que contém o caminho, ou None. Credencial dentro de um
+    repositório acaba num commit e, num fork público, na internet."""
+    d = os.path.dirname(os.path.abspath(caminho))
+    while True:
+        if os.path.exists(os.path.join(d, ".git")):
+            return d
+        pai = os.path.dirname(d)
+        if pai == d:
+            return None
+        d = pai
+
+
 def caminho_secrets():
     return os.environ.get("YT_BR_CLIENT_SECRETS",
                           os.path.expanduser("~/.claude/youtube-br/client_secrets.json"))
@@ -101,6 +114,9 @@ def ler_secrets():
             d = json.load(fh)
     except (OSError, ValueError):
         return None
+    if repositorio_de(caminho_secrets()):
+        print(f"ATENÇÃO  {caminho_secrets()} está dentro de um repositório git. Mova para "
+              "~/.claude/youtube-br/ antes de qualquer commit.", file=sys.stderr)
     inst = d.get("installed") or d.get("web") or d
     return {"client_id": inst.get("client_id"), "client_secret": inst.get("client_secret")}
 
@@ -115,6 +131,12 @@ def ler_token():
 
 def gravar_token(tok):
     caminho = caminho_token()
+    repo = repositorio_de(caminho)
+    if repo:
+        print(f"Não gravei o token: {caminho} fica dentro de um repositório git ({repo}), e um commit\n"
+              "levaria o acesso ao canal junto. Deixe o padrão (~/.claude/youtube-br/token.json) ou aponte\n"
+              "YT_BR_TOKEN para uma pasta fora de qualquer repositório.", file=sys.stderr)
+        sys.exit(2)
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     # o token dá acesso ao canal: só o dono do arquivo lê (no Windows o chmod não restringe, e não quebra)
     fd = os.open(caminho, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)

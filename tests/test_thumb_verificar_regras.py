@@ -241,3 +241,21 @@ def carregar_raiz(nome):
 def test_verificar_avisa_regras_vencidas(tmp_path):
     r = verificar({"YT_BR_DIR": str(tmp_path), "YT_BR_HOJE": "2027-09-01"})
     assert "atrasado" in r.stdout
+
+
+def test_verificar_aponta_token_aberto_e_token_em_repositorio(tmp_path):
+    import os as _os
+    if _os.name == "nt":
+        pytest.skip("permissão de arquivo do Unix")
+    tok = tmp_path / "fora" / "token.json"
+    tok.parent.mkdir()
+    tok.write_text("{}", encoding="utf-8")
+    _os.chmod(tok, 0o644)
+    r = verificar({"YT_BR_DIR": str(tmp_path / "b"), "YT_BR_TOKEN": str(tok)})
+    if "dentro de um repositório" not in r.stdout:                     # tmp_path fora de repo
+        assert "outros usuários" in r.stdout and "chmod 600" in r.stdout
+    (tmp_path / "repo" / ".git").mkdir(parents=True)
+    dentro = tmp_path / "repo" / "token.json"
+    dentro.write_text("{}", encoding="utf-8")
+    r = verificar({"YT_BR_DIR": str(tmp_path / "b"), "YT_BR_TOKEN": str(dentro)})
+    assert "dentro de um repositório" in r.stdout

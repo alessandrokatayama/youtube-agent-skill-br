@@ -128,6 +128,32 @@ def checar_regras():
     return linha("OK", "regras e nichos dentro da data de revisão")
 
 
+def checar_credenciais():
+    """API do YouTube (opcional): a credencial de cada pessoa fica só no computador dela,
+    fora de repositório e legível só pelo dono."""
+    caminhos = [("token", os.environ.get("YT_BR_TOKEN", os.path.expanduser("~/.claude/youtube-br/token.json"))),
+                ("client_secrets", os.environ.get("YT_BR_CLIENT_SECRETS",
+                                                  os.path.expanduser("~/.claude/youtube-br/client_secrets.json")))]
+    existentes = [(n, c) for n, c in caminhos if os.path.isfile(c)]
+    if not existentes:
+        return None                                   # a API é opcional: sem credencial, nada a conferir
+    estado = "OK"
+    for nome, c in existentes:
+        d = os.path.dirname(os.path.abspath(c))
+        while not os.path.exists(os.path.join(d, ".git")) and os.path.dirname(d) != d:
+            d = os.path.dirname(d)
+        if os.path.exists(os.path.join(d, ".git")):
+            estado = linha("ERRO", f"{nome} dentro de um repositório git ({c})",
+                           "mova para ~/.claude/youtube-br/: um commit levaria o acesso ao canal junto")
+            continue
+        if os.name != "nt" and os.stat(c).st_mode & 0o077:
+            estado = linha("AVISO", f"{nome} pode ser lido por outros usuários deste computador ({c})",
+                           f"rode: chmod 600 \"{c}\"")
+            continue
+        linha("OK", f"{nome} da API do YouTube protegido ({c})")
+    return estado
+
+
 def checar_git():
     if os.path.isdir(os.path.join(AQUI, ".git")):
         return linha("OK", "pasta ligada ao GitHub: atualize com git pull")
@@ -152,7 +178,7 @@ def main():
     print(f"\n  VERIFICAÇÃO  ·  {platform.system()} {platform.release()}  ·  {AQUI}\n")
     estados = [checar_python(), checar_ytdlp(), checar_pillow()]
     estados += checar_canais()
-    estados += [checar_regras(), checar_git()]
+    estados += [checar_regras(), checar_credenciais(), checar_git()]
     checar_terminal()
     erros = estados.count("ERRO")
     faltas = estados.count("FALTA")

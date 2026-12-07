@@ -158,6 +158,7 @@ def test_sem_credencial_explica_e_sai_2(monkeypatch):
 
 
 def test_token_gravado_so_para_o_dono(tmp_path, monkeypatch):
+    monkeypatch.setattr(api_mod, "repositorio_de", lambda c: None)       # tmp_path pode estar dentro de um repo
     import os
     import stat
     monkeypatch.setenv("YT_BR_TOKEN", str(tmp_path / "t" / "token.json"))
@@ -186,3 +187,18 @@ def test_upload_marca_feito_para_criancas_quando_pedido(monkeypatch, tmp_path):
     video = tmp_path / "v.mp4"
     video.write_bytes(b"fake")
     assert api_mod.upload_rascunho(api, str(video), "T", confirmar=True, para_criancas=True) == 0
+
+
+def test_nao_grava_token_dentro_de_repositorio(tmp_path, monkeypatch):
+    (tmp_path / "repo" / ".git").mkdir(parents=True)
+    monkeypatch.setenv("YT_BR_TOKEN", str(tmp_path / "repo" / "sub" / "token.json"))
+    with pytest.raises(SystemExit) as e:
+        api_mod.gravar_token({"access_token": "x"})
+    assert e.value.code == 2 and not (tmp_path / "repo" / "sub" / "token.json").exists()
+
+
+def test_gitignore_bloqueia_credenciais_e_dados():
+    from conftest import RAIZ
+    g = (RAIZ / ".gitignore").read_text(encoding="utf-8")
+    for padrao in ("token.json", "client_secrets.json", "canal-publico.json", "comentarios.json", "acervo/"):
+        assert padrao in g, padrao

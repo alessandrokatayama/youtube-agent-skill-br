@@ -3,6 +3,20 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.7.2 · 6 de dezembro de 2026
+
+### Segurança, para todo mundo que usa o pacote
+
+- `youtube_api.py` se recusa a gravar o token dentro de um repositório git e
+  avisa se o `client_secrets.json` estiver dentro de um.
+- `.gitignore` bloqueia credenciais (`token.json`, `client_secrets.json`) e os
+  dados baixados de canais (`canal-publico.json`, `comentarios.json`,
+  `acervo/`, `thumbs/`, `painel.html`), para ninguém subir isso num fork.
+- `verificar.py` confere as credenciais da API: dentro de repositório é ERRO;
+  legível por outros usuários do computador é AVISO, com o `chmod 600`.
+- `docs/api-youtube.md` ganhou a seção "Segurança": cada pessoa autoriza o
+  próprio canal, e credencial não se manda para ninguém.
+
 ## 1.7.1 · 6 de dezembro de 2026
 
 ### Corrigido (checagem geral)

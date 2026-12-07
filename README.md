@@ -591,7 +591,10 @@ própria autorização. O máximo que o pacote faz, e só se você pedir, é o
 `youtube_api.py upload-rascunho`: sobe o vídeo como privado ou não listado,
 com `--confirmo` e com "feito para crianças" dito por você, e recusa público.
 Toda skill termina num bloco para copiar e numa pergunta, "publica assim, ou
-muda?". Qualquer coisa que diga
+muda?". A API é de cada pessoa: cada um autoriza o próprio canal, a credencial
+fica só no computador de quem autorizou, legível só pelo dono, nunca dentro de
+um repositório, e o pacote não traz credencial nenhuma (ver
+[`docs/api-youtube.md`](docs/api-youtube.md), "Segurança"). Qualquer coisa que diga
 cuidar do seu canal sozinha merece ser lida com essa diferença em mente.
 
 **A nota do gancho é heurística, não previsão.** O autor original mediu o

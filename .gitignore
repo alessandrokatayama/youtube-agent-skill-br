@@ -3,3 +3,18 @@ __pycache__/
 *.pyc
 .venv/
 *.tmp
+
+# Credenciais e dados de canal: nunca vão para o repositório, de ninguém
+client_secret*.json
+client_secrets.json
+token.json
+*.token.json
+canal-publico.json
+comentarios.json
+calibragem.json
+coletados.json
+acervo/
+thumbs/
+folha-thumbs.png
+painel.html
+*.zip
