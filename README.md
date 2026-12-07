@@ -18,6 +18,9 @@ quando um canal não está em português em vez de analisar errado.
 Grátis, licença MIT, sem cadastro, sem chave de API, nada para conectar. E
 nada é publicado sem você.
 
+**Nunca usou o Claude?** Siga o [passo a passo do zero](docs/comecar-no-claude.md):
+do download ao primeiro roteiro, sem precisar saber programar.
+
 **Para quem é:** criador de conteúdo de qualquer assunto (culinária, finanças,
 games, beleza, fitness, educação, futebol, crimes reais, cortes de podcast,
 agro, religião, pets...), editor, agência,
