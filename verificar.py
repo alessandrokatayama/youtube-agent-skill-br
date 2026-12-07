@@ -134,6 +134,14 @@ def checar_credenciais():
     caminhos = [("token", os.environ.get("YT_BR_TOKEN", os.path.expanduser("~/.claude/youtube-br/token.json"))),
                 ("client_secrets", os.environ.get("YT_BR_CLIENT_SECRETS",
                                                   os.path.expanduser("~/.claude/youtube-br/client_secrets.json")))]
+    # um token por canal (multicanal): canais/<canal>/token.json
+    base = os.path.expanduser(os.environ.get("YT_BR_DIR", "~/.claude/youtube-br"))
+    pasta_canais = os.path.join(base, "canais")
+    if os.path.isdir(pasta_canais):
+        for canal in sorted(os.listdir(pasta_canais)):
+            c = os.path.join(pasta_canais, canal, "token.json")
+            if os.path.isfile(c):
+                caminhos.append((f"token do canal {canal}", c))
     existentes = [(n, c) for n, c in caminhos if os.path.isfile(c)]
     if not existentes:
         return None                                   # a API é opcional: sem credencial, nada a conferir

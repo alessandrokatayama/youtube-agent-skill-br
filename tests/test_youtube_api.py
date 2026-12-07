@@ -16,7 +16,7 @@ def fake_api(monkeypatch, falhas=None):
     monkeypatch.setattr(api_mod, "ler_token",
                         lambda: {"access_token": "tok", "refresh_token": "ref",
                                  "scope": "youtube.readonly yt-analytics.readonly"})
-    monkeypatch.setattr(api_mod, "gravar_token", lambda t: "/tmp/token.json")
+    monkeypatch.setattr(api_mod, "gravar_token", lambda t, *a, **k: "/tmp/token.json")
     chamadas = []
     estado = {"n": 0}
 
@@ -99,7 +99,7 @@ def test_401_renova_o_token_e_tenta_de_novo(monkeypatch):
                         lambda: {"client_id": "id", "client_secret": "segredo"})
     monkeypatch.setattr(api_mod, "ler_token",
                         lambda: {"access_token": "velho", "refresh_token": "ref", "scope": ""})
-    monkeypatch.setattr(api_mod, "gravar_token", lambda t: "/tmp/token.json")
+    monkeypatch.setattr(api_mod, "gravar_token", lambda t, *a, **k: "/tmp/token.json")
     monkeypatch.setattr(api_mod, "http_json", falso)
     api = api_mod.Api()
     vs = api.detalhes_videos(["aaa11111111"])

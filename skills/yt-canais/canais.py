@@ -246,8 +246,19 @@ def _arquivo_ativo():
         return None
 
 
+def canal_fixo():
+    """O canal fixado pela variável YT_BR_CANAL (um app com várias conversas ao
+    mesmo tempo, cada uma num canal), se ele existe."""
+    v = os.environ.get("YT_BR_CANAL", "").strip()
+    return resolver(v) if v else None
+
+
 def ativo():
-    """O canal ativo, se ele existe. Com um canal só, ele é o ativo."""
+    """O canal ativo, se ele existe. YT_BR_CANAL vale mais que o arquivo
+    'ativo'; com um canal só, ele é o ativo."""
+    fixo = canal_fixo()
+    if fixo:
+        return fixo
     nome = _arquivo_ativo()
     if nome:
         return nome
@@ -421,6 +432,11 @@ def cmd_usar(args):
     if not nome:
         print(f"Canal \"{args.nome}\" não encontrado. Existentes: {', '.join(todos()) or 'nenhum'}",
               file=sys.stderr)
+        return 1
+    fixo = canal_fixo()
+    if fixo and fixo != nome:
+        print(f"Esta conversa está fixada no canal {fixo} (YT_BR_CANAL). Para trabalhar em {nome},\n"
+              f"passe --canal {nome} em cada comando ou troque o canal na tela do app.", file=sys.stderr)
         return 1
     _gravar_ativo(nome)
     print(f"Canal ativo: {nome}  ({pasta(nome)})")

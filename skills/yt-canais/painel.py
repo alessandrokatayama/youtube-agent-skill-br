@@ -97,7 +97,8 @@ def dados_canal(nome, hoje):
     d = {"nome": nome, "meta": meta, "nicho": chave, "nicho_nome": nicho.get("nome", chave),
          "cuidados": nicho.get("cuidados", []), "faixas": canais.faixas_gancho(canal=nome),
          "tem_voz": voz_preenchida(pasta), "analise": None, "conferencia": None,
-         "temas": [], "historico": 0, "pautas": []}
+         "temas": [], "historico": 0, "pautas": [],
+         "api": os.path.exists(os.path.join(pasta, "token.json"))}
     hist = os.path.join(pasta, "historico.md")
     if os.path.exists(hist):
         with open(hist, encoding="utf-8", errors="replace") as fh:
@@ -213,7 +214,8 @@ def faisca(videos):
 def bloco(d):
     m, a = d["meta"], d["analise"]
     out = [f'<section class="card"><div class="topo"><h2>{e(d["nome"])}</h2>',
-           f'<span class="mut">{e(m.get("arroba", ""))}</span><span class="tag">{e(d["nicho_nome"])}</span>',
+           f'<span class="mut">{e(m.get("arroba", ""))}</span><span class="tag">{e(d["nicho_nome"])}</span>'
+           + ('<span class="tag">API ligada</span>' if d.get("api") else ""),
            f'<span class="tag">{e(m.get("tipo", ""))}</span>']
     if d.get("atualizado"):
         out.append(f'<span class="mut" style="margin-left:auto;font-size:12px">dados de {e(d["atualizado"])}</span>')
@@ -277,6 +279,21 @@ def pagina(dados, hoje):
             f'{corpo}</main></body></html>')
 
 
+def resumo_json(d):
+    """O que um app precisa para desenhar o cartão do canal (o painel.html sem o HTML)."""
+    a = d["analise"] or {}
+    const = a.get("constancia") or {}
+    topo = [{"titulo": v.get("titulo"), "multiplo": v.get("multiplo"), "formato": v.get("formato")}
+            for v in (a.get("ranking") or [])[:3]]
+    return {"canal": d["nome"], "arroba": d["meta"].get("arroba", ""), "tipo": d["meta"].get("tipo", ""),
+            "nicho": d["nicho"], "nicho_nome": d["nicho_nome"], "acao": d["acao"],
+            "api": d.get("api", False), "voz_preenchida": d["tem_voz"], "historico": d["historico"],
+            "atualizado": d.get("atualizado"), "videos": a.get("videos"),
+            "dias_desde_o_ultimo": const.get("dias_desde_o_ultimo"), "atrasado": const.get("atrasado"),
+            "melhores": topo, "temas_pedidos": [t.get("tema") for t in d["temas"]],
+            "pautas": [p.get("titulo") for p in d["pautas"]], "erro": d.get("erro")}
+
+
 def main():
     ap = argparse.ArgumentParser(description="Uma página com todos os seus canais.")
     ap.add_argument("--atualizar", action="store_true", help="baixa os dados públicos de cada canal antes (yt-dlp)")
@@ -292,8 +309,7 @@ def main():
             atualizar(n, canais.ler_meta(n))
     dados = [dados_canal(n, hoje) for n in nomes]
     if a.json:
-        print(json.dumps([{"canal": d["nome"], "nicho": d["nicho"], "acao": d["acao"],
-                           "videos": (d["analise"] or {}).get("videos")} for d in dados], ensure_ascii=False, indent=1))
+        print(json.dumps([resumo_json(d) for d in dados], ensure_ascii=False, indent=1))
         return
     saida = a.saida or os.path.join(canais.base_dir(), "painel.html")
     os.makedirs(os.path.dirname(os.path.abspath(saida)), exist_ok=True)

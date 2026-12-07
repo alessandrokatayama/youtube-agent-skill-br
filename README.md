@@ -542,14 +542,18 @@ e como lançar uma versão.
 
 Quer oferecer isto dentro de um app seu, para os seus usuários? O
 `app/youtube_agent.py` roda as treze skills pelo Claude Agent SDK no seu
-servidor, com uma pasta e credenciais separadas para cada usuário:
+servidor, com uma pasta separada para cada usuário e vários canais por usuário,
+cada um com nicho, voz, histórico e conexão com o YouTube próprios:
 
 ```python
-from youtube_agent import conversar
-resposta = await conversar("joao", "Audite o canal @canalexemplo", limite_usd=1.0)
+from youtube_agent import conversar, criar_canal, painel_do_usuario
+criar_canal("joao", "cozinha-da-bia", nicho="culinária", arroba="@cozinhadabia")
+resposta = await conversar("joao", "Faça a auditoria", canal="cozinha-da-bia", limite_usd=1.0)
+cartoes = painel_do_usuario("joao")      # a tela inicial, sem gastar Claude
 ```
 
-O passo a passo, a segurança entre usuários e o servidor de exemplo estão em
+O passo a passo, o botão "Conectar meu canal", a segurança entre usuários e o
+servidor de exemplo estão em
 [`docs/usar-no-seu-app.md`](docs/usar-no-seu-app.md).
 
 ## Regras que envelhecem, num lugar só

@@ -39,18 +39,28 @@ upload, separada, e só com `--confirmo`.
 5. Salve o JSON como `~/.claude/youtube-br/client_secrets.json` (ou aponte
    `YT_BR_CLIENT_SECRETS` para ele). **Nunca** coloque esse arquivo no
    repositório: ele tem o segredo do seu aplicativo.
-6. Rode, na pasta `skills/yt-auditoria`:
+6. Autorize **cada canal** (um token por canal). Na pasta `skills/yt-auditoria`:
    ```bash
-   python3 youtube_api.py auth
+   python3 youtube_api.py auth --canal lia
    ```
-   Abra a URL, autorize com a conta do canal e copie o código da barra de
-   endereço (ele vem depois de `code=`). Depois:
+   Abra a URL e, na tela do Google, **escolha o canal certo**: quem tem mais de
+   um canal vê a lista (cada canal extra é uma conta de marca). Copie o código
+   da barra de endereço (ele vem depois de `code=`). Depois:
    ```bash
-   python3 youtube_api.py auth --code 4/0A...
+   python3 youtube_api.py auth --canal lia --code 4/0A...
    ```
-   O token vai para `~/.claude/youtube-br/token.json` (ou `YT_BR_TOKEN`). Para
-   pedir também o escopo de upload, use `auth --upload` nos dois comandos.
-7. Teste: `python3 youtube_api.py videos --json`.
+   O token vai para a pasta do canal (`canais/lia/token.json`), e o
+   `canal.json` ganha o id e o nome do canal do YouTube autorizado. Se o @ não
+   bater com o do canal, ou se aquela autorização já era de outro canal seu, o
+   comando avisa. Repita para cada canal. Para pedir também o escopo de upload,
+   use `auth --upload` nos dois comandos.
+7. Teste: `python3 youtube_api.py videos --canal lia --json`. Sem `--canal`,
+   vale o canal ativo. `python3 youtube_api.py conectados` mostra quais canais
+   têm a API ligada.
+
+Quem usava a versão antiga (um `~/.claude/youtube-br/token.json` só) não perde
+nada enquanto tiver um canal: o token antigo continua valendo. Ao criar o
+segundo canal, rode o `auth --canal` de cada um.
 
 ## Upload em rascunho
 

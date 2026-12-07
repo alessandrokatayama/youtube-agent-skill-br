@@ -31,7 +31,10 @@ python3 conferir.py "Dados da tabela.csv" --canal lia       # a nota de antes co
 **Com API (opcional):** se o usuário autorizou o YouTube (`docs/api-youtube.md`),
 o `youtube_api.py` lê o canal sem exportar o Studio à mão — `videos`, `video`,
 `comentarios` e `analytics` (retenção média de verdade, não estimada). Sem
-credencial, ele explica como criar e o fluxo sem API continua valendo.
+credencial, ele explica como criar e o fluxo sem API continua valendo. Cada canal
+tem a própria autorização: passe `--canal NOME` (sem ele, vale o canal ativo) e
+nunca use os números de um canal para outro. `youtube_api.py conectados` diz
+quais canais têm a API ligada.
 
 ## Conferir depois de publicar
 

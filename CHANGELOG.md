@@ -3,6 +3,31 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.10.0 · 7 de dezembro de 2026
+
+### Novo
+
+- **API do YouTube multicanal**: um token por canal, na pasta do canal
+  (`youtube_api.py auth --canal lia`). Todo comando aceita `--canal`; sem ele,
+  vale o canal ativo. Depois de autorizar, o `canal.json` guarda o id e o nome
+  do canal do YouTube, e o comando avisa quando o @ não bate ou quando aquela
+  autorização já era de outro canal seu. `youtube_api.py conectados` mostra
+  quais canais têm a API ligada. O token antigo (um só) continua valendo
+  enquanto há um canal só.
+- **Canal fixo por conversa (`YT_BR_CANAL`)**: vale mais que o canal ativo e
+  impede que uma conversa troque o canal de outra.
+- **App multicanal**: `conversar(..., canal=...)`, e funções para as telas do
+  app sem gastar Claude: `canais_do_usuario`, `criar_canal`,
+  `painel_do_usuario`. Botão "Conectar meu canal" com `conectar_canal_url` e
+  `finalizar_conexao` (state assinado, vence em 15 minutos). O agente não
+  conecta canal pela conversa.
+- `painel.py --json` traz o cartão completo de cada canal (o que fazer, números,
+  atraso, melhores vídeos, temas pedidos, pautas, API ligada); o painel.html
+  mostra "API ligada" no canal conectado.
+- `verificar.py` confere o token de cada canal.
+- `servidor_exemplo.py` com rotas de canais, painel, conversa por canal e
+  conexão com o YouTube.
+
 ## 1.9.0 · 7 de dezembro de 2026
 
 ### Novo
