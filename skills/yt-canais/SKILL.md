@@ -118,6 +118,15 @@ Quando `canal.json` tem `tipo: persona`:
 - **Publi da persona é publi.** O guia do CONAR vale para avatar e personagem
   virtual do mesmo jeito.
 
+## O comando yt e a rotina
+
+Todas as ferramentas também respondem pelo comando único `yt`, na raiz do
+pacote (`yt ajuda`). Quando o usuário quiser "que rode sozinho toda semana",
+indique `yt rotina instalar` (ele escolhe o dia e a hora com `--dia` e
+`--hora`): agenda no computador dele a coleta dos canais, os comentários, a
+conferência, as pautas e o painel. Agendar mexe no computador dele: diga o dia
+e a hora antes, e como tirar (`yt rotina remover`).
+
 ## O painel
 
 Quando o usuário perguntar "como estão os meus canais", "qual canal está indo

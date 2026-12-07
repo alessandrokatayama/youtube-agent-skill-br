@@ -84,3 +84,16 @@ def test_comentarios_em_ingles_geram_aviso():
     cs = [{"texto": t, "curtidas": 0, "video": "", "autor": "", "do_canal": False, "resposta": False}
           for t in ["Great video, thanks!", "Amazing story", "Please make one about Rome", "Love this channel"]]
     assert com.analisar("", cs, titulos=[])["portugues"] is False
+
+
+def test_painel_mostra_pautas_recentes_do_nicho_e_escapa(base_canais):
+    p = criar(base_canais, "bia", "--nicho", "culinaria")
+    (p / "voz.md").write_text("# Voz\nPreenchido.\n", encoding="utf-8")
+    (base_canais / "pautas").mkdir()
+    (base_canais / "pautas" / "culinaria.json").write_text(json.dumps({"data": "2026-12-01", "videos": [
+        {"titulo": "Bolo <b>de pote</b>", "canal": "Pequeno", "multiplo": 60.0}]}), encoding="utf-8")
+    rodar("yt-canais/painel.py", env={"YT_BR_HOJE": "2026-12-06"})
+    html = (base_canais / "painel.html").read_text(encoding="utf-8")
+    assert "Explodiram no nicho" in html and "60,0x" in html and "&lt;b&gt;" in html
+    rodar("yt-canais/painel.py", env={"YT_BR_HOJE": "2027-01-30"})                  # pauta velha some
+    assert "Explodiram no nicho" not in (base_canais / "painel.html").read_text(encoding="utf-8")

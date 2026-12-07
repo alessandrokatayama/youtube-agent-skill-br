@@ -35,10 +35,14 @@ realmente tem esta semana**, e **o que já está meio pronto**.
    pedido por muita gente entra no plano antes de qualquer ideia sua; uma
    pergunta repetida vira vídeo ou fixado; uma correção confirmada vira
    errata. Com `--canal`, grava `comentarios.md` na pasta do canal.
-3. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
+3. **Veja o que explodiu no nicho.** `python3 ../yt-viral/pautas.py <nicho>
+   --canal <canal>` lista os vídeos recentes que fizeram muitas vezes o normal
+   do próprio canal. Um assunto que aparece ali e nos pedidos dos comentários é
+   o primeiro candidato da semana.
+4. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
    está no YouTube"), no horário de Brasília. Se o usuário não sabe, peça para
    ele olhar; não chute terça às 18h.
-4. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
+5. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
 
 ## O formato da semana
 

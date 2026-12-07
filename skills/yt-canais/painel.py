@@ -97,7 +97,7 @@ def dados_canal(nome, hoje):
     d = {"nome": nome, "meta": meta, "nicho": chave, "nicho_nome": nicho.get("nome", chave),
          "cuidados": nicho.get("cuidados", []), "faixas": canais.faixas_gancho(canal=nome),
          "tem_voz": voz_preenchida(pasta), "analise": None, "conferencia": None,
-         "temas": [], "historico": 0}
+         "temas": [], "historico": 0, "pautas": []}
     hist = os.path.join(pasta, "historico.md")
     if os.path.exists(hist):
         with open(hist, encoding="utf-8", errors="replace") as fh:
@@ -122,6 +122,16 @@ def dados_canal(nome, hoje):
             canal_c, cs = comentarios.ler(com)
             d["temas"] = [t for t in comentarios.analisar(canal_c, cs)["temas"] if not t["ja_feito"]][:5]
         except Exception:
+            pass
+    pautas = os.path.join(canais.base_dir(), "pautas", f"{chave}.json")
+    if os.path.exists(pautas):
+        try:
+            with open(pautas, encoding="utf-8") as fh:
+                p = json.load(fh)
+            if (hoje - datetime.date.fromisoformat(p["data"])).days <= 14:       # pauta velha não é pauta
+                d["pautas"] = p.get("videos", [])[:5]
+                d["pautas_data"] = p["data"]
+        except (OSError, ValueError, KeyError):
             pass
     d["acao"] = o_que_fazer(d, hoje)
     return d
@@ -239,6 +249,12 @@ def bloco(d):
             out.append("".join(f'<p class="aviso">{e(x)}</p>' for x in a["avisos"]))
     else:
         out.append('<p class="mut">Ainda sem dados. Com o @ gravado, rode <code>painel.py --atualizar</code>.</p>')
+    if d.get("pautas"):
+        out.append(f'<h3>Explodiram no nicho <span class="mut" style="font-weight:400">'
+                   f'(pautas.py, {e(d.get("pautas_data"))})</span></h3><table><tr><th>vídeo</th><th>canal</th>'
+                   '<th>múltiplo</th></tr>' + "".join(
+                       f'<tr><td>{e(p["titulo"])}</td><td>{e(p["canal"])}</td><td class="n">{br(p["multiplo"], 1)}x</td></tr>'
+                       for p in d["pautas"]) + "</table>")
     if d["temas"]:
         out.append("<h3>Temas pedidos nos comentários</h3><ul>" + "".join(
             f'<li>{e(t["tema"])} <span class="mut">({t["pedidos"]} pedido(s))</span></li>' for t in d["temas"]) + "</ul>")

@@ -3,6 +3,27 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.8.0 · 6 de dezembro de 2026
+
+### Novo
+
+- **`pautas.py` (`/yt-viral`, `yt pautas`)**: os vídeos que explodiram no nicho
+  nos últimos 30 dias, pelo múltiplo sobre o normal do próprio canal, com a
+  fórmula do título e o que se repete entre eles. Longos e Shorts separados;
+  só canais em português. O resultado aparece no painel e entra no
+  `/yt-plano`.
+- **Comando único `yt`** (`yt.py`, `yt.bat`, `yt`): todas as ferramentas com
+  verbos em português (`yt painel`, `yt pautas culinaria`, `yt gancho ...`), e
+  `yt auditar CANAL`, que faz a auditoria pública completa (números,
+  thumbnails e comentários) numa pasta só. O `@` é opcional.
+- **Instalação com dois cliques**: `instalar.bat` (Windows) e `instalar.sh`
+  (Mac e Linux) instalam o yt-dlp e o Pillow, criam o comando `yt` e rodam a
+  verificação.
+- **Rotina semanal** (`yt rotina instalar | rodar | remover | status`): agenda no
+  Agendador de Tarefas do Windows ou no cron a coleta dos canais, os
+  comentários, a conferência, as pautas do nicho e o painel. Grava
+  `rotina.log`.
+
 ## 1.7.2 · 6 de dezembro de 2026
 
 ### Segurança, para todo mundo que usa o pacote

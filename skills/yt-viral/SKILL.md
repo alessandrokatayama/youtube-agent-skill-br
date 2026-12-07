@@ -17,6 +17,25 @@ Leia esse arquivo antes de começar: ele diz como descobrir o canal (o que o
 usuário disse, senão o ativo, senão pergunte), que o canal vai na primeira
 linha da resposta, e que vale rodar `canais.py nicho` e ler o `voz.md` dele.
 
+## O que está explodindo agora
+
+Para "o que está bombando no meu nicho" sem lista de canais, rode o caçador de
+pautas (nesta pasta; usa o yt-dlp):
+
+```bash
+python3 pautas.py culinaria                       # últimos 30 dias, vídeos longos
+python3 pautas.py culinaria --termos "bolo de pote" --dias 15 --canal bia
+python3 pautas.py games --formato short
+```
+
+Ele busca os vídeos recentes do nicho, acha o normal de cada canal e mostra os
+que fizeram 3 vezes ou mais esse normal, com a fórmula do título e os traços
+que se repetem. Só canais em português entram. Use o assunto e a embalagem como
+ponto de partida, escritos no ângulo e na voz do canal do usuário: título
+copiado e molde repetido são a regra de conteúdo inautêntico.
+
+## O swipe de canais escolhidos
+
 View bruta mede o tamanho do canal, não a ideia. Este ranking usa o **múltiplo
 sobre a mediana do próprio canal**, que é a única versão da pergunta que fala
 do vídeo.

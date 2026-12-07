@@ -53,50 +53,69 @@ python3 canais.py nicho
 
 ## Do zero ao primeiro vídeo
 
-Para quem vai criar um canal novo, nesta ordem (no Windows, `python` no lugar
-de `python3`; e o `@` do canal sempre entre aspas no PowerShell):
+Para quem vai criar um canal novo, nesta ordem:
 
-1. **Instale e confira.** Baixe o pacote, instale o yt-dlp e o Pillow e rode a
-   verificação:
-   ```bash
-   python3 -m pip install yt-dlp pillow
-   python3 verificar.py
-   ```
+1. **Instale com dois cliques.** No Windows, dê dois cliques no `instalar.bat`
+   (precisa do Python, de python.org, com "Add python.exe to PATH" marcado). No
+   Mac ou no Linux, rode `./instalar.sh`. Ele instala o yt-dlp e o Pillow, cria
+   o comando `yt` para usar de qualquer pasta e roda a verificação. Feche e
+   abra o terminal depois.
 2. **Cadastre o canal com o assunto, com as suas palavras.**
    ```bash
-   python3 skills/yt-canais/canais.py criar bolo-da-bia --nicho "receitas de bolo" --arroba "@bolodabia"
-   python3 skills/yt-canais/canais.py nicho bolo-da-bia
+   yt canal criar bolo-da-bia --nicho "receitas de bolo" --arroba bolodabia
+   yt canal nicho bolo-da-bia
    ```
    O segundo comando mostra os cuidados do nicho, o que conta como prova, os
    formatos e as fórmulas de gancho que costumam combinar.
 3. **Escreva a voz do canal.** Peça ao Claude: "preenche o voz.md do
    bolo-da-bia" (`/yt-canais`), ou mande três vídeos parecidos com o que você
    quer.
-4. **Estude o nicho.** Audite dois ou três canais de referência
-   (`resultado.py --coletar "@canal"`, `thumb.py --json canal-publico.json
-   --baixar` e `comentarios.py --coletar "@canal"`) e peça ao Claude o
-   `/yt-viral` para montar o swipe dos destaques.
+4. **Estude o nicho.**
+   ```bash
+   yt pautas culinaria                 # o que explodiu no nicho nos últimos 30 dias
+   yt auditar canaldereferencia        # números, thumbnails e comentários de um canal
+   ```
+   E peça ao Claude o `/yt-viral` para montar o swipe dos destaques.
 5. **Primeiro vídeo.** `/yt-plano` para a semana, `/yt-roteiro` (gancho e
    roteiro), `/yt-titulo` (título e thumbnail), `/yt-seo` (descrição) e
    `/yt-capitulos`. No "publica", a skill grava a linha no `historico.md` com as
    notas; depois do upload, acrescente o id do vídeo.
 
-## Toda semana
+O `@` do canal é opcional no `yt`: `yt auditar bolodabia` funciona igual, e
+assim o PowerShell não atrapalha. `yt ajuda` lista tudo.
 
-1. `python3 skills/yt-canais/painel.py --atualizar --abrir`: a página com todos
-   os seus canais e uma linha "o que fazer agora" em cada um.
-2. Aos 7 e aos 28 dias de cada vídeo: `conferir.py` com o `canal-publico.json`
-   (ou a exportação do Studio) e o `--canal`. Diz se a nota acertou no seu canal.
-3. Uma vez por semana: `comentarios.py --coletar "@seu-canal" --canal seu-canal`
-   para os temas pedidos e os golpes.
-4. Com 10 vídeos ou mais, exporte o Studio e rode `resultado.py` e a
-   `/yt-retencao`: os números do Studio (CTR, retenção) valem mais que os
-   públicos.
+## Toda semana, sozinho
+
+```bash
+yt rotina instalar                     # toda segunda às 8h (ou --dia sex --hora 19:00)
+```
+
+Agenda no Agendador de Tarefas do Windows (ou no cron, no Mac e no Linux) a
+rotina que, para cada canal com `@`: baixa os dados públicos, lê os
+comentários, confere a nota dos vídeos com histórico, procura as pautas do
+nicho e refaz o painel. O computador precisa estar ligado no horário. Você só
+abre o `painel.html`. `yt rotina rodar` faz na hora, `yt rotina status` mostra
+a última execução e `yt rotina remover` tira o agendamento.
+
+Com 10 vídeos ou mais, exporte o Studio e rode `yt resultado` e a
+`/yt-retencao`: os números do Studio (CTR, retenção) valem mais que os públicos.
+
+## O que explodiu no nicho
+
+```bash
+yt pautas culinaria
+yt pautas games --formato short --dias 15
+```
+
+Busca os vídeos recentes do nicho, acha o normal de cada canal e mostra os que
+fizeram 3 vezes ou mais esse normal: um vídeo de 300 mil num canal que costuma
+fazer 5 mil. Mostra a fórmula do título de cada um e o que se repete entre eles.
+Só canais em português entram, e o resultado aparece também no painel.
 
 ## O painel dos seus canais
 
 ```bash
-python3 skills/yt-canais/painel.py --atualizar --abrir
+yt painel --atualizar --abrir
 ```
 
 Grava `painel.html` na pasta dos canais e abre no navegador. Para cada canal:
