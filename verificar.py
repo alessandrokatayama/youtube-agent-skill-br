@@ -85,7 +85,7 @@ def checar_canais():
     base = canais.base_dir()
     if not os.path.isdir(base):
         estados.append(linha("AVISO", f"pasta dos canais ainda não existe ({base})",
-                             f"crie o primeiro canal: yt canal criar meu-canal --nicho \"assunto\" --arroba meucanal"))
+                             "crie o primeiro canal: yt canal criar meu-canal --nicho \"assunto\" --arroba meucanal"))
         return estados
     try:
         teste = os.path.join(base, ".verificar")
@@ -99,7 +99,7 @@ def checar_canais():
     ativo = canais.ativo()
     if not todos:
         estados.append(linha("AVISO", "nenhum canal criado",
-                             f"yt canal criar meu-canal --nicho \"assunto do canal\" --arroba meucanal"))
+                             "yt canal criar meu-canal --nicho \"assunto do canal\" --arroba meucanal"))
     elif not ativo:
         estados.append(linha("AVISO", f"{len(todos)} canal(is), nenhum ativo",
                              f"yt canal usar {todos[0]}"))
