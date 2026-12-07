@@ -62,5 +62,10 @@ verdade, meça o seu nicho (`calibrar.py nicho <nicho>`) e mande o
 
 1. Atualize o `CHANGELOG.md` (a entrada da versão nova fica no topo, com data).
 2. Alinhe a versão em `.claude-plugin/plugin.json` (um teste falha se divergir).
-3. Rode os testes e o lint: `python3 -m pytest -q` e `ruff check skills/ tests/ verificar.py`.
+3. Rode os testes e o lint: `python3 -m pytest -q` e `ruff check skills/ tests/ app/ verificar.py yt.py empacotar.py`.
 4. Abra o PR, revise, faça o merge e crie a tag `vX.Y.Z` na main.
+5. Gere os ZIPs (`python3 empacotar.py`) e publique a versão no GitHub com o
+   `instalar.bat` e os 13 ZIPs anexados:
+   `gh release create vX.Y.Z instalar.bat dist/*.zip --title "vX.Y.Z" --notes "..."`.
+   Os links "releases/latest/download/instalar.bat" do README e do guia sempre
+   apontam para a versão mais nova.

@@ -1,6 +1,6 @@
 # Começar do zero no Claude
 
-Para quem nunca usou o Claude nem o terminal. Siga na ordem: em uns 20
+Para quem nunca usou o Claude nem o terminal. Siga na ordem: em uns 15
 minutos você está conversando com o seu assistente de YouTube.
 
 ## Qual caminho escolher
@@ -26,42 +26,37 @@ parte de escrita.
 2. Baixe o app em [claude.com/download](https://claude.com/download), instale
    e entre com a sua conta.
 
-### 2. Instale o Python
+### 2. Baixe e rode o instalador (um arquivo só)
 
-1. Baixe em [python.org/downloads](https://www.python.org/downloads/).
-2. Na primeira tela do instalador, **marque "Add python.exe to PATH"**. Sem
-   isso, nada funciona. Depois clique em "Install Now".
+1. Baixe o **[instalar.bat](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest/download/instalar.bat)**.
+2. Dê **dois cliques** nele. Se o Windows mostrar "O Windows protegeu o
+   computador", clique em **Mais informações** e depois em **Executar assim
+   mesmo** (o aviso aparece para todo arquivo baixado da internet).
+3. Espere a janela mostrar **PRONTO**. Na primeira vez leva alguns minutos.
 
-### 3. Baixe o pacote
+Ele faz tudo sozinho:
 
-1. Abra [github.com/alessandrokatayama/youtube-agent-skill-br](https://github.com/alessandrokatayama/youtube-agent-skill-br).
-2. Clique no botão verde **Code** e depois em **Download ZIP**.
-3. Clique com o botão direito no arquivo baixado, **Extrair tudo**, e escolha
-   uma pasta fácil, por exemplo `Documentos\youtube-agent-skill-br`.
+- instala o Python, se o computador não tiver;
+- baixa o pacote para a pasta `youtube-agent-skill-br` do seu usuário;
+- instala o que as ferramentas usam para ler o YouTube e analisar thumbnails;
+- coloca as 13 skills no Claude;
+- confere tudo no fim.
 
-### 4. Rode o instalador
+Para atualizar no futuro, rode o mesmo `instalar.bat` de novo.
 
-Na pasta extraída, dê **dois cliques em `instalar.bat`** (no Mac, peça ao
-Claude no passo 5 para rodar o `instalar.sh`). Ele instala o que falta e no
-fim mostra "Tudo pronto". Se aparecer algum aviso, siga o que ele mesmo diz.
+No Mac: baixe o pacote (botão verde **Code** → **Download ZIP** no
+[GitHub](https://github.com/alessandrokatayama/youtube-agent-skill-br)),
+extraia, abra a pasta na aba Code do Claude e peça "roda o instalar.sh e
+instala as skills desta pasta".
 
-### 5. Ligue as skills no Claude
+### 3. Abra o Claude
 
-1. Abra o app do Claude e clique na aba **Code**, no alto da barra lateral.
+1. Abra o app do Claude (se já estava aberto, feche e abra de novo) e clique
+   na aba **Code**, no alto da barra lateral.
 2. Embaixo da caixa de mensagem, escolha o ambiente **Local** e, no botão de
-   pasta, **Open folder…** → a pasta `youtube-agent-skill-br`.
-3. Cole esta mensagem e envie:
+   pasta, **Open folder…** → uma pasta sua (pode ser a `Documentos`).
 
-   ```
-   Instale as treze skills desta pasta (skills/yt-*) na minha pasta pessoal
-   de skills do Claude, para eu usar em qualquer conversa. Depois rode o
-   verificar.py e me diga se está tudo certo.
-   ```
-
-4. Se o Claude pedir permissão para copiar arquivos ou rodar comandos, leia e
-   aprove. Quando ele terminar, feche e abra o app.
-
-### 6. Crie o seu canal
+### 4. Crie o seu canal
 
 Abra uma conversa nova na aba Code e fale normalmente:
 
@@ -79,7 +74,7 @@ quero: (cole os links)
 Tem mais de um canal? Crie cada um do mesmo jeito. Para trocar: "agora vamos
 trabalhar no canal X".
 
-### 7. Use no dia a dia
+### 5. Use no dia a dia
 
 Peça com as suas palavras, ou digite `/` para ver as skills:
 
@@ -101,14 +96,13 @@ Nada é publicado sozinho: o Claude prepara, você revisa e publica no YouTube.
 
 1. Em [claude.ai](https://claude.ai), vá em **Configurações → Capacidades** e
    ligue **Execução de código e criação de arquivos**.
-2. Baixe o pacote (passo 3 do caminho A) e extraia.
-3. Dentro da pasta `skills`, clique com o botão direito em cada pasta que
-   quiser usar (por exemplo `yt-roteiro`, `yt-titulo`, `yt-seo`, `yt-humano`)
-   → **Compactar para arquivo ZIP**. Não renomeie as pastas.
-4. No claude.ai, vá em **Personalizar → Skills**, clique em **+** →
+2. Na [página da versão mais nova](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest), baixe os ZIPs das skills que quiser
+   usar (por exemplo `yt-roteiro.zip`, `yt-titulo.zip`, `yt-seo.zip`,
+   `yt-humano.zip`). Não precisa abrir nem mudar nada neles.
+3. No claude.ai, vá em **Personalizar → Skills**, clique em **+** →
    **Criar skill** → **Enviar uma skill** e envie cada ZIP. Ligue cada uma na
    lista.
-5. Numa conversa, peça: "Faz o roteiro de um vídeo sobre bolo de cenoura".
+4. Numa conversa, peça: "Faz o roteiro de um vídeo sobre bolo de cenoura".
 
 O que não funciona por este caminho: ler números de canais, pautas do nicho,
 painel e rotina, porque o Claude no navegador não acessa o YouTube nem o seu
@@ -118,11 +112,11 @@ computador.
 
 ## Deu problema?
 
-- **"Python não encontrado"**: instale de novo marcando "Add python.exe to PATH".
+- **O instalador não conseguiu instalar o Python**: ele abre a página do
+  Python; instale marcando "Add python.exe to PATH" e rode o `instalar.bat` de novo.
 - **A aba Code pede para assinar**: ela só existe nos planos pagos.
-- **O Claude não acha as skills**: feche e abra o app depois do passo 5; digite
-  `/yt` na caixa de mensagem para ver se elas aparecem.
-- **Atualizar para a versão nova**: na aba Code, com a pasta aberta, peça
-  "atualiza o pacote e reinstala as skills".
+- **O Claude não acha as skills**: feche e abra o app; digite `/yt` na caixa
+  de mensagem para ver se elas aparecem.
+- **Atualizar para a versão nova**: rode o `instalar.bat` de novo.
 - **Qualquer outra coisa**: copie a mensagem de erro e cole na conversa. O
   Claude explica e resolve.

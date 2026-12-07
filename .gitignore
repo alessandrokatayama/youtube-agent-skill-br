@@ -20,3 +20,4 @@ painel.html
 *.zip
 auditorias/
 rotina.log
+dist/

@@ -3,6 +3,20 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.11.0 · 7 de dezembro de 2026
+
+### Novo
+
+- **Instalador único do Windows**: o `instalar.bat` sozinho faz tudo. Instala
+  o Python se faltar (pelo winget, sem pedir senha de administrador), baixa ou
+  atualiza o pacote (git, ou o ZIP do GitHub quando não há git), instala o
+  yt-dlp e o Pillow, coloca as 13 skills na pasta de skills do Claude, cria o
+  comando `yt` e roda a verificação. Baixe só ele, pela página de versões, e
+  rode de novo para atualizar.
+- **ZIPs prontos para o Claude no navegador** na página de versões, feitos pelo
+  `empacotar.py`: ninguém precisa compactar pasta.
+- `docs/comecar-no-claude.md` reescrito em cima do instalador único.
+
 ## 1.10.0 · 7 de dezembro de 2026
 
 ### Novo

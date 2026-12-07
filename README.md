@@ -58,11 +58,11 @@ python3 canais.py nicho
 
 Para quem vai criar um canal novo, nesta ordem:
 
-1. **Instale com dois cliques.** No Windows, dê dois cliques no `instalar.bat`
-   (precisa do Python, de python.org, com "Add python.exe to PATH" marcado). No
-   Mac ou no Linux, rode `./instalar.sh`. Ele instala o yt-dlp e o Pillow, cria
-   o comando `yt` para usar de qualquer pasta e roda a verificação. Feche e
-   abra o terminal depois.
+1. **Instale com dois cliques.** No Windows, baixe o
+   [`instalar.bat`](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest/download/instalar.bat) e dê dois cliques: ele instala o Python se faltar,
+   baixa o pacote, instala o yt-dlp e o Pillow, coloca as 13 skills no Claude,
+   cria o comando `yt` e confere tudo. Rode de novo para atualizar. No Mac ou
+   no Linux, baixe o pacote e rode `./instalar.sh`.
 2. **Cadastre o canal com o assunto, com as suas palavras.**
    ```bash
    yt canal criar bolo-da-bia --nicho "receitas de bolo" --arroba bolodabia
@@ -176,7 +176,13 @@ Veja [o que mudou](#o-que-mudou-em-relação-ao-original).
 
 ## Instalar
 
-Cole isto no Claude:
+**Windows, o jeito mais fácil:** baixe o [`instalar.bat`](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest/download/instalar.bat) e dê dois
+cliques. Ele faz tudo, inclusive instalar o Python. Passo a passo em [docs/comecar-no-claude.md](docs/comecar-no-claude.md).
+
+**Claude no navegador:** os 13 ZIPs prontos para enviar em Personalizar →
+Skills estão na [página da versão mais nova](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest).
+
+Ou cole isto no Claude:
 
 ```
 https://github.com/alessandrokatayama/youtube-agent-skill-br
@@ -740,6 +746,8 @@ skills/yt-canais/voz.md              modelo do perfil de voz, copiado para cada 
 skills/yt-canais/regras.md           as regras de plataforma e de publicidade, com data de revisão
 skills/yt-canais/regras.json         os números que os scripts usam
 app/youtube_agent.py                 as skills dentro do seu app, pelo Claude Agent SDK, um usuário isolado do outro
+instalar.bat                         instalador único do Windows (Python, pacote, skills no Claude, yt)
+empacotar.py                         os 13 ZIPs para o Claude no navegador (vão para a página de versões)
 app/servidor_exemplo.py              servidor HTTP de exemplo (FastAPI) para o app conversar com o agente
 exemplos/                            um canal fictício de culinária para testar tudo sem arquivo seu
 tests/                               os testes automáticos

@@ -117,3 +117,33 @@ def test_lancadores_existem():
     assert (RAIZ / "instalar.bat").read_bytes().count(b"\r\n") > 5
     if os.name != "nt":
         assert os.access(RAIZ / "yt", os.X_OK) and os.access(RAIZ / "instalar.sh", os.X_OK)
+
+
+def test_instalador_unico_faz_tudo():
+    bat = (RAIZ / "instalar.bat").read_bytes()
+    texto = bat.decode("ascii")                       # sem acento: o cmd do Windows não se perde
+    assert bat.count(b"\r\n") > 100 and b"\n" not in bat.replace(b"\r\n", b"")
+    linhas = texto.split("\r\n")
+    lanca = next(l for l in linhas if l.startswith("powershell "))
+    # tudo depois do PowerShell na MESMA linha: o instalador pode se atualizar enquanto roda
+    assert lanca.endswith("& echo. & pause & exit /b") and "%" not in lanca
+    assert linhas.index(lanca) < linhas.index(":POWERSHELL")
+    for passo in ("winget install --id Python.Python", "archive/refs/heads/main.zip", "git clone",
+                  "pip install", "'.claude\\skills'", "verificar.py", "WindowsApps"):
+        assert passo in texto, passo
+
+
+def test_zips_para_o_navegador(tmp_path):
+    import importlib.util
+    import zipfile
+    spec = importlib.util.spec_from_file_location("empacotar", RAIZ / "empacotar.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    feitos = m.empacotar(str(tmp_path))
+    assert len(feitos) == 13
+    for f in feitos:
+        nome = os.path.basename(f)[:-4]
+        with zipfile.ZipFile(f) as z:
+            nomes = z.namelist()
+        assert f"{nome}/SKILL.md" in nomes
+        assert all(n.startswith(nome + "/") and "\\" not in n and "__pycache__" not in n for n in nomes)
