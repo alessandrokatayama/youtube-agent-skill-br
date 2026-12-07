@@ -48,5 +48,22 @@
   "horas_novos": 8000,
   "shorts_views_novos": 20000000,
   "shorts_receita_atuais": 10000000
+ },
+ "estudo_nicho": {
+  "nota": "Régua inicial do estudo de nicho (nicho.py). Demanda = mediana de views dos 20 primeiros resultados da busca. Concorrência soma pontos: inscritos dos canais do topo, quantos canais pequenos aparecem e quanto os maiores ocupam o topo. Ajuste quando houver medição.",
+  "demanda_alta": 100000,
+  "demanda_media": 20000,
+  "canal_pequeno": 10000,
+  "inscritos_altos": 1000000,
+  "inscritos_medios": 200000,
+  "pequenos_muitos": 0.4,
+  "pequenos_poucos": 0.1,
+  "concentracao_alta": 0.5,
+  "horario_idade_minima_dias": 7,
+  "horario_minimo_por_dia": 4,
+  "fuso": "America/Sao_Paulo (UTC-3, sem horário de verão desde 2019)",
+  "pequeno_views": 2000,
+  "views_altas": 200000,
+  "views_medias": 30000
  }
 }

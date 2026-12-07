@@ -115,6 +115,23 @@ fizeram 3 vezes ou mais esse normal: um vídeo de 300 mil num canal que costuma
 fazer 5 mil. Mostra a fórmula do título de cada um e o que se repete entre eles.
 Só canais em português entram, e o resultado aparece também no painel.
 
+## Concorrência, sub-nichos e melhor horário
+
+```bash
+yt nicho estudo culinaria                       # o nicho e 6 sub-nichos, com concorrência
+yt nicho estudo --canal bia --sub "bolo no pote" # mede também uma ideia sua
+yt nicho horarios --canal bia                   # dia e hora de publicar
+```
+
+O estudo mostra, para o nicho e para pelo menos cinco sub-nichos, a demanda
+(views medianas no topo da busca), a concorrência (alta, média ou baixa, pelos
+inscritos dos canais do topo, quantos canais pequenos aparecem e quanto três
+canais ocupam o topo) e uma leitura ("boa entrada", "difícil para canal novo",
+"pouca procura"). Com isso o criador decide se fica no nicho, foca num
+sub-nicho ou muda. Os horários mostram em que dias e horas (de Brasília) os
+concorrentes publicam e em quais os vídeos deles renderam mais, e sugerem um
+dia, uma hora e um dia com menos disputa. Os dois aparecem no painel.
+
 ## O painel dos seus canais
 
 ```bash

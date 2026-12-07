@@ -41,6 +41,7 @@ FERRAMENTAS = {
     "canal": (os.path.join(S, "yt-canais", "canais.py"), "cria, lista, troca e configura canais"),
     "painel": (os.path.join(S, "yt-canais", "painel.py"), "todos os seus canais numa página"),
     "pautas": (os.path.join(S, "yt-viral", "pautas.py"), "o que explodiu no nicho"),
+    "nicho": (os.path.join(S, "yt-viral", "nicho.py"), "concorrência, sub-nichos e melhor dia e hora de publicar"),
     "swipe": (os.path.join(S, "yt-viral", "swipe.py"), "ranking de vídeos de canais escolhidos"),
     "gancho": (os.path.join(S, "yt-roteiro", "gancho.py"), "nota do gancho"),
     "roteiro": (os.path.join(S, "yt-roteiro", "batidas.py"), "mapa de batidas do roteiro"),

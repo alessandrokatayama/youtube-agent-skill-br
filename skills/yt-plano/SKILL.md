@@ -40,8 +40,10 @@ realmente tem esta semana**, e **o que já está meio pronto**.
    do próprio canal. Um assunto que aparece ali e nos pedidos dos comentários é
    o primeiro candidato da semana.
 4. **Não presuma o dia.** O dia e o horário vêm do Studio ("Quando seu público
-   está no YouTube"), no horário de Brasília. Se o usuário não sabe, peça para
-   ele olhar; não chute terça às 18h.
+   está no YouTube"), no horário de Brasília. Canal novo, sem esse dado: use a
+   sugestão do `../yt-viral/nicho.py horarios --canal NOME` (dias e horas em que
+   os concorrentes publicam e em que renderam mais), dizendo que é ponto de
+   partida. Sem nenhum dos dois, pergunte; não chute terça às 18h.
 5. **Nunca invente número.** Meta de views ou de inscritos só se o usuário der.
 
 ## O formato da semana

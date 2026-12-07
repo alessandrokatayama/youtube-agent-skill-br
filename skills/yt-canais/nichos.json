@@ -43,6 +43,50 @@
     "receita fácil",
     "como fazer bolo caseiro",
     "receita de almoço simples"
+   ],
+   "subnichos": [
+    {
+     "nome": "Bolos e confeitaria caseira",
+     "busca": [
+      "bolo caseiro fácil",
+      "confeitaria para vender"
+     ]
+    },
+    {
+     "nome": "Marmita e comida da semana",
+     "busca": [
+      "marmita da semana",
+      "marmitas congeladas"
+     ]
+    },
+    {
+     "nome": "Receitas baratas",
+     "busca": [
+      "receita barata",
+      "almoço econômico"
+     ]
+    },
+    {
+     "nome": "Air fryer",
+     "busca": [
+      "receita air fryer",
+      "air fryer fácil"
+     ]
+    },
+    {
+     "nome": "Doces para vender",
+     "busca": [
+      "doces para vender",
+      "brigadeiro gourmet para vender"
+     ]
+    },
+    {
+     "nome": "Fitness e low carb",
+     "busca": [
+      "receita fit fácil",
+      "receita low carb"
+     ]
+    }
    ]
   },
   "financas": {
@@ -86,6 +130,50 @@
     "educação financeira",
     "como investir dinheiro",
     "sair das dívidas"
+   ],
+   "subnichos": [
+    {
+     "nome": "Sair das dívidas",
+     "busca": [
+      "como sair das dívidas",
+      "renegociar dívidas"
+     ]
+    },
+    {
+     "nome": "Investir pouco dinheiro",
+     "busca": [
+      "investir com pouco dinheiro",
+      "primeiro investimento"
+     ]
+    },
+    {
+     "nome": "Renda extra",
+     "busca": [
+      "renda extra em casa",
+      "como ganhar dinheiro extra"
+     ]
+    },
+    {
+     "nome": "Dividendos e FIIs",
+     "busca": [
+      "fundos imobiliários para iniciantes",
+      "ações que pagam dividendos"
+     ]
+    },
+    {
+     "nome": "Finanças do casal e da família",
+     "busca": [
+      "finanças do casal",
+      "organizar dinheiro da família"
+     ]
+    },
+    {
+     "nome": "Aposentadoria e INSS",
+     "busca": [
+      "aposentadoria INSS regras",
+      "como se aposentar"
+     ]
+    }
    ]
   },
   "saude-fitness": {
@@ -131,6 +219,50 @@
     "treino em casa",
     "como emagrecer com saúde",
     "musculação iniciante"
+   ],
+   "subnichos": [
+    {
+     "nome": "Treino em casa",
+     "busca": [
+      "treino em casa iniciante",
+      "treino sem equipamento"
+     ]
+    },
+    {
+     "nome": "Musculação para iniciantes",
+     "busca": [
+      "musculação iniciante ficha",
+      "treino de academia iniciante"
+     ]
+    },
+    {
+     "nome": "Treino depois dos 40",
+     "busca": [
+      "treino depois dos 40",
+      "exercício para idosos"
+     ]
+    },
+    {
+     "nome": "Corrida",
+     "busca": [
+      "corrida para iniciantes",
+      "como começar a correr"
+     ]
+    },
+    {
+     "nome": "Alimentação e dieta",
+     "busca": [
+      "dieta para emagrecer cardápio",
+      "o que comer para ganhar massa"
+     ]
+    },
+    {
+     "nome": "Mobilidade e dor nas costas",
+     "busca": [
+      "alongamento dor nas costas",
+      "exercícios de mobilidade"
+     ]
+    }
    ]
   },
   "beleza-moda": {
@@ -172,6 +304,50 @@
     "maquiagem tutorial",
     "skincare rotina",
     "cabelo cacheado finalização"
+   ],
+   "subnichos": [
+    {
+     "nome": "Cabelo cacheado e crespo",
+     "busca": [
+      "cabelo cacheado finalização",
+      "transição capilar"
+     ]
+    },
+    {
+     "nome": "Maquiagem para iniciantes",
+     "busca": [
+      "maquiagem para iniciantes",
+      "maquiagem simples do dia a dia"
+     ]
+    },
+    {
+     "nome": "Skincare acessível",
+     "busca": [
+      "skincare barato",
+      "rotina de skincare iniciante"
+     ]
+    },
+    {
+     "nome": "Moda acima dos 40",
+     "busca": [
+      "moda depois dos 40",
+      "looks para mulher madura"
+     ]
+    },
+    {
+     "nome": "Moda masculina",
+     "busca": [
+      "moda masculina dicas",
+      "como se vestir melhor homem"
+     ]
+    },
+    {
+     "nome": "Unhas",
+     "busca": [
+      "unhas decoradas fáceis",
+      "como fazer unha em casa"
+     ]
+    }
    ]
   },
   "games": {
@@ -216,6 +392,50 @@
     "gameplay português",
     "minecraft português",
     "free fire dicas"
+   ],
+   "subnichos": [
+    {
+     "nome": "Minecraft",
+     "busca": [
+      "minecraft português",
+      "minecraft sobrevivência"
+     ]
+    },
+    {
+     "nome": "Free Fire",
+     "busca": [
+      "free fire dicas",
+      "free fire atualização"
+     ]
+    },
+    {
+     "nome": "Jogos de terror",
+     "busca": [
+      "jogo de terror gameplay português",
+      "terror indie gameplay"
+     ]
+    },
+    {
+     "nome": "Roblox",
+     "busca": [
+      "roblox português",
+      "roblox jogos"
+     ]
+    },
+    {
+     "nome": "Jogos retrô",
+     "busca": [
+      "jogos retrô",
+      "jogos antigos nostalgia"
+     ]
+    },
+    {
+     "nome": "Notícias e lançamentos",
+     "busca": [
+      "notícias de games",
+      "lançamentos de jogos"
+     ]
+    }
    ]
   },
   "educacao": {
@@ -261,6 +481,50 @@
     "aula enem",
     "matemática para concurso",
     "redação nota mil"
+   ],
+   "subnichos": [
+    {
+     "nome": "ENEM",
+     "busca": [
+      "aula enem",
+      "revisão enem"
+     ]
+    },
+    {
+     "nome": "Concursos públicos",
+     "busca": [
+      "concurso público como estudar",
+      "aula para concurso"
+     ]
+    },
+    {
+     "nome": "Redação",
+     "busca": [
+      "redação nota mil",
+      "como fazer redação"
+     ]
+    },
+    {
+     "nome": "Inglês",
+     "busca": [
+      "aprender inglês sozinho",
+      "inglês para iniciantes"
+     ]
+    },
+    {
+     "nome": "Matemática básica",
+     "busca": [
+      "matemática básica",
+      "matemática do zero"
+     ]
+    },
+    {
+     "nome": "Técnicas de estudo",
+     "busca": [
+      "como estudar sozinho",
+      "técnicas de estudo"
+     ]
+    }
    ]
   },
   "tecnologia": {
@@ -303,6 +567,50 @@
     "review celular",
     "inteligência artificial tutorial",
     "dicas de computador"
+   ],
+   "subnichos": [
+    {
+     "nome": "Inteligência artificial para o dia a dia",
+     "busca": [
+      "inteligência artificial tutorial",
+      "como usar inteligência artificial"
+     ]
+    },
+    {
+     "nome": "Celulares e reviews",
+     "busca": [
+      "review celular",
+      "melhor celular custo benefício"
+     ]
+    },
+    {
+     "nome": "Dicas de computador e Windows",
+     "busca": [
+      "dicas de computador",
+      "windows dicas"
+     ]
+    },
+    {
+     "nome": "Programação para iniciantes",
+     "busca": [
+      "programação para iniciantes",
+      "aprender programação do zero"
+     ]
+    },
+    {
+     "nome": "Excel e planilhas",
+     "busca": [
+      "excel para iniciantes",
+      "planilha excel"
+     ]
+    },
+    {
+     "nome": "Apps e produtividade no celular",
+     "busca": [
+      "aplicativos úteis",
+      "dicas de celular android"
+     ]
+    }
    ]
   },
   "viagem": {
@@ -344,6 +652,50 @@
     "vlog de viagem",
     "quanto custa viajar",
     "roteiro de viagem brasil"
+   ],
+   "subnichos": [
+    {
+     "nome": "Viajar barato",
+     "busca": [
+      "viajar barato",
+      "viagem econômica"
+     ]
+    },
+    {
+     "nome": "Roteiros no Brasil",
+     "busca": [
+      "roteiro de viagem brasil",
+      "o que fazer em"
+     ]
+    },
+    {
+     "nome": "Morar fora",
+     "busca": [
+      "morar fora do brasil",
+      "morar em portugal"
+     ]
+    },
+    {
+     "nome": "Motorhome e van life",
+     "busca": [
+      "motorhome viagem",
+      "vida na van"
+     ]
+    },
+    {
+     "nome": "Viagem com crianças",
+     "busca": [
+      "viagem com crianças",
+      "viajar com filhos"
+     ]
+    },
+    {
+     "nome": "Primeira viagem internacional",
+     "busca": [
+      "primeira viagem internacional",
+      "viagem internacional dicas"
+     ]
+    }
    ]
   },
   "esporte": {
@@ -388,6 +740,50 @@
     "análise tática futebol",
     "notícias do futebol",
     "história do futebol"
+   ],
+   "subnichos": [
+    {
+     "nome": "Análise tática",
+     "busca": [
+      "análise tática futebol",
+      "tática futebol explicada"
+     ]
+    },
+    {
+     "nome": "História do futebol",
+     "busca": [
+      "história do futebol",
+      "jogos históricos"
+     ]
+    },
+    {
+     "nome": "Futebol feminino",
+     "busca": [
+      "futebol feminino",
+      "seleção feminina"
+     ]
+    },
+    {
+     "nome": "Esportes de luta",
+     "busca": [
+      "mma notícias",
+      "jiu jitsu dicas"
+     ]
+    },
+    {
+     "nome": "Futebol de várzea",
+     "busca": [
+      "futebol de várzea",
+      "várzea"
+     ]
+    },
+    {
+     "nome": "Notícias de time",
+     "busca": [
+      "notícias do flamengo",
+      "notícias do corinthians"
+     ]
+    }
    ]
   },
   "entretenimento": {
@@ -432,6 +828,50 @@
     "react filme",
     "curiosidades séries",
     "humor esquete"
+   ],
+   "subnichos": [
+    {
+     "nome": "React",
+     "busca": [
+      "react filme",
+      "react vídeo"
+     ]
+    },
+    {
+     "nome": "Curiosidades de séries e filmes",
+     "busca": [
+      "curiosidades séries",
+      "curiosidades de filmes"
+     ]
+    },
+    {
+     "nome": "Anime",
+     "busca": [
+      "anime review",
+      "anime explicado"
+     ]
+    },
+    {
+     "nome": "Novelas",
+     "busca": [
+      "resumo novela",
+      "novela análise"
+     ]
+    },
+    {
+     "nome": "Humor e esquete",
+     "busca": [
+      "humor esquete",
+      "esquete de humor"
+     ]
+    },
+    {
+     "nome": "Fofoca de famosos",
+     "busca": [
+      "notícias de famosos",
+      "fofoca famosos"
+     ]
+    }
    ]
   },
   "noticias-politica": {
@@ -473,6 +913,50 @@
     "notícias do dia brasil",
     "entenda o caso política",
     "economia explicada"
+   ],
+   "subnichos": [
+    {
+     "nome": "Economia explicada",
+     "busca": [
+      "economia explicada",
+      "inflação explicada"
+     ]
+    },
+    {
+     "nome": "Política local",
+     "busca": [
+      "política da cidade",
+      "prefeitura notícias"
+     ]
+    },
+    {
+     "nome": "Notícias do dia",
+     "busca": [
+      "notícias do dia brasil",
+      "resumo das notícias"
+     ]
+    },
+    {
+     "nome": "Direito e leis do dia a dia",
+     "busca": [
+      "seus direitos",
+      "direito do consumidor"
+     ]
+    },
+    {
+     "nome": "Geopolítica",
+     "busca": [
+      "geopolítica explicada",
+      "guerra explicada"
+     ]
+    },
+    {
+     "nome": "Checagem de fatos",
+     "busca": [
+      "fake news checagem",
+      "verdade ou mentira"
+     ]
+    }
    ]
   },
   "infantil-familia": {
@@ -516,6 +1000,50 @@
     "maternidade dicas",
     "rotina com bebê",
     "brincadeiras para crianças"
+   ],
+   "subnichos": [
+    {
+     "nome": "Maternidade real",
+     "busca": [
+      "maternidade real",
+      "rotina de mãe"
+     ]
+    },
+    {
+     "nome": "Bebês",
+     "busca": [
+      "rotina com bebê",
+      "dicas para bebê"
+     ]
+    },
+    {
+     "nome": "Brincadeiras e atividades",
+     "busca": [
+      "brincadeiras para crianças",
+      "atividades para crianças em casa"
+     ]
+    },
+    {
+     "nome": "Educação dos filhos",
+     "busca": [
+      "educação dos filhos",
+      "como lidar com birra"
+     ]
+    },
+    {
+     "nome": "Gravidez",
+     "busca": [
+      "gravidez semana a semana",
+      "sintomas de gravidez"
+     ]
+    },
+    {
+     "nome": "Paternidade",
+     "busca": [
+      "paternidade",
+      "rotina de pai"
+     ]
+    }
    ]
   },
   "negocios-marketing": {
@@ -558,6 +1086,50 @@
     "como abrir um negócio",
     "marketing digital para pequenos negócios",
     "empreendedorismo"
+   ],
+   "subnichos": [
+    {
+     "nome": "Abrir pequeno negócio",
+     "busca": [
+      "como abrir um negócio",
+      "negócio com pouco dinheiro"
+     ]
+    },
+    {
+     "nome": "Instagram para negócios",
+     "busca": [
+      "instagram para negócios",
+      "como vender no instagram"
+     ]
+    },
+    {
+     "nome": "MEI",
+     "busca": [
+      "mei como abrir",
+      "mei impostos"
+     ]
+    },
+    {
+     "nome": "Vendas",
+     "busca": [
+      "técnicas de vendas",
+      "como vender mais"
+     ]
+    },
+    {
+     "nome": "Carreira e emprego",
+     "busca": [
+      "entrevista de emprego dicas",
+      "currículo como fazer"
+     ]
+    },
+    {
+     "nome": "Marketing digital",
+     "busca": [
+      "marketing digital para iniciantes",
+      "tráfego pago"
+     ]
+    }
    ]
   },
   "religiao": {
@@ -599,6 +1171,50 @@
     "pregação",
     "estudo bíblico",
     "oração da manhã"
+   ],
+   "subnichos": [
+    {
+     "nome": "Estudo bíblico",
+     "busca": [
+      "estudo bíblico",
+      "estudo bíblico livro"
+     ]
+    },
+    {
+     "nome": "Oração diária",
+     "busca": [
+      "oração da manhã",
+      "oração da noite"
+     ]
+    },
+    {
+     "nome": "Pregação",
+     "busca": [
+      "pregação",
+      "pregação forte"
+     ]
+    },
+    {
+     "nome": "Louvor e adoração",
+     "busca": [
+      "louvor",
+      "adoração"
+     ]
+    },
+    {
+     "nome": "Devocional",
+     "busca": [
+      "devocional diário",
+      "palavra do dia"
+     ]
+    },
+    {
+     "nome": "Histórias bíblicas para crianças",
+     "busca": [
+      "histórias bíblicas para crianças",
+      "bíblia infantil"
+     ]
+    }
    ]
   },
   "pets": {
@@ -638,6 +1254,50 @@
     "adestramento de cachorro",
     "comportamento de gatos",
     "cuidados com pets"
+   ],
+   "subnichos": [
+    {
+     "nome": "Adestramento de cachorro",
+     "busca": [
+      "adestramento de cachorro",
+      "como ensinar cachorro"
+     ]
+    },
+    {
+     "nome": "Comportamento de gatos",
+     "busca": [
+      "comportamento de gatos",
+      "gato dicas"
+     ]
+    },
+    {
+     "nome": "Saúde e cuidados",
+     "busca": [
+      "cuidados com cachorro",
+      "vacinas cachorro"
+     ]
+    },
+    {
+     "nome": "Raças",
+     "busca": [
+      "raças de cachorro",
+      "qual raça escolher"
+     ]
+    },
+    {
+     "nome": "Alimentação natural",
+     "busca": [
+      "alimentação natural para cachorro",
+      "comida para cachorro caseira"
+     ]
+    },
+    {
+     "nome": "Pets exóticos e aves",
+     "busca": [
+      "calopsita cuidados",
+      "peixes aquário iniciante"
+     ]
+    }
    ]
   },
   "casa-diy": {
@@ -677,6 +1337,50 @@
     "reforma barata",
     "decoração de casa",
     "faça você mesmo"
+   ],
+   "subnichos": [
+    {
+     "nome": "Reforma barata",
+     "busca": [
+      "reforma barata",
+      "reforma gastando pouco"
+     ]
+    },
+    {
+     "nome": "Decoração de apartamento pequeno",
+     "busca": [
+      "decoração apartamento pequeno",
+      "decorar casa alugada"
+     ]
+    },
+    {
+     "nome": "Organização da casa",
+     "busca": [
+      "organização da casa",
+      "como organizar guarda roupa"
+     ]
+    },
+    {
+     "nome": "Limpeza",
+     "busca": [
+      "dicas de limpeza",
+      "faxina"
+     ]
+    },
+    {
+     "nome": "Marcenaria e faça você mesmo",
+     "busca": [
+      "marcenaria iniciante",
+      "faça você mesmo móveis"
+     ]
+    },
+    {
+     "nome": "Jardinagem e plantas",
+     "busca": [
+      "plantas em casa",
+      "jardinagem para iniciantes"
+     ]
+    }
    ]
   },
   "carros": {
@@ -716,6 +1420,50 @@
     "avaliação de carro",
     "mecânica automotiva",
     "carro usado vale a pena"
+   ],
+   "subnichos": [
+    {
+     "nome": "Carro usado",
+     "busca": [
+      "carro usado vale a pena",
+      "carro usado barato"
+     ]
+    },
+    {
+     "nome": "Mecânica para leigos",
+     "busca": [
+      "mecânica automotiva",
+      "manutenção do carro"
+     ]
+    },
+    {
+     "nome": "Motos",
+     "busca": [
+      "moto para iniciante",
+      "avaliação de moto"
+     ]
+    },
+    {
+     "nome": "Carro elétrico",
+     "busca": [
+      "carro elétrico vale a pena",
+      "carro elétrico brasil"
+     ]
+    },
+    {
+     "nome": "Avaliação de carro novo",
+     "busca": [
+      "avaliação de carro",
+      "test drive"
+     ]
+    },
+    {
+     "nome": "Caminhão e estrada",
+     "busca": [
+      "vida de caminhoneiro",
+      "caminhão"
+     ]
+    }
    ]
   },
   "musica": {
@@ -756,6 +1504,50 @@
     "aula de violão",
     "cover acústico",
     "como cantar melhor"
+   ],
+   "subnichos": [
+    {
+     "nome": "Violão para iniciantes",
+     "busca": [
+      "aula de violão",
+      "violão iniciante"
+     ]
+    },
+    {
+     "nome": "Canto",
+     "busca": [
+      "como cantar melhor",
+      "aula de canto"
+     ]
+    },
+    {
+     "nome": "Teclado e piano",
+     "busca": [
+      "aula de teclado",
+      "piano iniciante"
+     ]
+    },
+    {
+     "nome": "Covers",
+     "busca": [
+      "cover acústico",
+      "cover"
+     ]
+    },
+    {
+     "nome": "Produção musical",
+     "busca": [
+      "produção musical iniciante",
+      "como fazer beat"
+     ]
+    },
+    {
+     "nome": "História da música e análises",
+     "busca": [
+      "história da música",
+      "análise de música"
+     ]
+    }
    ]
   },
   "ciencia": {
@@ -796,6 +1588,50 @@
     "documentário história",
     "curiosidades ciência",
     "história do mundo"
+   ],
+   "subnichos": [
+    {
+     "nome": "História do Brasil",
+     "busca": [
+      "história do brasil",
+      "brasil império"
+     ]
+    },
+    {
+     "nome": "História mundial",
+     "busca": [
+      "história do mundo",
+      "segunda guerra"
+     ]
+    },
+    {
+     "nome": "Espaço e astronomia",
+     "busca": [
+      "astronomia",
+      "universo explicado"
+     ]
+    },
+    {
+     "nome": "Mistérios e curiosidades",
+     "busca": [
+      "mistérios",
+      "curiosidades incríveis"
+     ]
+    },
+    {
+     "nome": "Ciência do dia a dia",
+     "busca": [
+      "ciência do dia a dia",
+      "por que acontece"
+     ]
+    },
+    {
+     "nome": "Arqueologia e civilizações",
+     "busca": [
+      "civilizações antigas",
+      "arqueologia"
+     ]
+    }
    ]
   },
   "crimes-reais": {
@@ -839,6 +1675,50 @@
     "caso real crime documentário",
     "true crime brasil caso",
     "caso policial que chocou o brasil"
+   ],
+   "subnichos": [
+    {
+     "nome": "Casos brasileiros",
+     "busca": [
+      "caso real crime brasil",
+      "caso que chocou o brasil"
+     ]
+    },
+    {
+     "nome": "Casos internacionais",
+     "busca": [
+      "caso real internacional",
+      "true crime"
+     ]
+    },
+    {
+     "nome": "Desaparecimentos",
+     "busca": [
+      "desaparecimento caso",
+      "caso de desaparecimento"
+     ]
+    },
+    {
+     "nome": "Golpes e fraudes",
+     "busca": [
+      "golpe caso real",
+      "golpista caso"
+     ]
+    },
+    {
+     "nome": "Casos não resolvidos",
+     "busca": [
+      "caso não resolvido",
+      "mistério não resolvido"
+     ]
+    },
+    {
+     "nome": "Investigação e perícia",
+     "busca": [
+      "perícia criminal",
+      "investigação criminal"
+     ]
+    }
    ]
   },
   "cortes-podcast": {
@@ -876,6 +1756,50 @@
     "cortes podcast",
     "corte podcast entrevista",
     "melhores momentos podcast"
+   ],
+   "subnichos": [
+    {
+     "nome": "Cortes de humor",
+     "busca": [
+      "cortes podcast humor",
+      "corte engraçado podcast"
+     ]
+    },
+    {
+     "nome": "Cortes de negócios e dinheiro",
+     "busca": [
+      "corte podcast empreendedor",
+      "corte podcast dinheiro"
+     ]
+    },
+    {
+     "nome": "Cortes de histórias",
+     "busca": [
+      "corte podcast história",
+      "história bizarra podcast"
+     ]
+    },
+    {
+     "nome": "Cortes de esporte",
+     "busca": [
+      "corte podcast futebol",
+      "podcast esporte corte"
+     ]
+    },
+    {
+     "nome": "Cortes de relacionamento",
+     "busca": [
+      "corte podcast relacionamento",
+      "podcast namoro corte"
+     ]
+    },
+    {
+     "nome": "Cortes de ciência e mistério",
+     "busca": [
+      "corte podcast ciência",
+      "podcast mistério corte"
+     ]
+    }
    ]
   },
   "agro": {
@@ -924,6 +1848,50 @@
     "vida na roça",
     "fazenda gado",
     "agro brasil produtor rural"
+   ],
+   "subnichos": [
+    {
+     "nome": "Vida na roça",
+     "busca": [
+      "vida na roça",
+      "rotina na roça"
+     ]
+    },
+    {
+     "nome": "Gado de leite e corte",
+     "busca": [
+      "gado de leite",
+      "gado de corte"
+     ]
+    },
+    {
+     "nome": "Horta e plantio",
+     "busca": [
+      "horta em casa",
+      "como plantar"
+     ]
+    },
+    {
+     "nome": "Galinhas e pequenos animais",
+     "busca": [
+      "criação de galinha",
+      "galinha caipira"
+     ]
+    },
+    {
+     "nome": "Máquinas agrícolas",
+     "busca": [
+      "trator",
+      "máquinas agrícolas"
+     ]
+    },
+    {
+     "nome": "Sítio e chácara",
+     "busca": [
+      "comprar sítio",
+      "chácara reforma"
+     ]
+    }
    ]
   },
   "desenvolvimento-pessoal": {
@@ -967,6 +1935,50 @@
     "como ter disciplina",
     "produtividade rotina",
     "desenvolvimento pessoal hábitos"
+   ],
+   "subnichos": [
+    {
+     "nome": "Disciplina e hábitos",
+     "busca": [
+      "como ter disciplina",
+      "hábitos para mudar de vida"
+     ]
+    },
+    {
+     "nome": "Produtividade",
+     "busca": [
+      "produtividade rotina",
+      "como ser produtivo"
+     ]
+    },
+    {
+     "nome": "Ansiedade e emoções",
+     "busca": [
+      "como controlar a ansiedade",
+      "inteligência emocional"
+     ]
+    },
+    {
+     "nome": "Leitura e resumos de livros",
+     "busca": [
+      "resumo de livro",
+      "livros que mudaram minha vida"
+     ]
+    },
+    {
+     "nome": "Rotina da manhã",
+     "busca": [
+      "rotina da manhã",
+      "acordar cedo"
+     ]
+    },
+    {
+     "nome": "Autoestima",
+     "busca": [
+      "autoestima",
+      "como ter autoconfiança"
+     ]
+    }
    ]
   },
   "relacionamentos": {
@@ -1010,6 +2022,50 @@
     "relacionamento conselhos",
     "namoro dicas casal",
     "sinais de relacionamento"
+   ],
+   "subnichos": [
+    {
+     "nome": "Namoro",
+     "busca": [
+      "namoro dicas casal",
+      "dicas de namoro"
+     ]
+    },
+    {
+     "nome": "Casamento",
+     "busca": [
+      "casamento dicas",
+      "casamento feliz"
+     ]
+    },
+    {
+     "nome": "Fim de relacionamento",
+     "busca": [
+      "como superar um término",
+      "fim de relacionamento"
+     ]
+    },
+    {
+     "nome": "Paquera e conquista",
+     "busca": [
+      "como conquistar",
+      "sinais de interesse"
+     ]
+    },
+    {
+     "nome": "Família e convivência",
+     "busca": [
+      "relação com a família",
+      "convivência familiar"
+     ]
+    },
+    {
+     "nome": "Amizade",
+     "busca": [
+      "amizade verdadeira",
+      "amizade tóxica"
+     ]
+    }
    ]
   },
   "esoterismo": {
@@ -1054,6 +2110,50 @@
     "previsão signos mês",
     "tarô tiragem coletiva",
     "astrologia mapa astral"
+   ],
+   "subnichos": [
+    {
+     "nome": "Tarô coletivo",
+     "busca": [
+      "tarô tiragem coletiva",
+      "tarô do amor"
+     ]
+    },
+    {
+     "nome": "Signos e previsões",
+     "busca": [
+      "previsão signos mês",
+      "horóscopo da semana"
+     ]
+    },
+    {
+     "nome": "Mapa astral",
+     "busca": [
+      "astrologia mapa astral",
+      "mapa astral explicado"
+     ]
+    },
+    {
+     "nome": "Numerologia",
+     "busca": [
+      "numerologia",
+      "número do nome"
+     ]
+    },
+    {
+     "nome": "Cristais e energia",
+     "busca": [
+      "cristais significado",
+      "limpeza energética"
+     ]
+    },
+    {
+     "nome": "Espiritualidade",
+     "busca": [
+      "espiritualidade",
+      "sinais do universo"
+     ]
+    }
    ]
   },
   "outro": {
@@ -1065,7 +2165,8 @@
    "provas": "o que o próprio canal consegue mostrar na tela, com data",
    "formatos": [],
    "ganchos": [],
-   "busca": []
+   "busca": [],
+   "subnichos": []
   }
  }
 }

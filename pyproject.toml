@@ -1,6 +1,6 @@
 [project]
 name = "youtube-agent-skill-br"
-version = "1.11.1"
+version = "1.12.0"
 description = "Skills de YouTube para o Claude em português do Brasil: roteiro, título e thumbnail, cortes, retenção, Shorts, capítulos, publi (CONAR) e vários canais."
 requires-python = ">=3.10"
 dependencies = []

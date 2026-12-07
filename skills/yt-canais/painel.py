@@ -27,6 +27,7 @@ import html
 import json
 import os
 import pathlib
+import re
 import sys
 import webbrowser
 
@@ -133,6 +134,19 @@ def dados_canal(nome, hoje):
                 d["pautas"] = p.get("videos", [])[:5]
                 d["pautas_data"] = p["data"]
         except (OSError, ValueError, KeyError):
+            pass
+    # estudo do nicho e melhor horário (nicho.py), se feitos nos últimos 60 dias
+    arq = re.sub(r"[^a-z0-9]+", "-", canais._dobrar(meta.get("assunto") if chave == "outro" and meta.get("assunto")
+                                                     else chave)).strip("-")[:60]
+    for chave_d, sufixo in (("estudo", ""), ("horarios", "-horarios")):
+        caminho = os.path.join(canais.base_dir(), "estudos", f"{arq}{sufixo}.json")
+        try:
+            with open(caminho, encoding="utf-8") as fh:
+                x = json.load(fh)
+            idade = (hoje - datetime.date.fromtimestamp(os.path.getmtime(caminho))).days
+            if idade <= 60:
+                d[chave_d] = x
+        except (OSError, ValueError):
             pass
     d["acao"] = o_que_fazer(d, hoje)
     return d
@@ -257,6 +271,19 @@ def bloco(d):
                    '<th>múltiplo</th></tr>' + "".join(
                        f'<tr><td>{e(p["titulo"])}</td><td>{e(p["canal"])}</td><td class="n">{br(p["multiplo"], 1)}x</td></tr>'
                        for p in d["pautas"]) + "</table>")
+    est = (d.get("estudo") or {}).get("principal")
+    if est:
+        subs = [m for m in d["estudo"].get("subnichos", [])][:3]
+        out.append(f'<h3>Nicho <span class="mut" style="font-weight:400">(nicho.py estudo, {e(d["estudo"].get("data"))})</span></h3>'
+                   f'<p>Demanda {e(est.get("demanda_nivel"))}, concorrência {e(est.get("concorrencia"))}. {e(est.get("veredito", ""))}.</p>'
+                   + ("<p class=\"mut\">Melhores sub-nichos agora: " + e("; ".join(
+                       f'{m["nome"]} (demanda {m.get("demanda_nivel")}, concorrência {m.get("concorrencia")})' for m in subs)) + "</p>"
+                      if subs else ""))
+    hor = (d.get("horarios") or {}).get("sugestao")
+    if hor:
+        out.append(f'<p><b>Publicar:</b> {e(hor["dia"])}, perto das {e(hor["hora"])} (horário de Brasília)'
+                   + (f'; com menos disputa: {e(hor["dia_com_menos_disputa"])}' if hor.get("dia_com_menos_disputa") else "")
+                   + ' <span class="mut">(nicho.py horarios)</span></p>')
     if d["temas"]:
         out.append("<h3>Temas pedidos nos comentários</h3><ul>" + "".join(
             f'<li>{e(t["tema"])} <span class="mut">({t["pedidos"]} pedido(s))</span></li>' for t in d["temas"]) + "</ul>")
@@ -291,7 +318,12 @@ def resumo_json(d):
             "atualizado": d.get("atualizado"), "videos": a.get("videos"),
             "dias_desde_o_ultimo": const.get("dias_desde_o_ultimo"), "atrasado": const.get("atrasado"),
             "melhores": topo, "temas_pedidos": [t.get("tema") for t in d["temas"]],
-            "pautas": [p.get("titulo") for p in d["pautas"]], "erro": d.get("erro")}
+            "pautas": [p.get("titulo") for p in d["pautas"]],
+            "concorrencia": ((d.get("estudo") or {}).get("principal") or {}).get("concorrencia"),
+            "demanda": ((d.get("estudo") or {}).get("principal") or {}).get("demanda_nivel"),
+            "subnichos": [{"nome": m["nome"], "demanda": m.get("demanda_nivel"), "concorrencia": m.get("concorrencia"),
+                           "veredito": m.get("veredito")} for m in (d.get("estudo") or {}).get("subnichos", [])],
+            "publicar": (d.get("horarios") or {}).get("sugestao"), "erro": d.get("erro")}
 
 
 def main():

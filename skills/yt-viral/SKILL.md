@@ -34,6 +34,45 @@ que se repetem. Só canais em português entram. Use o assunto e a embalagem com
 ponto de partida, escritos no ângulo e na voz do canal do usuário: título
 copiado e molde repetido são a regra de conteúdo inautêntico.
 
+## Estudo do nicho: concorrência e sub-nichos
+
+Para "esse nicho é muito concorrido?", "qual sub-nicho escolher?", "vale mudar
+de nicho?", ou logo depois de criar um canal, rode o estudo (usa o yt-dlp; leva
+alguns minutos):
+
+```bash
+python3 nicho.py estudo culinaria                   # o nicho e os 6 sub-nichos da lista
+python3 nicho.py estudo --canal bia                 # o nicho do canal; grava estudo-nicho.md na pasta dele
+python3 nicho.py estudo culinaria --sub "bolo no pote" --sub "torta salgada"   # mede ideias do usuário junto
+python3 nicho.py estudo "aquarismo plantado"        # assunto fora da lista: sub-nichos tirados dos títulos
+```
+
+Para cada linha (o nicho geral e pelo menos cinco sub-nichos) ele mostra a
+**demanda** (views medianas dos primeiros resultados da busca), a
+**concorrência** (alta, média ou baixa, somando: inscritos dos canais do topo,
+quantos canais pequenos aparecem e quanto três canais ocupam o topo) e a
+leitura ("boa entrada", "difícil para canal novo", "pouca procura"). Só canais
+em português entram. Apresente a tabela, diga as duas ou três melhores
+entradas e devolva a decisão ao criador: **continua no nicho, foca num
+sub-nicho, ou muda?** Se ele mudar, `canais.py definir NOME --nicho ...`.
+Nunca diga que um nicho "vai dar certo": a tabela compara opções, não garante
+resultado.
+
+## Melhor dia e hora de publicar
+
+```bash
+python3 nicho.py horarios culinaria                 # dias e horas dos concorrentes e a sugestão
+python3 nicho.py horarios --canal bia               # usa os concorrentes do estudo salvo; grava horarios.md
+```
+
+Ele lê a hora exata dos últimos vídeos longos dos concorrentes em português
+(horário de Brasília), mostra em que dias e horas cada um publica e em quais
+os vídeos renderam acima do normal do próprio canal, e sugere um dia, uma hora
+e um dia com menos disputa. Diga sempre as duas ressalvas: o horário pesa
+menos que título, thumbnail e constância; e, quando o canal tiver público, o
+Studio ("Quando seus espectadores estão no YouTube") vale mais que esta
+sugestão.
+
 ## O swipe de canais escolhidos
 
 View bruta mede o tamanho do canal, não a ideia. Este ranking usa o **múltiplo

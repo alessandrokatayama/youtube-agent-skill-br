@@ -3,6 +3,30 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.12.0 · 7 de dezembro de 2026
+
+### Novo
+
+- **Estudo do nicho** (`nicho.py estudo`, `yt nicho estudo`): demanda e
+  concorrência (alta, média ou baixa) do nicho e de pelo menos cinco
+  sub-nichos, com as métricas de cada um: views medianas no topo da busca,
+  inscritos medianos dos canais do topo, parcela de canais pequenos, quanto
+  três canais ocupam o topo, canais estrangeiros e um exemplo de canal pequeno
+  que cresceu ali. Ordena pela melhor entrada para canal novo. `--sub` mede
+  ideias do criador junto; assunto fora da lista ganha sub-nichos tirados dos
+  títulos mais vistos. A régua fica em `regras.json` ("estudo_nicho").
+- **Seis sub-nichos por nicho** no `nichos.json`, com termos de busca em
+  português, nos 25 nichos.
+- **Melhor dia e hora de publicar** (`nicho.py horarios`): lê a hora exata dos
+  últimos vídeos longos dos concorrentes, em horário de Brasília, mostra dia e
+  hora de cada um, em quais os vídeos renderam acima do normal do canal, e
+  sugere dia, hora e um dia com menos disputa. Deixa de fora lives e vídeos da
+  última semana.
+- O painel mostra concorrência, melhores sub-nichos e o horário sugerido de
+  cada canal; o `painel.py --json` (e o app) traz `concorrencia`, `demanda`,
+  `subnichos` e `publicar`.
+- `/yt-plano` usa o horário sugerido para canal novo, sem dado do Studio.
+
 ## 1.11.1 · 7 de dezembro de 2026
 
 ### Corrigido

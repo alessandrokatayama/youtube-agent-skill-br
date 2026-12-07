@@ -80,6 +80,12 @@ Pergunte numa mensagem só:
 Depois rode `canais.py criar` e preencha o voz.md do canal, de preferência a
 partir de três vídeos reais.
 
+Ofereça em seguida o **estudo do nicho** (`../yt-viral/nicho.py estudo --canal
+NOME`): concorrência alta, média ou baixa do nicho e de pelo menos cinco
+sub-nichos, com as métricas, para o criador decidir se fica no nicho, foca num
+sub-nicho ou muda. E o `nicho.py horarios --canal NOME` para o dia e a hora de
+publicar.
+
 O primeiro canal criado vira o ativo sozinho. Com mais de um, use `--usar` ou
 `canais.py usar`.
 
