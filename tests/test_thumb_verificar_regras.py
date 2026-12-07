@@ -201,7 +201,7 @@ def verificar(env):
 def test_verificar_sem_canal_aponta_o_proximo_passo(tmp_path):
     r = verificar({"YT_BR_DIR": str(tmp_path / "nada")})
     assert r.returncode == 0, r.stdout + r.stderr
-    assert "Python" in r.stdout and "canais.py criar" in r.stdout
+    assert "Python" in r.stdout and "yt canal criar" in r.stdout
     assert "aviso(s) acima" in r.stdout
 
 

@@ -85,7 +85,7 @@ def checar_canais():
     base = canais.base_dir()
     if not os.path.isdir(base):
         estados.append(linha("AVISO", f"pasta dos canais ainda não existe ({base})",
-                             f"crie o primeiro canal: {PY} skills/yt-canais/canais.py criar meu-canal --nicho \"assunto\""))
+                             f"crie o primeiro canal: yt canal criar meu-canal --nicho \"assunto\" --arroba meucanal"))
         return estados
     try:
         teste = os.path.join(base, ".verificar")
@@ -99,17 +99,17 @@ def checar_canais():
     ativo = canais.ativo()
     if not todos:
         estados.append(linha("AVISO", "nenhum canal criado",
-                             f"{PY} skills/yt-canais/canais.py criar meu-canal --nicho \"assunto do canal\""))
+                             f"yt canal criar meu-canal --nicho \"assunto do canal\" --arroba meucanal"))
     elif not ativo:
         estados.append(linha("AVISO", f"{len(todos)} canal(is), nenhum ativo",
-                             f"{PY} skills/yt-canais/canais.py usar {todos[0]}"))
+                             f"yt canal usar {todos[0]}"))
     else:
         m = canais.ler_meta(ativo)
         if m.get("nicho"):
             estados.append(linha("OK", f"canal ativo: {ativo}, nicho {m['nicho']}"))
         else:
             estados.append(linha("AVISO", f"canal ativo: {ativo}, sem nicho",
-                                 f"{PY} skills/yt-canais/canais.py definir {ativo} --nicho \"assunto do canal\""))
+                                 f"yt canal definir {ativo} --nicho \"assunto do canal\""))
         f = canais.faixas_gancho(canal=ativo)
         estados.append(linha("OK", f"faixas do gancho: OK {f['ok']}, FORTE {f['forte']}", f["origem"]))
     return estados
@@ -163,12 +163,21 @@ def checar_git():
                  "git reset --hard origin/main; git branch --set-upstream-to=origin/main")
 
 
+def checar_yt():
+    """O comando yt no PATH (o instalar.bat/instalar.sh põe)."""
+    if shutil.which("yt"):
+        return linha("OK", "comando yt disponível em qualquer pasta")
+    inst = "instalar.bat" if os.name == "nt" else "./instalar.sh"
+    return linha("AVISO", "comando yt ainda não está no PATH",
+                 f"rode o {inst} uma vez e abra um terminal novo (ou use {PY} yt.py nesta pasta)")
+
+
 def checar_terminal():
     if os.name != "nt":
         return None
     if os.environ.get("PSModulePath"):
-        linha("DICA", "PowerShell: escreva o @ do canal entre aspas",
-              'python skills\\yt-auditoria\\resultado.py --coletar "@canal"   (sem aspas, o PowerShell apaga o nome)')
+        linha("DICA", "PowerShell: no comando yt, escreva o canal sem @ (yt auditar meucanal)",
+              "o PowerShell apaga uma palavra que começa com @; com os scripts diretos, use aspas: \"@canal\"")
     linha("DICA", "Windows: para gravar a saída num arquivo, use a opção --saida das ferramentas",
           "o > do PowerShell grava em UTF-16; as ferramentas leem, mas outros programas podem não ler")
     return "DICA"
@@ -178,7 +187,7 @@ def main():
     print(f"\n  VERIFICAÇÃO  ·  {platform.system()} {platform.release()}  ·  {AQUI}\n")
     estados = [checar_python(), checar_ytdlp(), checar_pillow()]
     estados += checar_canais()
-    estados += [checar_regras(), checar_credenciais(), checar_git()]
+    estados += [checar_regras(), checar_credenciais(), checar_git(), checar_yt()]
     checar_terminal()
     erros = estados.count("ERRO")
     faltas = estados.count("FALTA")
@@ -192,7 +201,7 @@ def main():
             print(f"  Pronto para o básico. {faltas} item(ns) opcional(is) faltando (veja FALTA acima).{extra}")
         else:
             print("  Tudo pronto." + extra)
-        print(f"  Próximo passo: {PY} skills/yt-canais/painel.py --atualizar --abrir")
+        print("  Próximo passo: yt painel --atualizar --abrir   (yt ajuda lista tudo)")
     sys.exit(1 if erros else 0)
 
 

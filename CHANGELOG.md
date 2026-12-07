@@ -3,6 +3,14 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.8.1 · 7 de dezembro de 2026
+
+### Corrigido
+
+- `verificar.py` sugere os comandos novos (`yt canal criar`, `yt painel`) em vez
+  dos caminhos longos, confere se o comando `yt` está no PATH, e a dica do
+  PowerShell diz para escrever o canal sem `@` no `yt`.
+
 ## 1.8.0 · 6 de dezembro de 2026
 
 ### Novo
