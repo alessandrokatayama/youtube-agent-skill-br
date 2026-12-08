@@ -3,6 +3,17 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.12.2 · 8 de dezembro de 2026
+
+### Corrigido
+
+- A 1.12.1 pedia a página do YouTube em português para tudo, e nessa página o
+  yt-dlp lê errado os números ("1,2 mi de visualizações" vira 1): o tamanho dos
+  canais caiu para "~60 views/vídeo", todo canal virou pequeno e todo
+  sub-nicho virou "concorrência baixa". Agora views e inscritos vêm sempre da
+  leitura normal; a versão em português só é usada para conferir o idioma de
+  um canal que parece estrangeiro (título traduzido para o inglês).
+
 ## 1.12.1 · 8 de dezembro de 2026
 
 ### Corrigido (primeiro teste real, culinária)

@@ -193,13 +193,35 @@ def test_sem_inscritos_o_tamanho_vem_das_views(tmp_path):
     assert boa["concorrencia"] in ("baixa", "média") and boa["demanda_nivel"] == "alta"
 
 
-def test_pede_os_titulos_em_portugues(exe, tmp_path):
+def test_numeros_nunca_vem_da_pagina_em_portugues(tmp_path):
+    """Com lang=pt o yt-dlp lê "1,2 mi de visualizações" como 1: views e inscritos vêm da leitura
+    normal, e a versão em português só confere o idioma de canal que parece estrangeiro."""
+    f = tmp_path / "trad.py"
+    f.write_text("""import sys, json
+pt = "youtube:lang=pt" in sys.argv
+if pt:
+    es = [{"id": f"v{i}", "title": f"Frango na air fryer crocante e fácil {i}", "view_count": 3} for i in range(10)]
+    print(json.dumps({"channel": "Canal BR", "channel_follower_count": 1, "entries": es}))
+else:
+    es = [{"id": f"v{i}", "title": f"Crispy chicken in the air fryer, easy and quick {i}", "view_count": 50000}
+          for i in range(10)]
+    print(json.dumps({"channel": "Canal BR", "channel_follower_count": 250000, "entries": es}))
+""", encoding="utf-8")
+    i = nicho.info_canal([sys.executable, str(f)], "https://www.youtube.com/@br", {})
+    assert i["idioma"] == "pt" and i["titulos_traduzidos"]
+    assert i["mediana"] == 50000 and i["inscritos"] == 250000
+
+
+def test_busca_e_canal_em_portugues_nao_pedem_a_pagina_em_portugues(exe, tmp_path):
     log = tmp_path / "args.txt"
     f = tmp_path / "espiao.py"
     f.write_text(f"import sys, json\nopen({str(log)!r}, 'a').write(' '.join(sys.argv[1:]) + '\\n')\n"
-                 "print(json.dumps({'entries': []}))\n", encoding="utf-8")
-    nicho.buscar([sys.executable, str(f)], "air fryer")
-    assert "youtube:lang=pt" in log.read_text()
+                 "print(json.dumps({'entries': [{'id': 'a', 'title': 'Como fazer o bolo de cenoura da vovó', "
+                 "'view_count': 10}]*5}))\n", encoding="utf-8")
+    e = [sys.executable, str(f)]
+    nicho.buscar(e, "air fryer")
+    nicho.info_canal(e, "https://www.youtube.com/@x", {})
+    assert "lang=pt" not in log.read_text()
 
 
 def test_sem_dados_diz_o_motivo(exe):

@@ -70,11 +70,14 @@ def slug(t):
 
 # ------------------------------------------------------------------ coleta
 
-PT = ["--extractor-args", "youtube:lang=pt"]   # títulos na versão em português, quando o canal tiver
+# Títulos na versão em português. SÓ para conferir o idioma: com a página em português, o yt-dlp
+# lê errado os números ("1,2 mi de visualizações" vira 1), então views e inscritos vêm sempre
+# da leitura normal.
+PT = ["--extractor-args", "youtube:lang=pt"]
 
 
-def rodar_json(exe, args):
-    args = PT + args
+def rodar_json(exe, args, em_portugues=False):
+    args = (PT if em_portugues else []) + args
     r = subprocess.run(exe + args, capture_output=True, text=True, encoding="utf-8", errors="replace")
     try:
         return json.loads(r.stdout)
@@ -104,9 +107,17 @@ def info_canal(exe, url, cache):
     d = rodar_json(exe, ["--flat-playlist", "-J", "--no-warnings", "--playlist-end", "15", url + "/videos"]) or {}
     vids = [e for e in d.get("entries") or [] if isinstance(e, dict) and e.get("view_count") is not None]
     nome = re.sub(r"\s+-\s+(?:Videos|Vídeos)$", "", d.get("channel") or d.get("uploader") or d.get("title") or url)
+    lingua = idioma([v.get("title") or "" for v in vids]) if vids else "?"
+    traduzido = False
+    if lingua not in ("pt", "?"):
+        # canal brasileiro com título traduzido (comum em "air fryer"): confere na versão em português
+        d2 = rodar_json(exe, ["--flat-playlist", "-J", "--no-warnings", "--playlist-end", "15", url + "/videos"],
+                        em_portugues=True) or {}
+        if idioma([e.get("title") or "" for e in d2.get("entries") or [] if isinstance(e, dict)]) == "pt":
+            lingua, traduzido = "pt", True
     info = {"url": url, "nome": nome, "inscritos": d.get("channel_follower_count"),
             "mediana": round(statistics.median(v["view_count"] for v in vids)) if vids else None,
-            "idioma": idioma([v.get("title") or "" for v in vids]) if vids else "?"}
+            "idioma": lingua, "titulos_traduzidos": traduzido}
     cache[url] = info
     return info
 
