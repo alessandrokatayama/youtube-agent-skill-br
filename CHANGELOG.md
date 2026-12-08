@@ -3,6 +3,21 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.12.1 · 8 de dezembro de 2026
+
+### Corrigido (primeiro teste real, culinária)
+
+- O estudo pede ao YouTube os títulos em português: canal brasileiro com
+  título traduzido para o inglês (comum em "air fryer") era lido como
+  estrangeiro e o sub-nicho ficava sem medida.
+- Quando não dá para medir, a leitura diz o motivo (canais em outro idioma ou
+  dados que o YouTube não devolveu); a coluna mostra "-" em vez de "~-".
+- A coluna de tamanho diz a unidade ("878 mil inscritos" ou "~39 mil
+  views/vídeo"), porque o YouTube nem sempre mostra os inscritos.
+- Horários: dia com menos de 4 vídeos aparece como "poucos vídeos, não conta"
+  (o domingo com 1 vídeo e 23 vezes o normal); a hora sugerida também exige 4
+  vídeos; a sugestão diz quanto rendeu e em quantos vídeos.
+
 ## 1.12.0 · 7 de dezembro de 2026
 
 ### Novo

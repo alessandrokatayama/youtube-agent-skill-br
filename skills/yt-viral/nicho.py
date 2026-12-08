@@ -70,7 +70,11 @@ def slug(t):
 
 # ------------------------------------------------------------------ coleta
 
+PT = ["--extractor-args", "youtube:lang=pt"]   # títulos na versão em português, quando o canal tiver
+
+
 def rodar_json(exe, args):
+    args = PT + args
     r = subprocess.run(exe + args, capture_output=True, text=True, encoding="utf-8", errors="replace")
     try:
         return json.loads(r.stdout)
@@ -172,7 +176,10 @@ def classificar(m, r):
                    else (r["views_altas"], r["views_medias"]))
     if tamanho is None:
         m["concorrencia"] = "?"
-        m["veredito"] = "sem canais em português suficientes no topo para medir"
+        fora = m.get("canais_estrangeiros") or 0
+        m["veredito"] = ("sem canais em português suficientes no topo para medir"
+                         + (f" ({fora} de {m.get('canais_no_topo', 0)} canais do topo com títulos em outro idioma)"
+                            if fora else " (o YouTube não devolveu os dados dos canais; rode de novo mais tarde)"))
         m["oportunidade"] = -9
         return m
     pts = 0
@@ -290,7 +297,10 @@ def pct(x):
 
 def tamanho_txt(m):
     if m.get("tamanho_por") == "views":
-        return f"~{mil(m.get('mediana_views_canais'))} views/vídeo"
+        v = m.get("mediana_views_canais")
+        return "-" if v is None else f"~{mil(v)} views/vídeo"
+    if m.get("inscritos_mediana") is not None:
+        return f"{mil(m['inscritos_mediana'])} inscritos"
     return mil(m.get("inscritos_mediana"))
 
 
@@ -305,7 +315,7 @@ def para_markdown(e):
     p = e["principal"]
     out = [f"# Estudo do nicho: {e['nicho']} ({e['data']})", "",
            f"**O nicho:** demanda {p.get('demanda_nivel')} e concorrência {p.get('concorrencia')}. {p.get('veredito', '')}.",
-           "", "| Sub-nicho | Demanda (views medianas no topo) | Concorrência | Inscritos (mediana do topo) "
+           "", "| Sub-nicho | Demanda (views medianas no topo) | Concorrência | Tamanho dos canais do topo "
            "| Canais pequenos no topo | Topo nas mãos de 3 canais | Leitura |",
            "|---|---|---|---|---|---|---|", linha_tabela(dict(p, nome=f"**{e['nicho']} (geral)**"))]
     out += [linha_tabela(m) for m in e["subnichos"]]
@@ -378,14 +388,16 @@ def horarios(exe, concorrentes, hoje=None, r=None, por_canal=12):
     validos = [d for d in dias if d["videos"] >= minimo]
     if validos:
         melhor_dia = max(validos, key=lambda d: (d["multiplo_mediano"], d["videos"]))
-        base_dia = "rendeu mais para os concorrentes"
+        base_dia = (f"rendeu {br(melhor_dia['multiplo_mediano'])} vez(es) o normal "
+                    f"em {melhor_dia['videos']} vídeos dos concorrentes")
     else:
         melhor_dia = max(dias, key=lambda d: d["videos"])
         base_dia = "é quando eles mais publicam (poucos vídeos para comparar o resultado)"
-    hv = [h for h in horas if h["videos"] >= 3]
+    hv = [h for h in horas if h["videos"] >= minimo]
     if hv:
         melhor_hora = max(hv, key=lambda h: (h["multiplo_mediano"], h["videos"]))
-        base_hora = "rendeu mais"
+        base_hora = (f"rendeu {br(melhor_hora['multiplo_mediano'])} vez(es) o normal "
+                     f"em {melhor_hora['videos']} vídeos dos concorrentes")
     else:
         melhor_hora = max(horas, key=lambda h: h["videos"])
         base_hora = "é a hora mais comum"
@@ -395,6 +407,10 @@ def horarios(exe, concorrentes, hoje=None, r=None, por_canal=12):
             "sugestao": {"dia": melhor_dia["dia"], "por_que_dia": base_dia, "hora": melhor_hora["hora"],
                          "por_que_hora": base_hora, "dia_com_menos_disputa": menos["dia"] if menos else None},
             "fuso": "horário de Brasília"}
+
+
+def br(x):
+    return "-" if x is None else str(x).replace(".", ",")
 
 
 def horarios_markdown(nome, h):
@@ -408,7 +424,9 @@ def horarios_markdown(nome, h):
         out += [f"**Alternativa com menos disputa:** {s['dia_com_menos_disputa']}: os concorrentes publicam "
                 "pouco nesse dia e, quando publicam, o vídeo vai bem.", ""]
     out += ["| Dia | Vídeos dos concorrentes | Resultado (1,0 = normal do canal) |", "|---|---|---|"]
-    out += [f"| {d['dia']} | {d['videos']} | {str(d['multiplo_mediano']).replace('.', ',') if d['multiplo_mediano'] is not None else '-'} |"
+    minimo = REGUA_PADRAO["horario_minimo_por_dia"]
+    out += [f"| {d['dia']} | {d['videos']} | " + (br(d["multiplo_mediano"]) if d["videos"] >= minimo
+                                                    else f"{br(d['multiplo_mediano'])} (poucos vídeos, não conta)") + " |"
             for d in h["dias"]]
     top = sorted(h["horas"], key=lambda x: -x["videos"])[:6]
     out += ["", "**Horas em que mais publicam:** " + ", ".join(

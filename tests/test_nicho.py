@@ -191,3 +191,27 @@ def test_sem_inscritos_o_tamanho_vem_das_views(tmp_path):
     assert alta["tamanho_por"] == "views" and alta["concorrencia"] == "alta"
     boa = nicho.medir(exe2, ["bolo caseiro fácil"], {})
     assert boa["concorrencia"] in ("baixa", "média") and boa["demanda_nivel"] == "alta"
+
+
+def test_pede_os_titulos_em_portugues(exe, tmp_path):
+    log = tmp_path / "args.txt"
+    f = tmp_path / "espiao.py"
+    f.write_text(f"import sys, json\nopen({str(log)!r}, 'a').write(' '.join(sys.argv[1:]) + '\\n')\n"
+                 "print(json.dumps({'entries': []}))\n", encoding="utf-8")
+    nicho.buscar([sys.executable, str(f)], "air fryer")
+    assert "youtube:lang=pt" in log.read_text()
+
+
+def test_sem_dados_diz_o_motivo(exe):
+    m = nicho.medir(exe, ["pastel espanhol"], {})
+    assert "1 de 1 canais do topo com títulos em outro idioma" in m["veredito"]
+
+
+def test_dia_com_poucos_videos_nao_conta(exe):
+    conc = [{"nome": "Gigante", "url": "https://www.youtube.com/@gigante"},
+            {"nome": "Pequeno", "url": "https://www.youtube.com/@pequeno"}]
+    h = nicho.horarios(exe, conc, hoje=datetime.date(2026, 12, 7))
+    h["dias"][6] = {"dia": "domingo", "videos": 1, "multiplo_mediano": 23.22}
+    md = nicho.horarios_markdown("Culinária", h)
+    assert "| domingo | 1 | 23,22 (poucos vídeos, não conta) |" in md
+    assert "vez(es) o normal em" in md
