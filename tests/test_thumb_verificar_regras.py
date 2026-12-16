@@ -202,7 +202,9 @@ def test_verificar_sem_canal_aponta_o_proximo_passo(tmp_path):
     r = verificar({"YT_BR_DIR": str(tmp_path / "nada")})
     assert r.returncode == 0, r.stdout + r.stderr
     assert "Python" in r.stdout and "yt canal criar" in r.stdout
-    assert "aviso(s) acima" in r.stdout
+    # sem canal é a primeira vez, não um problema: INFO e o próximo passo, nunca AVISO
+    assert "INFO" in r.stdout and "Próximo passo: crie o primeiro canal" in r.stdout
+    assert "nenhum canal" not in "".join(l for l in r.stdout.splitlines() if "AVISO" in l)
 
 
 def test_verificar_com_canal_sem_nicho_avisa(tmp_path):

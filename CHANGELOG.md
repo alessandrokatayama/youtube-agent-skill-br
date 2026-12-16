@@ -3,6 +3,15 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.12.3 · 16 de dezembro de 2026
+
+### Corrigido
+
+- Um teste do `verificar.py` ainda esperava "aviso(s) acima" num computador
+  sem canal; desde a 1.11.1 isso é INFO, não aviso. No Linux ele passava por
+  acaso (outro aviso aparecia); no Windows falhava. Agora confere o INFO e o
+  próximo passo. Os testes voltam a passar nos três sistemas.
+
 ## 1.12.2 · 8 de dezembro de 2026
 
 ### Corrigido
