@@ -8,6 +8,7 @@ import pytest
 from conftest import carregar
 
 nicho = carregar("yt-viral/nicho.py")
+INSCRITOS_REAL = nicho.inscritos_da_pagina
 
 FALSO = r'''
 import json, sys, datetime
@@ -57,6 +58,12 @@ else:
     es.append({"id": "novo", "title": "novo", "view_count": 10, "timestamp": int(datetime.datetime(2026, 12, 5, tzinfo=datetime.timezone.utc).timestamp())})
     print(json.dumps({"entries": es}))
 '''
+
+
+@pytest.fixture(autouse=True)
+def sem_rede(monkeypatch):
+    """Nenhum teste abre o YouTube de verdade."""
+    monkeypatch.setattr(nicho, "inscritos_da_pagina", lambda *a, **k: None)
 
 
 @pytest.fixture
@@ -237,3 +244,37 @@ def test_dia_com_poucos_videos_nao_conta(exe):
     md = nicho.horarios_markdown("Culinária", h)
     assert "| domingo | 1 | 23,22 (poucos vídeos, não conta) |" in md
     assert "vez(es) o normal em" in md
+
+
+def test_numeros_como_o_youtube_escreve():
+    for texto, n in (("1,2 mi", 1200000), ("32,5 mil", 32500), ("840", 840), ("3 mi", 3000000),
+                     ("1.2M", 1200000), ("45K", 45000), ("1.234", 1234), ("47,4 milhões", 47400000),
+                     ("1 milhão", 1000000), ("2,1 bilhões", 2100000000)):
+        assert nicho.numero_br(texto) == n, texto
+
+
+def test_inscritos_da_pagina_quando_o_ytdlp_nao_traz(tmp_path, monkeypatch):
+    monkeypatch.setattr(nicho, "inscritos_da_pagina", INSCRITOS_REAL)   # a de verdade, com a página falsa
+    real = nicho
+    paginas = []
+
+    def abrir(u):
+        paginas.append(u)
+        return 'Se ainda nao é inscrito... meta de 100 mil inscritos! "accessibilityLabel":"632 mil inscritos, 322 vídeos"'
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x", abrir) == 632000     # o rótulo, não a descrição
+    assert paginas[0].endswith("/@x/videos?hl=pt-BR&gl=BR")
+    rot = '"accessibilityLabel":"{} inscritos, 1,9 mil vídeos"'
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x", lambda u: rot.format("47,4 milhões de")) == 47400000
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x", lambda u: rot.format("876")) == 876
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x",
+                                    lambda u: '"accessibilityLabel":"3.01M subscribers, 9 videos"') == 3010000
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x", lambda u: "nada") is None
+
+    def falha(u):
+        raise OSError("sem internet")
+    assert real.inscritos_da_pagina("https://www.youtube.com/@x", falha) is None
+    f = tmp_path / "semins.py"
+    f.write_text(FALSO.replace('"channel_follower_count": insc,', ''), encoding="utf-8")
+    i = real.info_canal([sys.executable, str(f)], "https://www.youtube.com/@gigante", {},
+                        abrir=lambda u: '"accessibilityLabel":"3 milhões de inscritos, 40 vídeos"')
+    assert i["inscritos"] == 3000000

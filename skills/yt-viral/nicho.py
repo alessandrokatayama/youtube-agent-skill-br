@@ -28,6 +28,7 @@ import statistics
 import subprocess
 import sys
 import unicodedata
+import urllib.request
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -100,7 +101,46 @@ def url_canal(e):
     return None
 
 
-def info_canal(exe, url, cache):
+def numero_br(t):
+    """'1,2 mi' -> 1200000; '47,4 milhões' -> 47400000; '32,5 mil' -> 32500; '840' -> 840; '1.2M' -> 1200000."""
+    m = re.search(r"([\d.,]+)\s*(milh(?:ão|ao|ões|oes)|bilh(?:ão|ao|ões|oes)|mil|mi|bi|k|m|b)?\b", t.lower())
+    if not m:
+        return None
+    u = m.group(2) or ""
+    u = "mi" if u.startswith("milh") else "bi" if u.startswith("bilh") else u
+    n, mult = m.group(1), {"mil": 1e3, "k": 1e3, "mi": 1e6, "m": 1e6, "bi": 1e9, "b": 1e9}.get(u, 1)
+    if mult == 1:
+        n = n.replace(".", "").replace(",", "")
+    elif "," in n:
+        n = n.replace(".", "").replace(",", ".")
+    try:
+        return round(float(n) * mult)
+    except ValueError:
+        return None
+
+
+def inscritos_da_pagina(url, abrir=None):
+    """Os inscritos lidos da página pública do canal, quando o yt-dlp não traz o número
+    (acontece em várias versões). Sem login; None se a página não disser."""
+    abrir = abrir or (lambda u: urllib.request.urlopen(urllib.request.Request(
+        u, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "pt-BR,pt;q=0.9"}), timeout=20)
+        .read().decode("utf-8", "replace"))
+    try:
+        # a aba de vídeos: o único número de inscritos nela é o do próprio canal
+        html = abrir(url.rstrip("/") + "/videos?hl=pt-BR&gl=BR")
+    except Exception:
+        return None
+    # o rótulo do cabeçalho: "accessibilityLabel":"632 mil inscritos, 322 vídeos" (a descrição do
+    # canal também pode falar em "inscritos", por isso o rótulo vem primeiro)
+    unid = r"(?:milh(?:ões|ão)|bilh(?:ões|ão)|mil|mi|bi)?"
+    m = (re.search(r'"accessibilityLabel"\s*:\s*"(\d[\d.,]*\s*' + unid + r')\s*(?:de\s*)?inscritos?\b', html, re.I)
+         or re.search(r'"(?:content|simpleText)"\s*:\s*"(\d[\d.,]*\s*' + unid + r')\s*(?:de\s*)?inscritos?\b', html, re.I)
+         or re.search(r'"(?:accessibilityLabel|content|simpleText)"\s*:\s*"(\d[\d.,]*\s*[KMB]?)\s*subscribers?\b',
+                      html, re.I))
+    return numero_br(m.group(1)) if m else None
+
+
+def info_canal(exe, url, cache, abrir=None):
     """Nome, inscritos, mediana de views e idioma de um canal (uma chamada, guardada no cache)."""
     if url in cache:
         return cache[url]
@@ -115,7 +155,10 @@ def info_canal(exe, url, cache):
                         em_portugues=True) or {}
         if idioma([e.get("title") or "" for e in d2.get("entries") or [] if isinstance(e, dict)]) == "pt":
             lingua, traduzido = "pt", True
-    info = {"url": url, "nome": nome, "inscritos": d.get("channel_follower_count"),
+    insc = d.get("channel_follower_count")
+    if insc is None and lingua in ("pt", "?"):
+        insc = inscritos_da_pagina(url, abrir)
+    info = {"url": url, "nome": nome, "inscritos": insc,
             "mediana": round(statistics.median(v["view_count"] for v in vids)) if vids else None,
             "idioma": lingua, "titulos_traduzidos": traduzido}
     cache[url] = info

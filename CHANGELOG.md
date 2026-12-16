@@ -3,6 +3,18 @@
 As versões seguem o formato MAIOR.MENOR.CORREÇÃO: MENOR traz ferramenta ou skill
 nova sem quebrar o que já funcionava; CORREÇÃO só conserta.
 
+## 1.12.4 · 16 de dezembro de 2026
+
+### Corrigido
+
+- O yt-dlp deixou de trazer os inscritos dos canais, e o estudo do nicho
+  passou a medir o tamanho de todos pela mediana de views. Isso subestima a
+  concorrência: a "Marmita", com canais de 3 milhões de inscritos no topo,
+  apareceu como concorrência baixa. Agora, quando o yt-dlp não traz o número,
+  ele é lido do rótulo do cabeçalho da página pública do canal ("632 mil
+  inscritos", "47,4 milhões de inscritos"), sem login. Conferido em sete
+  canais reais, de 2 a 47 milhões de inscritos.
+
 ## 1.12.3 · 16 de dezembro de 2026
 
 ### Corrigido
