@@ -191,6 +191,10 @@ de Jake Schincariol, no mesmo formato do
 [instagram-agent-skill-br](https://github.com/alessandrokatayama/instagram-agent-skill-br).
 Veja [o que mudou](#o-que-mudou-em-relação-ao-original).
 
+Da mesma família também:
+[tiktok-agent-skill-br](https://github.com/alessandrokatayama/tiktok-agent-skill-br).
+Os comandos têm nomes diferentes (`/yt-`, `/ig-`, `/tt-`), então os três convivem.
+
 ## Instalar
 
 **Windows, o jeito mais fácil:** baixe o [`instalar.bat`](https://github.com/alessandrokatayama/youtube-agent-skill-br/releases/latest/download/instalar.bat) e dê dois
